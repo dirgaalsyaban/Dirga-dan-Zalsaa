@@ -33,9 +33,9 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 try:
-    st.image("foto1.jpg", caption="Momen pertama kita jalan bareng", use_container_width=True)
+    st.image("foto1.jpg.jpeg", caption="Momen pertama kita jalan bareng", use_container_width=True)
 except:
-    st.info("📸 Tempat untuk 'foto1.jpg'")
+    st.info("📸 Tempat untuk 'foto1.jpg.jpeg'")
 
 st.write("")
 st.subheader("📸 Galeri Kenangan")
@@ -43,26 +43,26 @@ st.subheader("📸 Galeri Kenangan")
 col1, col2 = st.columns(2)
 with col1:
     try:
-        st.image("foto2.jpg", caption="Hari paling seru", use_container_width=True)
+        st.image("foto2.jpg.jpeg", caption="Hari paling seru", use_container_width=True)
     except:
-        st.info("📸 Tempat untuk 'foto2.jpg'")
+        st.info("📸 Tempat untuk 'foto2.jpg.jpeg'")
 with col2:
     try:
-        st.image("foto3.jpg", caption="Senyum favoritku", use_container_width=True)
+        st.image("foto3.jpg.jpeg", caption="Senyum favoritku", use_container_width=True)
     except:
-        st.info("📸 Tempat untuk 'foto3.jpg'")
+        st.info("📸 Tempat untuk 'foto3.jpg.jpeg'")
 
 col3, col4 = st.columns(2)
 with col3:
     try:
-        st.image("foto4.jpg", caption="Momen tak terlupakan", use_container_width=True)
+        st.image("foto4.jpg.jpeg", caption="Momen tak terlupakan", use_container_width=True)
     except:
-        st.info("📸 Tempat untuk 'foto4.jpg'")
+        st.info("📸 Tempat untuk 'foto4.jpg.jpeg'")
 with col4:
     try:
-        st.image("foto5.jpg", caption="Favoritku selamanya", use_container_width=True)
+        st.image("foto5.jpg.jpeg", caption="Favoritku selamanya", use_container_width=True)
     except:
-        st.info("📸 Tempat untuk 'foto5.jpg'")
+        st.info("📸 Tempat untuk 'foto5.jpg.jpeg'")
 
 st.write("")
 st.subheader("💌 Untuk acaa My Favorite Person")
