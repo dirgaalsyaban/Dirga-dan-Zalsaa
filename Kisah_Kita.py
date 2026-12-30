@@ -15,20 +15,21 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.title("❤️ Aku Kamu Jadi Kita ❤️")
-st.write("<p style='text-align: center; color: gray;'>Sebuah perjalanan yang penuh makna</p>", unsafe_allow_html=True)
+st.write("<p style='text-align: center; color: gray;'>Bacanyaaa pelan-pelan yaa</p>", unsafe_allow_html=True)
 
 # Pemutar Lagu langsung dari YouTube (Mesra-mesranya Kecil-kecilan dulu)
-st.write("<p style='text-align: center; font-size: 14px; color: #d63384;'>🎵 <i>Putar lagunya dulu sebelum baca ke bawah ya...cintanyaa besarr dann tuluss tapii mesranyaa kecil kecilann duluu yaaa</i></p>", unsafe_allow_html=True)
+st.write("<p style='text-align: center; font-size: 14px; color: #d63384;'>🎵 <i>Putar lagunya dulu sebelum baca ke bawah ya... Selamatt membacaaa sayanggkuuuu</i></p>", unsafe_allow_html=True)
 st.video("https://youtu.be/aHxxbTq0TXE?si=pjGFKdlaBeltISs5")
 
 st.divider()
 
-st.subheader("✨ Awal Mula Bertemu")
+st.subheader("✨ Awal Mula Bertemu hingga sekarang")
 st.markdown("""
 <div class="cerita">
-    Hai acaaaaaaaaaaaa, acaa pastiii bacaa ini dalamm hatiii wakakkakakakak, kalau di ingat ingat lagi gimana yaa awal mula kitaa ketemuu ternyataa semuanyaa berawall darii hall sederhanaa yaa acaaa ngechatt akuu buatt nanyaa proyektorr siapaa sangkaa dari proyektorr ternyata bisaa buat akuu jatuhh cintaa sedalam inii. Semuanya berawal dari pertemuan sederhana yang nggak pernah disangka sebelumnya. 
+    Hai acaaaaaaaaaaaa, acaa pastiii bacaa ini dalamm hatiii yaaaa, kalau di ingat ingat lagi gimana yaa awal mula kitaa ketemuu ternyataa semuanyaa berawall darii hall sederhanaa yaa acaaa ngechatt akuu buatt nanyaa proyektorr siapaa sangkaa dari proyektorr ternyata bisaa jadi titik awal dari salah satuu ceritaa paling berharga di hidupkuu. 
     Dari obrolan singkat, bercanda hal-hal receh, sampai akhirnya sadar kalau hari-hari 
-    terasa jauh lebih berwarna sejak ada kamu.
+    terasa jauh lebih berwarna sejak ada kamu.Di tengah perjalanan ini, kita nggak selaluu ketemuu harii yang muluss yaa ngerasa gaa sih. ada kalanyaa akuu ga peka dengan keadaan, ada salah paham, atau momen dimana kita sama samaa capek dengan keadaan.Tapii justruu di situlahh akuu makinn yakinn cinta ternyataa bukan cumaa soal tawa bahagiaa di hari harii gampangg, melainkan tetap saling tinggal dan saling menguatkan di hari-hari yang nggak sempurnaa.
+    terimakasihhh acaaaa, sudahh mauu bertahann dan jalann bareng akuu sampaii sekarangg apapunn yangg bakall kita hadapii di depann, kita haruss salingg genggam dann nggak pernah capek buat milih satu sama lainn.
 </div>
 """, unsafe_allow_html=True)
 
@@ -65,28 +66,28 @@ with col4:
         st.info("📸 Tempat untuk 'foto5.jpg.jpeg'")
 
 st.write("")
-st.subheader("💌 Untuk acaa My Favorite Person")
+st.subheader("💌 isi hatiikuuu buatt acaa")
 st.markdown("""
 <div class="cerita">
-   Ada satu hal yang rasanya belum cukup sering aku ucapin secara utuh ke kamu: terima kasih ya, Ca.
-Terima kasih sudah hadir dengan cara yang sederhana, tapi pelan-pelan jadi bagian paling nyaman di hari-hariku. Aku tahu aku nggak selalu sempurna dan kadang masih sering bikin kamu capek atau bingung. Tapi makasih sudah mau sabar, mau ngertiin, dan tetap milih bertahan bareng aku sejauh ini.
-Semoga ke depannya aku juga bisa selalu jadi tempat pulang yang sama nyamannya buat kamu.
+   Ada satu hal yang rasanya belum cukup sering aku ucapin secara utuh ke kamu terima kasih ya, aCaaaa.
+Terima kasih sudah hadir dengan cara yang sederhana, tapi pelan-pelan jadi bagian paling nyaman di hari-hariku. Aku tahu aku nggak selalu sempurna dan kadang masih sering bikin acaa capek atau bingung. Tapi makasih sudah mau sabar, mau ngertiin, dan tetap milih bertahan bareng aku sejauh ini.
+Semoga ke depannya aku juga bisa selalu jadi tempat pulang yang nyamann buat acaaa. soal yang kemarinn aku benerann gaa marahh, jangann anggap akuu marahh yahh.
 Dari aku, yang selalu bersyukur punya kamu.
 </div>
 """, unsafe_allow_html=True)
 
 if st.button("Klik untuk Buka Surat & Kejutan ❤️", use_container_width=True):
     st.balloons()
-    st.success("Aku sayang kamu! Terima kasih sudah hadir di hidupku. 🥰")
+    st.success("Akuu sayangg bangett samaa acaaa! Terima kasih sudah hadir di hidupkuu yaa. 🥰")
     st.markdown("""
     <div class="cerita">
         <i>for my favorite person,</i><br><br>
-        Hai, Aca.<br><br>
-        Kalau diingat-ingat lagi, kadang aku suka senyum sendiri. Siapa sangka, ya? Dari yang awalnya cuma urusan tanya-tanya soal proyektor, obrolan yang tadinya sebatas teknis dan seperlunya, ternyata malah jadi pintu masuk buat aku kenal kamu sejauh ini.<br><br>
-        Waktu itu mungkin nggak pernah kepikiran sama sekali kalau hal sesederhana itu bakal berlanjut jadi obrolan-obrolan panjang yang nggak ada habisnya. Dari yang awalnya cuma bahas hal-hal praktis, pelan-pelan berubah jadi tempat berbagi cerita tentang hari-hari kita, hal-hal receh yang bikin ketawa, sampai hal-hal penting yang biasanya susah dibagi ke orang lain.<br><br>
-        Sekarang aku makin sadar, cinta itu memang sering datang dari arah yang nggak pernah direncanakan. Ia bukan cuma soal rasa yang tiba-tiba muncul, tapi soal keputusan dari hati yang terus dipilih setiap hari dan nggak bisa dipaksa.<br><br>
-        Aku tahu aku nggak selalu sempurna, dan mungkin ada kalanya sikapku bikin kamu capek atau bingung. Tapi dari sekian banyak kebetulan yang terjadi di hidupku, dipertemukan sama kamu lewat cara sesederhana itu tetap jadi hal yang paling aku syukuri. Makasih ya, acaaa, sudah mau sabar, mau ngertiin, dan tetap bertahan bareng aku sejauh ini.<br><br>
-        Semoga cerita yang dimulai dari hal sederhana ini terus berlanjut ke bab-bab berikutnya, dengan lebih banyak tawa dan lebih banyak hari baik yang kita lewatin bareng.<br><br>
-        <i>Dari aku, yang bersyukur bisaa bertemuu kamu.</i>
+        Halooo, Acaaa.<br><br>
+        untukkk favoritee personn akuuu yangg akuuuuu sayangg bangett eakkk, tapii seriuss benerann sayangnyaa, di sinii akuu gaa tauu kapann waktu acaa bacaa inii di teks terakhir inii akuu nggak mauu bahass hall lainn, jadii akuu mauu acaa jugaa bisaa perlahan-lahan mengertii dan pahamm maksudd dan arahh pembicaraan ini.<br><br>
+        akuu tauu jalaninn inii semuaanyaa bakall beratt bangett di manaaa kita hanyaa berpegang padaa kepercayaan satu sama lainn bahwaa kitaa sama-sama memiliki rasa cintaa yang tulus, sama-sama berjanjii untuk menutup hati, sisanyaa kita serahkan pada jalur langit, saat kita memutuskann buatt tidak lagi chattan atau lost contact mungkin awalnyaa aku sepertii anak kecill yang takutt kehilangann orang yang ku sayangg tapii setiap waktuu akuu belajar dann haruss mengertii bahwa akuu dann acaa jugaa manusiaa yang beranjak tumbuh buat belajar dan mencari tauu tentang kehidupan.<br><br>
+        Di masa-masa kita jalan sendirii akuu nggak pernahh lupaa sama semua janji dan wishlist yang pernahh kita susunn barengg, kitaa masih punyaa utang perjalanan ke gunung merbabu, melihat indahnya banda neira, menatap pagi di ranu kumbolo, lalu berkeliling jawa tengah buat ngeliat candi, masih banyakk lagi tempat serta impian yang harus kita wujudin berdua, pokoknyaa kitaa bikinn hal hal indahh haruss bahagiaaaa.<br><br>
+        Jujurr kalau ngelihatt kedepann, ada satuu hal yang kadang bikin aku kepikiran dan takutt sendiri, di mana aku haruss kejar-kejaran sama waktu dan jarak umur dua tahun di antara kitaa, akuu gaa mau rasa takutt ituu bikin akuu jalan di tempatt, tapii ituu haruss jadii alasan kuat agarr akuu berjuang lebih kerass darii sekarangg. akuu selaluu berdoa agarr pintuu rezeki dan finansialkuu di mudahkann agarr bisaa menghalalkanmu, menepatii semua janjii kitaa, membukaa lembaran baru berduaa. akuu jugaa nyiapinn plan dan apa saja yang haruss kita lakuinn nanti kalau sudah dapat restu nanti bakal kita bahas bareng di saat yang tepatt nanti. aku berdoa agar kita berdua benar-benar bisa sampai di posisi ituu. Aamiin Allahumma Aamiin...<br><br>
+        jadii, selamaa kita menepii sebentarr dan berhenti saling berkabarr. jaga diri baik baikk yaaa akuu mau dengarr kabarr baikmuu, yaa acaaa, fokuss samaa langkahmuu, aku juga bakal melakukan hal yang sama bakal fokuss berjuang nyiapin versi terbaikku buat kitaa nantii. kalaupunn kemarinn kita di pertemukan dengan cara yang paling sederhana, nantii saat kita kembali di pertemukan oleh jalur langitt, kita sudah sama sama jadi versi terbaikk, akhirnyaa kita buatt jadii ceritaa yang istimewaa yaaa.<br><br>
+        <i>Darii akuuu, favoritee personn kamuuu.</i>
     </div>
     """, unsafe_allow_html=True)
