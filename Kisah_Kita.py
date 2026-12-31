@@ -190,8 +190,8 @@ st.markdown("""
 <div class="cerita-box">
     Hai acaaaaaaaaaaaa, acaa pastiii bacaa ini dalamm hatiii wakakkakakakak...<br><br>
     Kalau diingat-ingat lagi gimana awal mula kita ketemu, ternyata semuanya berawal dari hal sederhana
-    <b>Aca nge-chat aku buat nanya proyektor</b>. Siapa sangka, dari urusan proyektor itu ternyata bisa bikin aku jatuh cinta sedalam ini. 
-    Dari obrolan singkat dan bercanda hal-hal receh, sampai akhirnya sadar kalau hari-hari terasa jauh lebih berwarna sejak ada kamu.
+    <b>Aca ngechat aku buat nanya proyektor</b>. Siapa sangka, dari urusan proyektor itu ternyata bisa bikin aku jatuh cinta sedalam ini. 
+    obrolan singkat dan bercanda hal-hal receh, sampai akhirnya sadar kalau hari-hari terasa jauh lebih berwarna sejak ada kamu.
 </div>
 """, unsafe_allow_html=True)
 
@@ -234,13 +234,38 @@ st.divider()
 st.markdown("### 🏔️ Wishlist Kita yang Harus Terwujud")
 st.write("Sentuh kartunya—ini tempat-tempat yang bakal kita datangi bareng nanti saat waktunya tiba:")
 
+@st.dialog("Kenangan & Impian Kita ✨")
+def lihat_foto_wishlist(judul, cerita, daftar_foto):
+    st.subheader(judul)
+    st.write(cerita)
+    for foto in daftar_foto:
+        st.image(foto, use_container_width=True)
+
 w1, w2, w3 = st.columns(3)
+
 with w1:
-    st.markdown('<div class="wishlist-card"><div class="wishlist-title">⛰️ Merbabu</div><small>Menatap awan berdua di puncak</small></div>', unsafe_allow_html=True)
+    if st.button("🏔️ **Merbabu**\n\nMenatap awan berdua di puncak", key="btn_merbabu", use_container_width=True):
+        lihat_foto_wishlist(
+            "🏔️ Gunung Merbabu",
+            "Menatap awan berdua di puncak lalu berbaring di salah satu pohon iconic merbabu.",
+            ["merbabu1.jpg", "merbabu2.jpg"]
+        )
+
 with w2:
-    st.markdown('<div class="wishlist-card"><div class="wishlist-title">🏝️ Banda Neira</div><small>Menikmati senja dan laut tenang</small></div>', unsafe_allow_html=True)
+    if st.button("🏝️ **Banda Neira**\n\nMenikmati senja dan laut tenang", key="btn_banda", use_container_width=True):
+        lihat_foto_wishlist(
+            "🏝️ Banda Neira",
+            "Menikmati senja dan laut tenang di pohon sejuta umat, lalu keliling menikmati indahnya banda neira.",
+            ["banda1.jpg", "banda2.jpg"]
+        )
+
 with w3:
-    st.markdown('<div class="wishlist-card"><div class="wishlist-title">🏕️ Ranu Kumbolo</div><small>Menyambut pagi paling indah</small></div>', unsafe_allow_html=True)
+    if st.button("⛺ **Ranu Kumbolo**\n\nMenyambut pagi paling indah", key="btn_ranu", use_container_width=True):
+        lihat_foto_wishlist(
+            "⛺ Ranu Kumbolo",
+            "Menyambut pagi paling indah di dekat danau laluu kita mendaki tanjakan cinta tanpa menoleh ke belakang.",
+            ["ranu1.jpg", "ranu2.jpg"]
+        )
 
 st.divider()
 
@@ -249,7 +274,8 @@ st.markdown("### 🏡 Rumah yang Kita Usahakan")
 st.markdown("""
 <div class="cerita-box" style="border-left: 6px solid #2d6a4f;">
     <b style="color: #1b4332 !important; font-size: 18px;">✨ Gambaran Rumah Impian Kita</b><br><br>
-    <i>"Kita usahakan rumah itu, dari depan akan tampak sederhana, tapi kebunnya luas, tanamannya mewah megah..."</i><br><br>
+    <i>"Kita usahakan rumah itu, dari depan akan tampak sederhana, tapi kebunnya luas, tanamannya mewah megah..."
+    "Kamu boleh namain itu rumah selamaa ada mereka yang kamu cintaa... di dalamnyaa..."</i><br><br>
     🏡 <b>Tampak Sederhana & Hangat:</b> Rumah yang tenang, dibuat kuat, dan dirancang muat untuk segala cerita kita.<br>
     🕯️ <b>Penerangan & Wangi Favorit:</b> Urusan perabotan dan wangi-wangian bakal aku serahkan sepenuhnya pada selera Aca.<br>
     🍽️ <b>Meja Makan Panjang:</b> Tempat kita selalu kumpul di malam hari setelah sibuk masing-masing, berbincang tentang hari yang panjang.
@@ -259,7 +285,7 @@ st.markdown("""
 st.divider()
 
 # --- DOA & PENGINGAT AYAT AL-QUR'AN ---
-st.markdown("### 🤲 Doa & Pengingat Jalur Langit")
+st.markdown("### 🤲 Doa")
 
 st.markdown("""
 <div class="cerita-box" style="text-align: center; border-left: 6px solid #40916c;">
