@@ -1,7 +1,10 @@
 import streamlit as st
 import streamlit.components.v1 as components
 import random
+import json
 from datetime import date
+import numpy as np
+import plotly.graph_objects as go
 
 st.set_page_config(page_title="Untuk Zalsabila atau Acaaa, My Favorite Person", page_icon="✨", layout="centered")
 
@@ -137,6 +140,106 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
+# --- FUNGSI BUKET BUNGA TULIP 3D DIAMOND ART ---
+@st.cache_data
+def buat_buket_tulip(tema="pink"):
+    rng = np.random.default_rng(42)
+    x_all, y_all, z_all, colors = [], [], [], []
+
+    posisi_bunga = [
+        (0, 0, 1.2, 0, 0),
+        (-0.35, 0.2, 1.05, 0.25, -0.15),
+        (0.35, 0.15, 1.1, -0.25, -0.1),
+        (-0.2, -0.3, 1.0, 0.15, 0.25),
+        (0.25, -0.25, 1.05, -0.2, 0.2)
+    ]
+
+    for bx, by, bz, tilt_x, tilt_y in posisi_bunga:
+        for petal in range(6):
+            outer = petal % 2 == 0
+            s = np.linspace(0, 1, 25)[:, None]
+            u = np.linspace(-1, 1, 20)[None, :]
+            outline = np.sin(np.pi * (0.15 + 0.62 * s)) ** 0.65 * (1 - s ** 6) ** 0.55
+
+            r = (0.18 if outer else 0.15) * outline
+            angle = (2 * np.pi * petal / 6) + 0.8 * outline * u
+
+            px = r * np.cos(angle)
+            py = r * np.sin(angle)
+            pz = s * 0.45
+
+            px_rot = px + pz * tilt_x + bx
+            py_rot = py + pz * tilt_y + by
+            pz_rot = pz + bz
+
+            x_all.extend(px_rot.flatten())
+            y_all.extend(py_rot.flatten())
+            z_all.extend(pz_rot.flatten())
+
+            for val in s.repeat(20, axis=1).flatten():
+                if tema == "biru":
+                    colors.append(f"rgb({int(60 + 70*val)}, {int(140 + 75*val)}, {int(220 + 35*val)})")
+                else:
+                    colors.append(f"rgb({int(210 + 45*val)}, {int(60 + 90*val)}, {int(110 + 70*val)})")
+
+        # Tangkai Hijau
+        t = np.linspace(0, bz, 40)
+        x_all.extend(t * tilt_x + bx * (t / bz))
+        y_all.extend(t * tilt_y + by * (t / bz))
+        z_all.extend(t)
+        colors.extend(["rgb(75, 130, 65)"] * len(t))
+
+    # Kertas Pembungkus Buket
+    h_wrap = np.linspace(0.1, 1.25, 45)[:, None]
+    theta_wrap = np.linspace(0, 2 * np.pi, 60)[None, :]
+    r_wrap = 0.08 + 0.52 * ((h_wrap - 0.1) / 1.15) ** 1.1
+
+    wx = r_wrap * np.cos(theta_wrap)
+    wy = r_wrap * np.sin(theta_wrap)
+    wz = np.repeat(h_wrap, 60, axis=1)
+
+    x_all.extend(wx.flatten())
+    y_all.extend(wy.flatten())
+    z_all.extend(wz.flatten())
+    colors.extend(["rgb(175, 145, 115)"] * wx.size)
+
+    # Partikel Kelopak Melayang
+    n_float = 180
+    fx = rng.uniform(-0.85, 0.85, n_float)
+    fy = rng.uniform(-0.85, 0.85, n_float)
+    fz = rng.uniform(0.0, 1.75, n_float)
+    x_all.extend(fx)
+    y_all.extend(fy)
+    z_all.extend(fz)
+    warna_partikel = "rgb(130, 195, 250)" if tema == "biru" else "rgb(245, 140, 165)"
+    colors.extend([warna_partikel] * n_float)
+
+    fig = go.Figure(data=[go.Scatter3d(
+        x=x_all, y=y_all, z=z_all,
+        mode='markers',
+        marker=dict(
+            size=3.2,
+            symbol='square',
+            color=colors,
+            opacity=0.92
+        )
+    )])
+
+    fig.update_layout(
+        paper_bgcolor="#0b1310",
+        plot_bgcolor="#0b1310",
+        margin=dict(l=0, r=0, t=0, b=0),
+        scene=dict(
+            xaxis=dict(visible=False),
+            yaxis=dict(visible=False),
+            zaxis=dict(visible=False),
+            bgcolor="#0b1310",
+            camera=dict(eye=dict(x=1.5, y=1.5, z=0.8))
+        ),
+        height=460
+    )
+    return fig
+
 # --- HEADER ---
 st.markdown('<div class="judul-utama">✨ Aku, Kamu, & Doa ✨</div>', unsafe_allow_html=True)
 st.markdown('<div class="subjudul">"Setiap pertemuan selalu menyimpan rencana terbaik-Nya."</div>', unsafe_allow_html=True)
@@ -167,7 +270,6 @@ components.html("""
         try {
             let hitungan = parseInt(localStorage.getItem("aca_visit_v2") || "0");
             
-            // Hanya tambah hitungan jika ini sesi kunjungan baru (bukan efek klik tombol)
             if (!sessionStorage.getItem("sesi_aktif_aca")) {
                 hitungan += 1;
                 localStorage.setItem("aca_visit_v2", hitungan);
@@ -177,7 +279,6 @@ components.html("""
             let indeks = Math.min(Math.max(hitungan - 1, 0), daftarPesan.length - 1);
             document.getElementById("kotak-sambutan").innerText = daftarPesan[indeks];
         } catch (e) {
-            // Jika browser mode incognito/privat memblokir storage, tetap tampilkan pesan pertama
             document.getElementById("kotak-sambutan").innerText = daftarPesan[0];
         }
     </script>
@@ -405,7 +506,7 @@ if c1 and c2 and c3 and c4:
 # --- LAGU 2: SUASANA MENDALAM & SYAHDU ---
 st.markdown("### 🤍 Pesan Terakhir Sebelum Kita Menepi Sebentar")
 st.warning("🎶 **Lagu 2 (Untuk Dibaca Pelan-pelan):** Jeda (*pause*) lagu yang di atas dulu ya, lalu putar lagu ini sebelum kamu buka surat di bawah...")
-st.video("https://youtu.be/aHxxbTq0TXE?si=3TTmH8uDgeCQISKM")
+st.video("https://youtu.be")
 
 st.markdown("""
 <div class="cerita-box">
@@ -414,8 +515,14 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# --- TOMBOL KEJUTAN UTAMA & SURAT LENGKAP ---
+# --- TOMBOL KEJUTAN UTAMA, BUKET TULIP 3D & SURAT LENGKAP ---
+if "buka_kejutan" not in st.session_state:
+    st.session_state.buka_kejutan = False
+
 if st.button("Pencett inii yaaa acaaaa ❤️✨", key="btn_utama", use_container_width=True):
+    st.session_state.buka_kejutan = True
+
+if st.session_state.buka_kejutan:
     # Animasi Hujan Hati & Kelopak Bunga Romantis
     st.markdown("""
         <style>
@@ -445,6 +552,11 @@ if st.button("Pencett inii yaaa acaaaa ❤️✨", key="btn_utama", use_containe
     """, unsafe_allow_html=True)
 
     st.success("🤍 Aku sayang banget sama Acaaa, selamat membacaa.")
+
+    # Buket Bunga Tulip 3D Interaktif
+    st.markdown("#### 🌷 Buket Tulip Khusus Buat Aca (Bisa Diputar & Di-zoom 3D!)")
+    st.plotly_chart(buat_buket_tulip(tema="pink"), use_container_width=True)
+
     st.markdown("""
     <div class="cerita-box">
         <i>for my favorite person,</i><br><br>
@@ -461,10 +573,7 @@ if st.button("Pencett inii yaaa acaaaa ❤️✨", key="btn_utama", use_containe
         </small>
     </div>
     """, unsafe_allow_html=True)
-
-import json
-
-st.divider()
+    st.divider()
 
 # --- FITUR RUANG CURHAT, MERPATI LAYAR PENUH & TOMBOL HAPUS ---
 st.markdown("### 🕊️ Titip Pesan ke Jalur Langit")
@@ -495,7 +604,7 @@ components.html(f"""
         const pesanBaru = {pesan_json};
         const harusTerbang = {terbang_sekarang};
 
-        // 1. Fungsi Menembakkan Kawanan Merpati ke Layar Utama (Persis st.balloons)
+        // 1. Fungsi Menembakkan Kawanan Merpati ke Layar Utama
         function luncurkanMerpati() {{
             const docUtama = window.parent.document;
             if (!docUtama.getElementById('gaya-merpati-global')) {{
@@ -589,4 +698,4 @@ components.html(f"""
 
         renderArsip();
     </script>
-""", height=300, scrolling=True)
+""", height=300)
