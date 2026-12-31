@@ -409,7 +409,7 @@ if st.button("Pencett inii yaaa acaaaa ❤️✨", key="btn_utama", use_containe
         <i>Dari aku, yang selalu memperjuangkanmu dalam doa dan usaha.</i>
         <hr style="border: 0.5px dashed #95d5b2; margin: 20px 0;">
         <small style="color: #2d6a4f !important;">
-            📸 <b>P.S.</b> Kalau Aca sudah selesai baca semuanya dan mencentang kotak komitmen di atas, boleh di-<i>screenshot</i> dan kirim ke aku ya sebagai tanda sebelum kita benar-benar mulai menepi sebentar. 🤍
+            📸 <b>P.S.</b> genggam tangankuu teruss yaa, aku harap acaa senangg dengan apa yang ku buatt, setiap hal yang ku buat punya maknaa tersendiri, 2 bunga tulip  biru melambangkan kepercayaan, ketenangan dan kesetiaan. untuk 2 bunga lavender biru, melambangkan 2 hati yang terhubung, cinta yang tulus serta hubungan harmonis. lebah itu hewan pekerja kerass tapi dia tidak lupa untuk tetap menghadirkan hal-hal manis di setiap kepakan sayapnya. dan 2 kelinci itu adalah kita saling menjaga dan menemani kemanapun melangkah. yang terakhir bunga gerbera warna putih ketulusan kemurnian hati mencintai tanpa syarat. selalu ada maknanya. lovee youuu see youu laterr 🤍
         </small>
     </div>
     """, unsafe_allow_html=True)
