@@ -1,10 +1,7 @@
 import streamlit as st
 import streamlit.components.v1 as components
 import random
-import json
 from datetime import date
-import numpy as np
-import plotly.graph_objects as go
 
 st.set_page_config(page_title="Untuk Zalsabila atau Acaaa, My Favorite Person", page_icon="✨", layout="centered")
 
@@ -140,144 +137,6 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-@st.cache_data
-def buat_buket_tulip(tema="pink"):
-    rng = np.random.default_rng(42)
-    x_all, y_all, z_all, colors = [], [], [], []
-
-    # 7 Kuntum Tulip mekar dengan posisi bertingkat & menyebar alami
-    posisi_bunga = [
-        (0.0, 0.0, 1.45, 0.0, 0.0),
-        (-0.28, 0.18, 1.32, -0.22, 0.15),
-        (0.28, 0.16, 1.35, 0.22, 0.12),
-        (-0.18, -0.25, 1.28, -0.15, -0.22),
-        (0.22, -0.22, 1.30, 0.18, -0.20),
-        (-0.36, -0.04, 1.18, -0.32, -0.05),
-        (0.35, -0.05, 1.20, 0.30, -0.05),
-    ]
-
-    for bx, by, bz, tilt_x, tilt_y in posisi_bunga:
-        # 1. Kelopak Tulip Mekar (6 kelopak per bunga)
-        for petal in range(6):
-            outer = petal % 2 == 0
-            s = np.linspace(0, 1, 22)[:, None]
-            u = np.linspace(-1, 1, 18)[None, :]
-            # Bentuk mangkuk tulip khas
-            outline = np.sin(np.pi * (0.12 + 0.68 * s)) ** 0.6 * (1 - s ** 5) ** 0.45
-
-            r = (0.17 if outer else 0.14) * outline + 0.03 * np.sin(np.pi * s)
-            angle = (2 * np.pi * petal / 6) + 0.85 * outline * u
-
-            px = r * np.cos(angle)
-            py = r * np.sin(angle)
-            pz = s * 0.38
-
-            px_rot = px + pz * tilt_x + bx
-            py_rot = py + pz * tilt_y + by
-            pz_rot = pz + bz
-
-            x_all.extend(px_rot.flatten())
-            y_all.extend(py_rot.flatten())
-            z_all.extend(pz_rot.flatten())
-
-            for val in s.repeat(18, axis=1).flatten():
-                if tema == "biru":
-                    colors.append(f"rgb({int(45 + 85*val)}, {int(135 + 85*val)}, {int(225 + 30*val)})")
-                else:
-                    colors.append(f"rgb({int(215 + 40*val)}, {int(45 + 105*val)}, {int(105 + 80*val)})")
-
-        # 2. Tangkai Hijau dari dasar buket (z=0.35) ke dasar bunga
-        t = np.linspace(0, 1, 35)
-        x_all.extend(bx * t)
-        y_all.extend(by * t)
-        z_all.extend(0.35 + (bz - 0.35) * t)
-        colors.extend(["rgb(65, 135, 55)"] * len(t))
-
-    # 3. Daun Hijau di sela-sela bunga
-    for daun_idx in range(6):
-        ang_d = 2 * np.pi * daun_idx / 6 + 0.4
-        sd = np.linspace(0, 1, 20)[:, None]
-        ud = np.linspace(-1, 1, 10)[None, :]
-        lebar_d = 0.08 * np.sin(np.pi * sd)
-        rd = 0.18 + 0.28 * sd
-        dx = rd * np.cos(ang_d) - lebar_d * ud * np.sin(ang_d)
-        dy = rd * np.sin(ang_d) + lebar_d * ud * np.cos(ang_d)
-        dz = 0.85 + 0.45 * sd
-        x_all.extend(dx.flatten())
-        y_all.extend(dy.flatten())
-        z_all.extend(dz.flatten())
-        colors.extend(["rgb(55, 115, 48)"] * dx.size)
-
-    # 4. Kertas Pembungkus Buket (Bagian atas mekar + bagian bawah pegangan + pita)
-    h_wrap = np.linspace(0.0, 1.38, 50)[:, None]
-    theta_wrap = np.linspace(0, 2 * np.pi, 65)[None, :]
-    # Pinggiran kertas bergelombang di atas, menyempit di pegangan z=0.38
-    wave = 0.05 * np.sin(5 * theta_wrap) * np.clip((h_wrap - 0.38) / 1.0, 0, 1)
-    r_wrap = np.where(
-        h_wrap >= 0.38,
-        0.11 + 0.48 * ((h_wrap - 0.38) / 1.0) ** 1.05 + wave,
-        0.11 + 0.14 * ((0.38 - h_wrap) / 0.38) ** 1.1
-    )
-
-    wx = r_wrap * np.cos(theta_wrap)
-    wy = r_wrap * np.sin(theta_wrap)
-    wz = np.repeat(h_wrap, 65, axis=1)
-
-    x_all.extend(wx.flatten())
-    y_all.extend(wy.flatten())
-    z_all.extend(wz.flatten())
-    colors.extend(["rgb(185, 155, 120)"] * wx.size)
-
-    # 5. Pita Pengikat di Leher Buket (z = 0.38)
-    theta_pita = np.linspace(0, 2 * np.pi, 80)
-    for zp in [0.36, 0.38, 0.40]:
-        x_all.extend(0.125 * np.cos(theta_pita))
-        y_all.extend(0.125 * np.sin(theta_pita))
-        z_all.extend([zp] * 80)
-        warna_pita = "rgb(100, 180, 255)" if tema == "biru" else "rgb(240, 110, 145)"
-        colors.extend([warna_pita] * 80)
-
-    # 6. Partikel Kelopak Melayang di Sekitar Buket
-    n_float = 160
-    fx = rng.uniform(-0.75, 0.75, n_float)
-    fy = rng.uniform(-0.75, 0.75, n_float)
-    fz = rng.uniform(0.05, 1.85, n_float)
-    x_all.extend(fx)
-    y_all.extend(fy)
-    z_all.extend(fz)
-    warna_partikel = "rgb(130, 195, 250)" if tema == "biru" else "rgb(245, 135, 165)"
-    colors.extend([warna_partikel] * n_float)
-
-    fig = go.Figure(data=[go.Scatter3d(
-        x=x_all, y=y_all, z=z_all,
-        mode='markers',
-        marker=dict(
-            size=3.0,
-            symbol='square',
-            color=colors,
-            opacity=0.95
-        )
-    )])
-
-    fig.update_layout(
-        paper_bgcolor="#080c0a",
-        plot_bgcolor="#080c0a",
-        margin=dict(l=0, r=0, t=0, b=0),
-        scene=dict(
-            aspectmode="data",  # KUNCI UTAMA: Mengunci rasio 1:1:1 agar tegak & tidak gepeng!
-            xaxis=dict(visible=False),
-            yaxis=dict(visible=False),
-            zaxis=dict(visible=False),
-            bgcolor="#080c0a",
-            camera=dict(
-                eye=dict(x=1.8, y=1.8, z=0.6),
-                center=dict(x=0, y=0, z=-0.05)
-            )
-        ),
-        height=480
-    )
-    return fig
-
 # --- HEADER ---
 st.markdown('<div class="judul-utama">✨ Aku, Kamu, & Doa ✨</div>', unsafe_allow_html=True)
 st.markdown('<div class="subjudul">"Setiap pertemuan selalu menyimpan rencana terbaik-Nya."</div>', unsafe_allow_html=True)
@@ -308,6 +167,7 @@ components.html("""
         try {
             let hitungan = parseInt(localStorage.getItem("aca_visit_v2") || "0");
             
+            // Hanya tambah hitungan jika ini sesi kunjungan baru (bukan efek klik tombol)
             if (!sessionStorage.getItem("sesi_aktif_aca")) {
                 hitungan += 1;
                 localStorage.setItem("aca_visit_v2", hitungan);
@@ -317,6 +177,7 @@ components.html("""
             let indeks = Math.min(Math.max(hitungan - 1, 0), daftarPesan.length - 1);
             document.getElementById("kotak-sambutan").innerText = daftarPesan[indeks];
         } catch (e) {
+            // Jika browser mode incognito/privat memblokir storage, tetap tampilkan pesan pertama
             document.getElementById("kotak-sambutan").innerText = daftarPesan[0];
         }
     </script>
@@ -544,7 +405,7 @@ if c1 and c2 and c3 and c4:
 # --- LAGU 2: SUASANA MENDALAM & SYAHDU ---
 st.markdown("### 🤍 Pesan Terakhir Sebelum Kita Menepi Sebentar")
 st.warning("🎶 **Lagu 2 (Untuk Dibaca Pelan-pelan):** Jeda (*pause*) lagu yang di atas dulu ya, lalu putar lagu ini sebelum kamu buka surat di bawah...")
-st.video("https://youtu.be")
+st.video("https://youtu.be/aHxxbTq0TXE?si=3TTmH8uDgeCQISKM")
 
 st.markdown("""
 <div class="cerita-box">
@@ -553,14 +414,8 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# --- TOMBOL KEJUTAN UTAMA, BUKET TULIP 3D & SURAT LENGKAP ---
-if "buka_kejutan" not in st.session_state:
-    st.session_state.buka_kejutan = False
-
+# --- TOMBOL KEJUTAN UTAMA & SURAT LENGKAP ---
 if st.button("Pencett inii yaaa acaaaa ❤️✨", key="btn_utama", use_container_width=True):
-    st.session_state.buka_kejutan = True
-
-if st.session_state.buka_kejutan:
     # Animasi Hujan Hati & Kelopak Bunga Romantis
     st.markdown("""
         <style>
@@ -590,147 +445,6 @@ if st.session_state.buka_kejutan:
     """, unsafe_allow_html=True)
 
     st.success("🤍 Aku sayang banget sama Acaaa, selamat membacaa.")
-
-    # Buket Bunga Tulip 3D Interaktif
-    st.markdown("#### 🌷 Buket Tulip Khusus Buat Aca (Bisa Diputar & Di-zoom 3D!)")
-   components.html("""
-    <div style="display:flex; justify-content:center; background:#070a09; border-radius:18px; padding:10px;">
-      <canvas id="tulipCanvas" width="360" height="440" style="max-width:100%; cursor:grab;"></canvas>
-    </div>
-    <script>
-    const canvas = document.getElementById('tulipCanvas');
-    const ctx = canvas.getContext('2d');
-    const W = canvas.width, H = canvas.height;
-    const pts = [];
-
-    for (let i = 0; i < 65; i++) {
-      const t = i / 64;
-      const y = -160 + t * 260;
-      let r = t < 0.32 ? 22 + (0.32 - t) * 55 : 22 + ((t - 0.32) / 0.68) * 115;
-      const steps = Math.max(24, Math.floor(r * 0.7));
-      for (let j = 0; j < steps; j++) {
-        const a = (j / steps) * Math.PI * 2;
-        const wave = t > 0.35 ? Math.sin(a * 5) * 9 * ((t - 0.35) / 0.65) : 0;
-        const rr = r + wave;
-        const shade = 155 + Math.floor(Math.sin(a * 3) * 20 + t * 35);
-        pts.push({
-          x: Math.cos(a) * rr,
-          y: y,
-          z: Math.sin(a) * rr,
-          c: `rgb(${shade}, ${Math.floor(shade*0.82)}, ${Math.floor(shade*0.63)})`,
-          s: 2.3
-        });
-      }
-    }
-
-    for (let row = -4; row <= 4; row += 4) {
-      for (let j = 0; j < 45; j++) {
-        const a = (j / 45) * Math.PI * 2;
-        pts.push({ x: Math.cos(a)*25, y: -76 + row, z: Math.sin(a)*25, c: 'rgb(245, 110, 145)', s: 2.8 });
-      }
-    }
-
-    const flowers = [
-      {x: 0, z: 0, h: 130, tx: 0, tz: 0},
-      {x: -50, z: 30, h: 108, tx: -0.25, tz: 0.15},
-      {x: 50, z: 26, h: 114, tx: 0.25, tz: 0.12},
-      {x: -35, z: -46, h: 104, tx: -0.18, tz: -0.22},
-      {x: 40, z: -40, h: 110, tx: 0.20, tz: -0.20},
-      {x: -65, z: -8, h: 88, tx: -0.35, tz: -0.05},
-      {x: 64, z: -10, h: 92, tx: 0.35, tz: -0.05}
-    ];
-
-    flowers.forEach(f => {
-      for (let k = 0; k <= 35; k++) {
-        const t = k / 35;
-        pts.push({
-          x: f.x * t,
-          y: -76 + (f.h + 76) * t,
-          z: f.z * t,
-          c: 'rgb(70, 145, 60)',
-          s: 2.5
-        });
-      }
-      for (let p = 0; p < 6; p++) {
-        const baseA = (p * Math.PI) / 3;
-        const outer = p % 2 === 0;
-        for (let si = 0; si <= 16; si++) {
-          const s = si / 16;
-          const outline = Math.pow(Math.sin(Math.PI * (0.15 + 0.65 * s)), 0.6) * Math.pow(1 - Math.pow(s, 5), 0.45);
-          const rad = (outer ? 26 : 21) * outline + 4 * Math.sin(Math.PI * s);
-          for (let ui = -5; ui <= 5; ui++) {
-            const u = ui / 5;
-            const ang = baseA + 0.78 * outline * u;
-            const px = Math.cos(ang) * rad;
-            const pz = Math.sin(ang) * rad;
-            const py = s * 54;
-            const rCol = Math.floor(210 + 45 * s);
-            const gCol = Math.floor(45 + 100 * s);
-            const bCol = Math.floor(105 + 75 * s);
-            pts.push({
-              x: f.x + px + py * f.tx,
-              y: f.h + py,
-              z: f.z + pz + py * f.tz,
-              c: `rgb(${rCol},${gCol},${bCol})`,
-              s: 2.6
-            });
-          }
-        }
-      }
-    });
-
-    for (let i = 0; i < 100; i++) {
-      pts.push({
-        x: (Math.random() - 0.5) * 260,
-        y: (Math.random() - 0.45) * 320,
-        z: (Math.random() - 0.5) * 260,
-        c: 'rgb(248, 140, 170)',
-        s: 2.4,
-        float: true,
-        phase: Math.random() * Math.PI * 2
-      });
-    }
-
-    let rotY = 0.4, rotX = 0.12, dragging = false, lastX = 0, lastY = 0;
-    canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
-    window.addEventListener('pointerup', () => dragging = false);
-    window.addEventListener('pointermove', e => {
-      if (!dragging) return;
-      rotY += (e.clientX - lastX) * 0.01;
-      rotX = Math.max(-0.5, Math.min(0.6, rotX + (e.clientY - lastY) * 0.01));
-      lastX = e.clientX; lastY = e.clientY;
-    });
-
-    let tick = 0;
-    function render() {
-      tick += 0.02;
-      if (!dragging) rotY += 0.008;
-      ctx.fillStyle = '#070a09';
-      ctx.fillRect(0, 0, W, H);
-
-      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
-      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
-
-      const proj = pts.map(p => {
-        let py = p.float ? p.y + Math.sin(tick + p.phase) * 6 : p.y;
-        let x1 = p.x * cosY - p.z * sinY;
-        let z1 = p.z * cosY + p.x * sinY;
-        let y2 = py * cosX - z1 * sinX;
-        let z2 = z1 * cosX + py * sinX;
-        let scale = 420 / (420 + z2);
-        return { sx: W / 2 + x1 * scale, sy: H / 2 - y2 * scale + 15, z: z2, c: p.c, s: p.s * scale };
-      });
-
-      proj.sort((a, b) => b.z - a.z);
-      for (const p of proj) {
-        ctx.fillStyle = p.c;
-        ctx.fillRect(p.sx - p.s / 2, p.sy - p.s / 2, p.s, p.s);
-      }
-      requestAnimationFrame(render);
-    }
-    render();
-    </script>
-    """, height=475)
     st.markdown("""
     <div class="cerita-box">
         <i>for my favorite person,</i><br><br>
@@ -747,7 +461,10 @@ if st.session_state.buka_kejutan:
         </small>
     </div>
     """, unsafe_allow_html=True)
-    st.divider()
+
+import json
+
+st.divider()
 
 # --- FITUR RUANG CURHAT, MERPATI LAYAR PENUH & TOMBOL HAPUS ---
 st.markdown("### 🕊️ Titip Pesan ke Jalur Langit")
@@ -778,7 +495,7 @@ components.html(f"""
         const pesanBaru = {pesan_json};
         const harusTerbang = {terbang_sekarang};
 
-        // 1. Fungsi Menembakkan Kawanan Merpati ke Layar Utama
+        // 1. Fungsi Menembakkan Kawanan Merpati ke Layar Utama (Persis st.balloons)
         function luncurkanMerpati() {{
             const docUtama = window.parent.document;
             if (!docUtama.getElementById('gaya-merpati-global')) {{
@@ -872,4 +589,4 @@ components.html(f"""
 
         renderArsip();
     </script>
-""", height=300)
+""", height=300, scrolling=True)
