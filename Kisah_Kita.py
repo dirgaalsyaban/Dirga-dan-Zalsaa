@@ -183,7 +183,24 @@ st.info("🎵 **Lagu 1:** Putar lagu ini dulu yaaa baruu scrool, have funn...")
 st.video("https://youtu.be/Zb7asm6AD7U?si=7BtWqco0KgxunLhB")
 
 st.divider()
+# --- MOOD CHECK-IN ACAAA ---
+st.markdown("### 🌤️ Gimana Perasaan Acaaa Hari Ini?")
+mood = st.radio(
+    "Pilih yang paling menggambarkan hatimu sekarang:",
+    ["😊 Lagi senang & bersyukur", "🥺 Lagi kangen", "😮‍💨 Lagi capek sama hari ini", "🌧️ Lagi sedih / overthinking"],
+    index=None
+)
 
+if mood == "😊 Lagi senang & bersyukur":
+    st.success("Alhamdulillah, Aku ikut senang dengarnya. aku harap senyum kamu hari ini awet terus yaaa, dan banyakk hal hal baik yang terjadi. ✨")
+elif mood == "🥺 Lagi kangen":
+    st.info("cieeee kangenn yaaa, emangg iyaa aku bikin kangenn. jangan lama lama melamunnya yaa cantikk.... Senyumm duluuu, kalau tibaa-tibaa kangen orang, berartii orang yang dikangenin lagii butuh doaa, doainn yaaa.... 🤍")
+elif mood == "😮‍💨 Lagi capek sama hari ini":
+    st.warning("Istirahat dulu yaaa, acaa. Tarik napas dalam-dalam, minum air putih, dan jangan terlalu keras sama diri sendiri. acaa sudah hebat banget hari ini. acaa bolehh capee, acaa bolehh istirahatt sejenakk tapii acaa gaa bolehh nyerahh atass apaa yang sudahh acaa mulaiii. Allah SWT tidak pernah membebani seseorang melainkan dengan kesanggupannya, jangan biarkan satu hari buruk membuatmu lupaa betapaa kuatnyaa kamu selama inii. acaa hebatt bisaa bertahan sejauhh inii akuu selaluu banggaaa.  🌿")
+elif mood == "🌧️ Lagi sedih / overthinking":
+    st.error("Kalau kepalanya lagi ramai atau hatinya lagi berat, tarik napas pelan-pelan dan titipin semuanya lewat doa yaaa ga apaa apaa buat nangis bukan berarti acaa cengeng ituu tandaa bahwaa acaa juga manusiaa. "bersama kesulitan itu ada kemudahan" acaaa nggak pernah benar-benar sendirian kokk. kalau sudah agak baikan ingatt susun kembalii motivasii acaa, karenaa banyak mimpii kerenn yang menunggu semangatt terus ya favorite person akuuh love youuu moree. 🫂")
+
+st.divider()
 # --- BAGIAN 1: AWAL MULA BERTEMU ---
 st.markdown("### 🌿 Awal Mula Cerita Kita")
 st.markdown("""
@@ -385,7 +402,7 @@ st.video("https://youtu.be/aHxxbTq0TXE?si=q2_aoQGoGQbvKX2E")
 
 st.markdown("""
 <div class="cerita-box">
-    Terima kasih sudah hadir, sabar, dan menjadi bagian paling nyaman di hari-hariku. 
+   Aku inginn acaa tauu kalauu akuu jatuh cintaa kepadamuu bukan dari apa yang mataku lihatt tapi dari apa yang hatiku rasakan, Terima kasih sudah hadir, sabar, dan menjadi bagian paling nyaman di hari-hariku. 
     Sekarang waktunya kita sama-sama berproses di jalur masing-masing dulu yaa.
 </div>
 """, unsafe_allow_html=True)
@@ -408,15 +425,15 @@ if st.button("Pencett inii yaaa acaaaa ❤️✨", key="btn_utama", use_containe
             animation: jatuh-romantis 4.5s linear forwards;
         }
         </style>
-        <div class="partikel-cinta" style="left: 8%; animation-delay: 0s;">❤️</div>
-        <div class="partikel-cinta" style="left: 18%; animation-delay: 0.4s;">🌸</div>
-        <div class="partikel-cinta" style="left: 28%; animation-delay: 0.1s;">🤍</div>
+        <div class="partikel-cinta" style="left: 8%; animation-delay: 7s;">❤️</div>
+        <div class="partikel-cinta" style="left: 18%; animation-delay: 0.7s;">🌸</div>
+        <div class="partikel-cinta" style="left: 28%; animation-delay: 0.7s;">🤍</div>
         <div class="partikel-cinta" style="left: 38%; animation-delay: 0.7s;">✨</div>
         <div class="partikel-cinta" style="left: 48%; animation-delay: 0.2s;">🌷</div>
         <div class="partikel-cinta" style="left: 58%; animation-delay: 0.5s;">❤️</div>
         <div class="partikel-cinta" style="left: 68%; animation-delay: 0.3s;">🌸</div>
         <div class="partikel-cinta" style="left: 78%; animation-delay: 0.8s;">🤍</div>
-        <div class="partikel-cinta" style="left: 88%; animation-delay: 0.1s;">✨</div>
+        <div class="partikel-cinta" style="left: 88%; animation-delay: 0.7s;">✨</div>
         <div class="partikel-cinta" style="left: 94%; animation-delay: 0.6s;">🌷</div>
     """, unsafe_allow_html=True)
 
@@ -441,7 +458,5 @@ if st.button("Pencett inii yaaa acaaaa ❤️✨", key="btn_utama", use_containe
 
 
 
-if st.session_state.daftar_cerita:
-    st.markdown("#### 📖 Catatan Ceritamu:")
-    for item in st.session_state.daftar_cerita:
-        st.info(f"**🕒 {item['waktu']}**\n\n{item['isi']}")
+
+
