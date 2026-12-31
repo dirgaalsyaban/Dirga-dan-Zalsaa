@@ -141,7 +141,7 @@ st.markdown("""
 st.markdown('<div class="judul-utama">✨ Aku, Kamu, & Doa ✨</div>', unsafe_allow_html=True)
 st.markdown('<div class="subjudul">"Setiap pertemuan selalu menyimpan rencana terbaik-Nya."</div>', unsafe_allow_html=True)
 
-# --- KARTU SAMBUTAN URUT 4 KALI (TERSIMPAN PERMANEN DI BROWSER HP) ---
+# --- KARTU SAMBUTAN URUT 4 KALI (ANTI-LONCAT SAAT KLIK TOMBOL) ---
 components.html("""
     <div id="kotak-sambutan" style="
         background: linear-gradient(90deg, #e8f5e9, #ffffff, #e8f5e9);
@@ -154,7 +154,7 @@ components.html("""
         font-size: 15px;
         font-weight: bold;
         box-shadow: 0 4px 12px rgba(45, 106, 79, 0.1);
-    "></div>
+    ">✨ Halooo, selamat datang di ruang khusus kita... 🤍</div>
 
     <script>
         const daftarPesan = [
@@ -164,20 +164,24 @@ components.html("""
             "🤍 Selamat datang pulang ke ruang khusus kita, Aca. Jaga diri baik-baik ya! ✨"
         ];
 
-        // Mengambil hitungan buka dari memori permanen HP
-        let hitungan = localStorage.getItem("aca_visit_count");
-        if (!hitungan) {
-            hitungan = 1;
-        } else {
-            hitungan = parseInt(hitungan) + 1;
-        }
-        localStorage.setItem("aca_visit_count", hitungan);
+        try {
+            let hitungan = parseInt(localStorage.getItem("aca_visit_v2") || "0");
+            
+            // Hanya tambah hitungan jika ini sesi kunjungan baru (bukan efek klik tombol)
+            if (!sessionStorage.getItem("sesi_aktif_aca")) {
+                hitungan += 1;
+                localStorage.setItem("aca_visit_v2", hitungan);
+                sessionStorage.setItem("sesi_aktif_aca", "true");
+            }
 
-        // Menampilkan pesan urut 1 sampai 4
-        let indeks = Math.min(hitungan - 1, daftarPesan.length - 1);
-        document.getElementById("kotak-sambutan").innerText = daftarPesan[indeks];
+            let indeks = Math.min(Math.max(hitungan - 1, 0), daftarPesan.length - 1);
+            document.getElementById("kotak-sambutan").innerText = daftarPesan[indeks];
+        } catch (e) {
+            // Jika browser mode incognito/privat memblokir storage, tetap tampilkan pesan pertama
+            document.getElementById("kotak-sambutan").innerText = daftarPesan[0];
+        }
     </script>
-""", height=75)
+""", height=80)
 
 # --- LAGU 1: SUASANA HANGAT & BAHAGIA ---
 st.info("🎵 **Lagu 1:** Putar lagu ini dulu yaaa baruu scrool, have funn...")
