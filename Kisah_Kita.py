@@ -401,7 +401,7 @@ if c1 and c2 and c3 and c4:
 # --- LAGU 2: SUASANA MENDALAM & SYAHDU ---
 st.markdown("### 🤍 Pesan Terakhir Sebelum Kita Menepi Sebentar")
 st.warning("🎶 **Lagu 2 (Untuk Dibaca Pelan-pelan):** Jeda (*pause*) lagu yang di atas dulu ya, lalu putar lagu ini sebelum kamu buka surat di bawah...")
-st.video("https://youtu.be")
+st.video("https://youtu.be/aHxxbTq0TXE?si=3TTmH8uDgeCQISKM")
 
 st.markdown("""
 <div class="cerita-box">
