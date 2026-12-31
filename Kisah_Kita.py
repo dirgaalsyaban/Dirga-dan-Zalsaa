@@ -200,6 +200,30 @@ try:
 except:
     st.warning("Foto 1 belum terbaca")
 
+from datetime import date
+
+# --- PENGHITUNG HARI SEJAK PERTAMA KENALAN ---
+# Ganti angka di bawah ini dengan (Tahun, Bulan, Tanggal) hari pertama kalian kenalan!
+tanggal_kenalan = date(2026, 11, 08)  # Contoh: 15 Oktober 2025 -> Ubah sesuai tanggal asli kalian
+hari_ini = date.today()
+selisih_hari = (hari_ini - tanggal_kenalan).days
+
+st.markdown(f"""
+<div style="
+    background: linear-gradient(135deg, #ffffff 0%, #e8f5e9 100%);
+    border: 1.5px solid #52b788;
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    margin: 15px 0;
+    box-shadow: 0 6px 15px rgba(45, 106, 79, 0.08);
+">
+    <span style="font-size: 14px; color: #40916c !important; font-weight: bold;">⏳ JEJAK WAKTU KITA</span><br>
+    <span style="font-size: 32px; font-weight: bold; color: #1b4332 !important;">{selisih_hari} Hari</span><br>
+    <span style="font-size: 14px; color: #2d6a4f !important;">sejak pertama kali kita kenalan & obrolan sederhana itu dimulai 🤍</span>
+</div>
+""", unsafe_allow_html=True)
+
 st.write("")
 
 # --- BAGIAN 2: GALERI KENANGAN ---
@@ -414,41 +438,8 @@ if st.button("Pencett inii yaaa acaaaa ❤️✨", key="btn_utama", use_containe
     </div>
     """, unsafe_allow_html=True)
 
-st.divider()
 
-# --- BAGIAN 5: RUANG CERITA KHUSUS ACAAA ---
-st.markdown("### 📝 Ruang Cerita Khusus Acaaa")
-st.write("Setelah baca semuanya, kalau ada apa-apa yang mau kamu sampaikan, ceritakan, atau tulis buat aku tulis aja semuanya di sini ya:")
 
-if "daftar_cerita" not in st.session_state:
-    st.session_state.daftar_cerita = []
-
-cerita_baru = st.text_area(
-    "Tulis ceritamu di sini...",
-    placeholder="Ketik apa pun yang lagi Aca rasain atau pikirin...",
-    height=150,
-    key="input_cerita"
-)
-
-col_simpan, col_wa = st.columns(2)
-
-with col_simpan:
-    if st.button("💌 Simpan di Halaman Ini", key="btn_simpan_cerita", use_container_width=True):
-        if cerita_baru.strip():
-            from datetime import datetime
-            waktu = datetime.now().strftime("%d %b %Y, %H:%M")
-            st.session_state.daftar_cerita.insert(0, {"waktu": waktu, "isi": cerita_baru})
-            st.success("Ceritamu tersimpan di bawah! ✨")
-        else:
-            st.warning("Tulis dulu ceritanya ya sebelum disimpan 😊")
-
-with col_wa:
-    if cerita_baru.strip():
-        import urllib.parse
-        pesan_wa = urllib.parse.quote(f"Halo Dirga, ini cerita dari ruang cerita kita:\n\n{cerita_baru}")
-        # Ganti 622284314144 dengan nomor WhatsApp kamu (pakai awalan 62)
-        link_wa = f"https://wa.me{pesan_wa}"
-        st.link_button("📲 Kirim Langsung ke WA Dirga", link_wa, use_container_width=True)
 
 if st.session_state.daftar_cerita:
     st.markdown("#### 📖 Catatan Ceritamu:")
