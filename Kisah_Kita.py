@@ -1,9 +1,11 @@
 import streamlit as st
+import streamlit.components.v1 as components
 import random
+from datetime import date
 
 st.set_page_config(page_title="Untuk Zalsabila atau Acaaa, My Favorite Person", page_icon="✨", layout="centered")
 
-# CSS Tema Sage Green & Krem Hangat + Anti-Dark Mode
+# CSS Tema Sage Green & Krem Hangat + Anti-Dark Mode (Sinkron Menyeluruh)
 st.markdown("""
     <style>
     /* Latar belakang gradasi Sage Green & Krem Hangat */
@@ -63,40 +65,40 @@ st.markdown("""
         transform: translateY(-3px);
     }
 
-    .wishlist-card {
-        background: linear-gradient(145deg, #ffffff 0%, #f1f8e9 100%) !important;
-        padding: 18px 15px;
-        border-radius: 18px;
-        border: 1.5px solid #95d5b2;
-        text-align: center;
-        box-shadow: 0 6px 15px rgba(45, 106, 79, 0.08);
-        margin-bottom: 15px;
-        transition: all 0.3s ease;
-    }
-    .wishlist-card small {
-        color: #495057 !important;
-        font-size: 13px;
-    }
-    .wishlist-card:hover {
-        transform: translateY(-8px) scale(1.03);
-        box-shadow: 0 12px 24px rgba(45, 106, 79, 0.18);
-        border-color: #2d6a4f;
-    }
-    .wishlist-title {
-        color: #1b4332 !important;
-        font-weight: bold;
-        font-size: 18px;
-        margin-bottom: 4px;
-    }
-
     /* Kotak Kapsul Pesan agar teks gelap & terbaca jelas */
     [data-testid="stExpander"] {
-        background-color: rgba(255, 255, 255, 0.95) !important;
+        background-color: rgba(255, 255, 255, 0.96) !important;
         border-radius: 15px !important;
         border: 1px solid #b7e4c7 !important;
     }
     [data-testid="stExpander"] * {
         color: #212529 !important;
+    }
+
+    /* Kotak Ketik (Text Area) Anti-Dark Mode agar tulisan terbaca jelas */
+    textarea, [data-baseweb="textarea"], [data-baseweb="base-input"] {
+        background-color: rgba(255, 255, 255, 0.98) !important;
+        color: #1b4332 !important;
+        caret-color: #1b4332 !important;
+        border-radius: 15px !important;
+    }
+    [data-baseweb="base-input"] {
+        border: 1.5px solid #52b788 !important;
+        box-shadow: 0 4px 12px rgba(45, 106, 79, 0.08) !important;
+    }
+    textarea::placeholder {
+        color: #6c757d !important;
+        opacity: 1 !important;
+    }
+
+    /* Pop-up Dialog Wishlist Anti-Dark Mode */
+    div[role="dialog"] {
+        background-color: #f8fcf9 !important;
+        border: 2px solid #52b788 !important;
+        border-radius: 20px !important;
+    }
+    div[role="dialog"] * {
+        color: #1b4332 !important;
     }
 
     [data-testid="stImage"] img {
@@ -138,7 +140,6 @@ st.markdown("""
 # --- HEADER ---
 st.markdown('<div class="judul-utama">✨ Aku, Kamu, & Doa ✨</div>', unsafe_allow_html=True)
 st.markdown('<div class="subjudul">"Setiap pertemuan selalu menyimpan rencana terbaik-Nya."</div>', unsafe_allow_html=True)
-import streamlit.components.v1 as components
 
 # --- KARTU SAMBUTAN URUT 4 KALI (TERSIMPAN PERMANEN DI BROWSER HP) ---
 components.html("""
@@ -183,6 +184,7 @@ st.info("🎵 **Lagu 1:** Putar lagu ini dulu yaaa baruu scrool, have funn...")
 st.video("https://youtu.be/Zb7asm6AD7U?si=7BtWqco0KgxunLhB")
 
 st.divider()
+
 # --- MOOD CHECK-IN ACAAA ---
 st.markdown("### 🌤️ Gimana Perasaan Acaaa Hari Ini?")
 mood = st.radio(
@@ -196,11 +198,12 @@ if mood == "😊 Lagi senang & bersyukur":
 elif mood == "🥺 Lagi kangen":
     st.info("cieeee kangenn yaaa, emangg iyaa aku bikin kangenn. jangan lama lama melamunnya yaa cantikk.... Senyumm duluuu, kalau tibaa-tibaa kangen orang, berartii orang yang dikangenin lagii butuh doaa, doainn yaaa.... 🤍")
 elif mood == "😮‍💨 Lagi capek sama hari ini":
-    st.warning("Istirahat dulu yaaa, acaa. Tarik napas dalam-dalam, minum air putih, dan jangan terlalu keras sama diri sendiri. acaa sudah hebat banget hari ini. acaa bolehh capee, acaa bolehh istirahatt sejenakk tapii acaa gaa bolehh nyerahh atass apaa yang sudahh acaa mulaiii. Allah SWT tidak pernah membebani seseorang melainkan dengan kesanggupannya, jangan biarkan satu hari buruk membuatmu lupaa betapaa kuatnyaa kamu selama inii. acaa hebatt bisaa bertahan sejauhh inii akuu selaluu banggaaa.  🌿")
+    st.warning("Istirahat dulu yaaa, acaa. Tarik napas dalam-dalam, minum air putih, dan jangan terlalu keras sama diri sendiri. acaa sudah hebat banget hari ini. acaa bolehh capee, acaa bolehh istirahatt sejenakk tapii acaa gaa bolehh nyerahh atass apaa yang sudahh acaa mulaiii. Allah SWT tidak pernah membebani seseorang melainkan dengan kesanggupannya, jangan biarkan satu hari buruk membuatmu lupaa betapaa kuatnyaa kamu selama inii. acaa hebatt bisaa bertahan sejauhh inii akuu selaluu banggaaa. 🌿")
 elif mood == "🌧️ Lagi sedih / overthinking":
     st.error("Kalau kepalanya lagi ramai atau hatinya lagi berat, tarik napas pelan-pelan dan titipin semuanya lewat doa yaaa ga apaa apaa buat nangis bukan berarti acaa cengeng ituu tandaa bahwaa acaa juga manusiaa. bersama kesulitan itu ada kemudahan acaaa nggak pernah benar-benar sendirian kokk. kalau sudah agak baikan ingatt susun kembalii motivasii acaa, karenaa banyak mimpii kerenn yang menunggu semangatt terus ya favorite person akuuh love youuu moree. 🫂")
 
 st.divider()
+
 # --- BAGIAN 1: AWAL MULA BERTEMU ---
 st.markdown("### 🌿 Awal Mula Cerita Kita")
 st.markdown("""
@@ -217,11 +220,8 @@ try:
 except:
     st.warning("Foto 1 belum terbaca")
 
-from datetime import date
-
 # --- PENGHITUNG HARI SEJAK PERTAMA KENALAN ---
-# Ganti angka di bawah ini dengan (Tahun, Bulan, Tanggal) hari pertama kalian kenalan!
-tanggal_kenalan = date(2026, 11, 8)  # Contoh: 15 Oktober 2025 -> Ubah sesuai tanggal asli kalian
+tanggal_kenalan = date(2026, 11, 8)
 hari_ini = date.today()
 selisih_hari = (hari_ini - tanggal_kenalan).days
 
@@ -280,7 +280,10 @@ def lihat_foto_wishlist(judul, cerita, daftar_foto):
     st.subheader(judul)
     st.write(cerita)
     for foto in daftar_foto:
-        st.image(foto, use_container_width=True)
+        try:
+            st.image(foto, use_container_width=True)
+        except:
+            st.warning(f"Foto {foto} belum terbaca")
 
 w1, w2, w3 = st.columns(3)
 
@@ -394,11 +397,11 @@ c4 = st.checkbox("💍 Bertemu kembali di waktu yang paling tepat dengan kesiapa
 if c1 and c2 and c3 and c4:
     st.balloons()
     st.success("✨ Selamat Tahun Baru 2027, Aca! Bismillah, semoga semesta memudahkan semua niat baik kita. 🤲🤍")
-    
+
 # --- LAGU 2: SUASANA MENDALAM & SYAHDU ---
 st.markdown("### 🤍 Pesan Terakhir Sebelum Kita Menepi Sebentar")
 st.warning("🎶 **Lagu 2 (Untuk Dibaca Pelan-pelan):** Jeda (*pause*) lagu yang di atas dulu ya, lalu putar lagu ini sebelum kamu buka surat di bawah...")
-st.video("https://youtu.be/aHxxbTq0TXE?si=q2_aoQGoGQbvKX2E")
+st.video("https://youtu.be")
 
 st.markdown("""
 <div class="cerita-box">
@@ -425,15 +428,15 @@ if st.button("Pencett inii yaaa acaaaa ❤️✨", key="btn_utama", use_containe
             animation: jatuh-romantis 4.5s linear forwards;
         }
         </style>
-        <div class="partikel-cinta" style="left: 8%; animation-delay: 7s;">❤️</div>
-        <div class="partikel-cinta" style="left: 18%; animation-delay: 0.7s;">🌸</div>
-        <div class="partikel-cinta" style="left: 28%; animation-delay: 0.7s;">🤍</div>
+        <div class="partikel-cinta" style="left: 8%; animation-delay: 0s;">❤️</div>
+        <div class="partikel-cinta" style="left: 18%; animation-delay: 0.4s;">🌸</div>
+        <div class="partikel-cinta" style="left: 28%; animation-delay: 0.1s;">🤍</div>
         <div class="partikel-cinta" style="left: 38%; animation-delay: 0.7s;">✨</div>
         <div class="partikel-cinta" style="left: 48%; animation-delay: 0.2s;">🌷</div>
         <div class="partikel-cinta" style="left: 58%; animation-delay: 0.5s;">❤️</div>
         <div class="partikel-cinta" style="left: 68%; animation-delay: 0.3s;">🌸</div>
         <div class="partikel-cinta" style="left: 78%; animation-delay: 0.8s;">🤍</div>
-        <div class="partikel-cinta" style="left: 88%; animation-delay: 0.7s;">✨</div>
+        <div class="partikel-cinta" style="left: 88%; animation-delay: 0.1s;">✨</div>
         <div class="partikel-cinta" style="left: 94%; animation-delay: 0.6s;">🌷</div>
     """, unsafe_allow_html=True)
 
@@ -470,7 +473,6 @@ pesan_aca = st.text_area(
 
 if st.button("Terbangkan ke Jalur Langit 🕊️✨", key="btn_merpati", use_container_width=True):
     if pesan_aca.strip() != "":
-        # Animasi Banyak Burung Merpati Terbang ke Atas
         st.markdown("""
             <style>
             @keyframes terbang-merpati {
@@ -478,15 +480,9 @@ if st.button("Terbangkan ke Jalur Langit 🕊️✨", key="btn_merpati", use_con
                     transform: translateY(105vh) translateX(0px) scale(0.8) rotate(0deg); 
                     opacity: 0; 
                 }
-                15% { 
-                    opacity: 1; 
-                }
-                50% { 
-                    transform: translateY(45vh) translateX(25px) scale(1.1) rotate(-10deg); 
-                }
-                85% { 
-                    opacity: 1; 
-                }
+                15% { opacity: 1; }
+                50% { transform: translateY(45vh) translateX(25px) scale(1.1) rotate(-10deg); }
+                85% { opacity: 1; }
                 100% { 
                     transform: translateY(-15vh) translateX(-20px) scale(1.3) rotate(10deg); 
                     opacity: 0; 
@@ -519,8 +515,3 @@ if st.button("Terbangkan ke Jalur Langit 🕊️✨", key="btn_merpati", use_con
         st.success("🤍 Pesan dan doamu sudah diterbangkan ke jalur langit. Tetap kuattt dan jaga diriii yaaaa, acaaa sayanggg!")
     else:
         st.warning("Tulis dulu pesan atau doanya di kotak atas sebelum diterbangin yaaaa, Ca 🤍")
-
-
-
-
-
