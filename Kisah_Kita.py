@@ -204,7 +204,7 @@ from datetime import date
 
 # --- PENGHITUNG HARI SEJAK PERTAMA KENALAN ---
 # Ganti angka di bawah ini dengan (Tahun, Bulan, Tanggal) hari pertama kalian kenalan!
-tanggal_kenalan = date(2026, 11, 08)  # Contoh: 15 Oktober 2025 -> Ubah sesuai tanggal asli kalian
+tanggal_kenalan = date(2026, 11, 8)  # Contoh: 15 Oktober 2025 -> Ubah sesuai tanggal asli kalian
 hari_ini = date.today()
 selisih_hari = (hari_ini - tanggal_kenalan).days
 
