@@ -370,13 +370,13 @@ st.markdown("### 🎲 Pengingat Acak Buat Aca Hari Ini")
 st.write("Tekan tombol di bawah ini tiap kali acaa buka web ini lagi ya:")
 
 daftar_pengingat = [
-    "✨ Jangan lupa makan dan istirahat yang cukup hari ini ya, Ca.",
-    "🤲 Namamu selalu ada di setiap doaku lewat jalur langit.",
+    "✨ Jangan lupa makan dan istirahat yang cukup hari ini yaaa, acaaaa sayangg .",
+    "🤲 jangan pernahh bosan buatt berdoaa....",
     "🏔️ Ingat ya, kita masih punya janji ke Merbabu, Banda Neira, dan Ranu Kumbolo!",
     "🤍 Kalau hari ini terasa berat, ingat kalau kamu hebat sudah bertahan sejauh ini.",
     "🏡 Pelan-pelan kita lagi sama-sama mengusahakan rumah dan masa depan itu.",
     "🌙 Jaga hati dan jaga diri baik-baik di sana ya, Ca.",
-    "💫 Jarak dan diam kita sekarang cuma sementara—untuk versi terbaik kita nanti."
+    "💫 Jarak dan diam kita sekarang cuma sementara untuk versi terbaik kita nanti."
 ]
 
 if st.button("Ambil Pengingat Hari Ini 💌", key="btn_acak", use_container_width=True):
