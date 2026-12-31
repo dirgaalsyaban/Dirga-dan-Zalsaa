@@ -232,7 +232,7 @@ st.divider()
 
 # --- BAGIAN 3: WISHLIST IMPIAN BERDUA ---
 st.markdown("### 🏔️ Wishlist Kita yang Harus Terwujud")
-st.write("Sentuh kartunya—ini tempat-tempat yang bakal kita datangi bareng nanti saat waktunya tiba:")
+st.write("Sentuh kartunya ini tempat-tempat yang bakal kita datangi bareng nanti saat waktunya tiba:")
 
 @st.dialog("Kenangan & Impian Kita ✨")
 def lihat_foto_wishlist(judul, cerita, daftar_foto):
@@ -413,3 +413,44 @@ if st.button("Pencett inii yaaa acaaaa ❤️✨", key="btn_utama", use_containe
         </small>
     </div>
     """, unsafe_allow_html=True)
+
+st.divider()
+
+# --- BAGIAN 5: RUANG CERITA KHUSUS ACAAA ---
+st.markdown("### 📝 Ruang Cerita Khusus Acaaa")
+st.write("Setelah baca semuanya, kalau ada apa-apa yang mau kamu sampaikan, ceritakan, atau tulis buat aku tulis aja semuanya di sini ya:")
+
+if "daftar_cerita" not in st.session_state:
+    st.session_state.daftar_cerita = []
+
+cerita_baru = st.text_area(
+    "Tulis ceritamu di sini...",
+    placeholder="Ketik apa pun yang lagi Aca rasain atau pikirin...",
+    height=150,
+    key="input_cerita"
+)
+
+col_simpan, col_wa = st.columns(2)
+
+with col_simpan:
+    if st.button("💌 Simpan di Halaman Ini", key="btn_simpan_cerita", use_container_width=True):
+        if cerita_baru.strip():
+            from datetime import datetime
+            waktu = datetime.now().strftime("%d %b %Y, %H:%M")
+            st.session_state.daftar_cerita.insert(0, {"waktu": waktu, "isi": cerita_baru})
+            st.success("Ceritamu tersimpan di bawah! ✨")
+        else:
+            st.warning("Tulis dulu ceritanya ya sebelum disimpan 😊")
+
+with col_wa:
+    if cerita_baru.strip():
+        import urllib.parse
+        pesan_wa = urllib.parse.quote(f"Halo Dirga, ini cerita dari ruang cerita kita:\n\n{cerita_baru}")
+        # Ganti 622284314144 dengan nomor WhatsApp kamu (pakai awalan 62)
+        link_wa = f"https://wa.me{pesan_wa}"
+        st.link_button("📲 Kirim Langsung ke WA Dirga", link_wa, use_container_width=True)
+
+if st.session_state.daftar_cerita:
+    st.markdown("#### 📖 Catatan Ceritamu:")
+    for item in st.session_state.daftar_cerita:
+        st.info(f"**🕒 {item['waktu']}**\n\n{item['isi']}")
