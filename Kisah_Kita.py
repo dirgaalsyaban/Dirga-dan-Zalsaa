@@ -1,13 +1,21 @@
 import streamlit as st
+import random
 
 st.set_page_config(page_title="Untuk Zalsabila atau Acaaa, My Favorite Person", page_icon="✨", layout="centered")
 
-# CSS Animasi Hidup (Partikel Melayang, Efek Hover, & Tombol Berdenyut)
+# CSS Tema Sage Green & Krem Hangat + Anti-Dark Mode
 st.markdown("""
     <style>
+    /* Latar belakang gradasi Sage Green & Krem Hangat */
     .stApp {
-        background: linear-gradient(135deg, #fff0f5 0%, #fce4ec 40%, #f3e5f5 100%);
+        background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 45%, #fffde7 100%) !important;
+        color: #1b3b2b !important;
         overflow-x: hidden;
+    }
+
+    /* Mengunci semua judul & teks agar tetap gelap dan terbaca jelas di Dark Mode */
+    h1, h2, h3, h4, p, span, label, .stMarkdown {
+        color: #1b4332 !important;
     }
 
     @keyframes float {
@@ -17,19 +25,19 @@ st.markdown("""
     }
 
     .judul-utama {
-        color: #c2185b;
+        color: #2d6a4f !important;
         text-align: center;
         font-family: 'Georgia', serif;
         font-size: 38px;
         font-weight: bold;
-        text-shadow: 2px 2px 8px rgba(194, 24, 91, 0.25);
+        text-shadow: 2px 2px 8px rgba(45, 106, 79, 0.2);
         animation: float 3.5s ease-in-out infinite;
         margin-bottom: 5px;
     }
 
     .subjudul {
         text-align: center;
-        color: #6a1b9a;
+        color: #40916c !important;
         font-style: italic;
         font-size: 16px;
         margin-bottom: 25px;
@@ -38,61 +46,78 @@ st.markdown("""
     .cerita-box {
         font-size: 17px;
         line-height: 1.75;
-        color: #2c2c2c;
+        color: #212529 !important;
         text-align: justify;
-        background: rgba(255, 255, 255, 0.92);
-        backdrop-filter: blur(12px);
+        background: rgba(255, 255, 255, 0.96) !important;
         padding: 25px;
         border-radius: 20px;
-        border-left: 6px solid #ec407a;
-        box-shadow: 0 10px 25px rgba(233, 30, 99, 0.12);
+        border-left: 6px solid #52b788;
+        box-shadow: 0 10px 25px rgba(45, 106, 79, 0.1);
         margin-bottom: 25px;
         transition: transform 0.3s ease;
+    }
+    .cerita-box * {
+        color: #212529 !important;
     }
     .cerita-box:hover {
         transform: translateY(-3px);
     }
 
     .wishlist-card {
-        background: linear-gradient(145deg, #ffffff 0%, #fff0f6 100%);
+        background: linear-gradient(145deg, #ffffff 0%, #f1f8e9 100%) !important;
         padding: 18px 15px;
         border-radius: 18px;
-        border: 1.5px solid #f48fb1;
+        border: 1.5px solid #95d5b2;
         text-align: center;
-        box-shadow: 0 6px 15px rgba(233, 30, 99, 0.08);
+        box-shadow: 0 6px 15px rgba(45, 106, 79, 0.08);
         margin-bottom: 15px;
         transition: all 0.3s ease;
     }
+    .wishlist-card small {
+        color: #495057 !important;
+        font-size: 13px;
+    }
     .wishlist-card:hover {
         transform: translateY(-8px) scale(1.03);
-        box-shadow: 0 12px 24px rgba(233, 30, 99, 0.2);
-        border-color: #d81b60;
+        box-shadow: 0 12px 24px rgba(45, 106, 79, 0.18);
+        border-color: #2d6a4f;
     }
     .wishlist-title {
-        color: #ad1457;
+        color: #1b4332 !important;
         font-weight: bold;
         font-size: 18px;
         margin-bottom: 4px;
     }
 
+    /* Kotak Kapsul Pesan agar teks gelap & terbaca jelas */
+    [data-testid="stExpander"] {
+        background-color: rgba(255, 255, 255, 0.95) !important;
+        border-radius: 15px !important;
+        border: 1px solid #b7e4c7 !important;
+    }
+    [data-testid="stExpander"] * {
+        color: #212529 !important;
+    }
+
     [data-testid="stImage"] img {
         border-radius: 16px;
         border: 6px solid white;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
         transition: transform 0.35s ease;
     }
     [data-testid="stImage"] img:hover {
         transform: scale(1.02) rotate(1deg);
     }
 
+    /* Gaya Tombol */
     @keyframes pulse-btn {
-        0% { box-shadow: 0 0 0 0 rgba(233, 30, 99, 0.5); }
-        70% { box-shadow: 0 0 0 14px rgba(233, 30, 99, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(233, 30, 99, 0); }
+        0% { box-shadow: 0 0 0 0 rgba(64, 145, 108, 0.5); }
+        70% { box-shadow: 0 0 0 14px rgba(64, 145, 108, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(64, 145, 108, 0); }
     }
-    div.stButton > button:first-child {
-        background: linear-gradient(90deg, #ec407a 0%, #ab47bc 100%);
-        color: white;
+    div.stButton > button {
+        background: linear-gradient(90deg, #40916c 0%, #2d6a4f 100%) !important;
+        color: white !important;
         font-weight: bold;
         font-size: 17px;
         border: none;
@@ -100,9 +125,11 @@ st.markdown("""
         padding: 12px 24px;
         animation: pulse-btn 2s infinite;
     }
-    div.stButton > button:first-child:hover {
-        background: linear-gradient(90deg, #d81b60 0%, #8e24aa 100%);
-        color: white;
+    div.stButton > button p {
+        color: white !important;
+    }
+    div.stButton > button:hover {
+        background: linear-gradient(90deg, #2d6a4f 0%, #1b4332 100%) !important;
         transform: scale(1.02);
     }
     </style>
@@ -114,12 +141,12 @@ st.markdown('<div class="subjudul">"Setiap pertemuan sederhana selalu menyimpan 
 
 # --- LAGU 1: SUASANA HANGAT & BAHAGIA ---
 st.info("🎵 **Lagu 1 (Momen Bahagia):** Putar lagu ini dulu yaaa baruu scrool, have funn...")
-st.video("https://youtu.be/7SqNVv98e8Q?si=LOeK8O2zNL5ijCOX")
+st.video("https://youtu.be")
 
 st.divider()
 
 # --- BAGIAN 1: AWAL MULA BERTEMU ---
-st.markdown("### 🌸 Awal Mula Cerita Kita")
+st.markdown("### 🌿 Awal Mula Cerita Kita")
 st.markdown("""
 <div class="cerita-box">
     Hai acaaaaaaaaaaaa, acaa pastiii bacaa ini dalamm hatiii wakakkakakakak...<br><br>
@@ -146,7 +173,7 @@ with col1:
         st.warning("Foto 2 belum terbaca")
 with col2:
     try:
-        st.image("foto3.jpg.jpeg", caption="🌸 Senyum favoritku", use_container_width=True)
+        st.image("foto3.jpg.jpeg", caption="🌿 Senyum favoritku", use_container_width=True)
     except:
         st.warning("Foto 3 belum terbaca")
 
@@ -178,11 +205,11 @@ with w3:
 
 st.divider()
 
-# --- TAMBAHAN 1: GAMBARAN RUMAH YANG KITA USAHAKAN ---
+# --- GAMBARAN RUMAH YANG KITA USAHAKAN ---
 st.markdown("### 🏡 Rumah yang Kita Usahakan")
 st.markdown("""
-<div class="cerita-box" style="border-left: 6px solid #ab47bc;">
-    <b style="color: #8e24aa; font-size: 18px;">✨ Gambaran Rumah Impian Kita</b><br><br>
+<div class="cerita-box" style="border-left: 6px solid #2d6a4f;">
+    <b style="color: #1b4332 !important; font-size: 18px;">✨ Gambaran Rumah Impian Kita</b><br><br>
     <i>"Kita usahakan rumah itu, dari depan akan tampak sederhana, tapi kebunnya luas, tanamannya mewah megah..."</i><br><br>
     🏡 <b>Tampak Sederhana & Hangat:</b> Rumah yang tenang, dibuat kuat, dan dirancang muat untuk segala cerita kita.<br>
     🕯️ <b>Penerangan & Wangi Favorit:</b> Urusan perabotan dan wangi-wangian bakal aku serahkan sepenuhnya pada selera Aca.<br>
@@ -192,13 +219,13 @@ st.markdown("""
 
 st.divider()
 
-# --- TAMBAHAN 2: DOA & PENGINGAT AYAT AL-QUR'AN ---
+# --- DOA & PENGINGAT AYAT AL-QUR'AN ---
 st.markdown("### 🤲 Doa & Pengingat Jalur Langit")
 
 st.markdown("""
-<div class="cerita-box" style="text-align: center; border-left: 6px solid #8e24aa;">
-    <b style="color: #8e24aa; font-size: 18px;">QS. Al-Furqan: 74</b><br><br>
-    <p style="font-size: 24px; line-height: 1.9; direction: rtl; color: #222;">
+<div class="cerita-box" style="text-align: center; border-left: 6px solid #40916c;">
+    <b style="color: #1b4332 !important; font-size: 18px;">QS. Al-Furqan: 74</b><br><br>
+    <p style="font-size: 24px; line-height: 1.9; direction: rtl; color: #111 !important;">
         رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا
     </p>
     <i>"Ya Tuhan kami, anugerahkanlah kepada kami pasangan dan keturunan kami sebagai penyenang hati (kami), dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa."</i>
@@ -206,9 +233,9 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.markdown("""
-<div class="cerita-box" style="text-align: center; border-left: 6px solid #ec407a;">
-    <b style="color: #c2185b; font-size: 18px;">QS. Ar-Rum: 21</b><br><br>
-    <p style="font-size: 24px; line-height: 1.9; direction: rtl; color: #222;">
+<div class="cerita-box" style="text-align: center; border-left: 6px solid #52b788;">
+    <b style="color: #1b4332 !important; font-size: 18px;">QS. Ar-Rum: 21</b><br><br>
+    <p style="font-size: 24px; line-height: 1.9; direction: rtl; color: #111 !important;">
         وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِقَوْمٍ يَتَفَكَّرُونَ
     </p>
     <i>"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</i>
@@ -232,10 +259,29 @@ with st.expander("💍 Buka untuk mengingat janji kita"):
 
 st.divider()
 
+# --- FITUR ANTI-BOSAN: PENGINGAT ACAK HARIAN ---
+st.markdown("### 🎲 Pengingat Acak Buat Aca Hari Ini")
+st.write("Tekan tombol di bawah ini tiap kali kamu buka web ini lagi ya:")
+
+daftar_pengingat = [
+    "✨ Jangan lupa makan dan istirahat yang cukup hari ini ya, Ca.",
+    "🤲 Namamu selalu ada di setiap doaku lewat jalur langit.",
+    "🏔️ Ingat ya, kita masih punya janji ke Merbabu, Banda Neira, dan Ranu Kumbolo!",
+    "🤍 Kalau hari ini terasa berat, ingat kalau kamu hebat sudah bertahan sejauh ini.",
+    "🏡 Pelan-pelan kita lagi sama-sama mengusahakan rumah dan masa depan itu.",
+    "🌙 Jaga hati dan jaga diri baik-baik di sana ya, Ca.",
+    "💫 Jarak dan diam kita sekarang cuma sementara—untuk versi terbaik kita nanti."
+]
+
+if st.button("Ambil Pengingat Hari Ini 💌", key="btn_acak", use_container_width=True):
+    st.success(random.choice(daftar_pengingat))
+
+st.divider()
+
 # --- LAGU 2: SUASANA MENDALAM & SYAHDU ---
 st.markdown("### 🤍 Pesan Terakhir Sebelum Kita Menepi Sebentar")
 st.warning("🎶 **Lagu 2 (Untuk Dibaca Pelan-pelan):** Jeda (*pause*) lagu yang di atas dulu ya, lalu putar lagu ini sebelum kamu buka surat di bawah...")
-st.video("https://youtu.be/aHxxbTq0TXE?si=w-YhuLR5_KUWBOMM")
+st.video("https://youtu.be")
 
 st.markdown("""
 <div class="cerita-box">
@@ -244,8 +290,8 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# Tombol Kejutan Utama dengan Animasi Berdenyut
-if st.button("Pencett inii yaaa acaaaa ❤️✨", use_container_width=True):
+# --- TOMBOL KEJUTAN UTAMA & SURAT LENGKAP ---
+if st.button("Pencett inii yaaa acaaaa ❤️✨", key="btn_utama", use_container_width=True):
     st.snow()
     st.success("🤍 Aku sayang banget sama Acaaa, selamat membacaa.")
     st.markdown("""
