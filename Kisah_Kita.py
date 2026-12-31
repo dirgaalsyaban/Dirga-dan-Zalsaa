@@ -593,8 +593,144 @@ if st.session_state.buka_kejutan:
 
     # Buket Bunga Tulip 3D Interaktif
     st.markdown("#### 🌷 Buket Tulip Khusus Buat Aca (Bisa Diputar & Di-zoom 3D!)")
-    st.plotly_chart(buat_buket_tulip(tema="pink"), use_container_width=True)
+   components.html("""
+    <div style="display:flex; justify-content:center; background:#070a09; border-radius:18px; padding:10px;">
+      <canvas id="tulipCanvas" width="360" height="440" style="max-width:100%; cursor:grab;"></canvas>
+    </div>
+    <script>
+    const canvas = document.getElementById('tulipCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    const pts = [];
 
+    for (let i = 0; i < 65; i++) {
+      const t = i / 64;
+      const y = -160 + t * 260;
+      let r = t < 0.32 ? 22 + (0.32 - t) * 55 : 22 + ((t - 0.32) / 0.68) * 115;
+      const steps = Math.max(24, Math.floor(r * 0.7));
+      for (let j = 0; j < steps; j++) {
+        const a = (j / steps) * Math.PI * 2;
+        const wave = t > 0.35 ? Math.sin(a * 5) * 9 * ((t - 0.35) / 0.65) : 0;
+        const rr = r + wave;
+        const shade = 155 + Math.floor(Math.sin(a * 3) * 20 + t * 35);
+        pts.push({
+          x: Math.cos(a) * rr,
+          y: y,
+          z: Math.sin(a) * rr,
+          c: `rgb(${shade}, ${Math.floor(shade*0.82)}, ${Math.floor(shade*0.63)})`,
+          s: 2.3
+        });
+      }
+    }
+
+    for (let row = -4; row <= 4; row += 4) {
+      for (let j = 0; j < 45; j++) {
+        const a = (j / 45) * Math.PI * 2;
+        pts.push({ x: Math.cos(a)*25, y: -76 + row, z: Math.sin(a)*25, c: 'rgb(245, 110, 145)', s: 2.8 });
+      }
+    }
+
+    const flowers = [
+      {x: 0, z: 0, h: 130, tx: 0, tz: 0},
+      {x: -50, z: 30, h: 108, tx: -0.25, tz: 0.15},
+      {x: 50, z: 26, h: 114, tx: 0.25, tz: 0.12},
+      {x: -35, z: -46, h: 104, tx: -0.18, tz: -0.22},
+      {x: 40, z: -40, h: 110, tx: 0.20, tz: -0.20},
+      {x: -65, z: -8, h: 88, tx: -0.35, tz: -0.05},
+      {x: 64, z: -10, h: 92, tx: 0.35, tz: -0.05}
+    ];
+
+    flowers.forEach(f => {
+      for (let k = 0; k <= 35; k++) {
+        const t = k / 35;
+        pts.push({
+          x: f.x * t,
+          y: -76 + (f.h + 76) * t,
+          z: f.z * t,
+          c: 'rgb(70, 145, 60)',
+          s: 2.5
+        });
+      }
+      for (let p = 0; p < 6; p++) {
+        const baseA = (p * Math.PI) / 3;
+        const outer = p % 2 === 0;
+        for (let si = 0; si <= 16; si++) {
+          const s = si / 16;
+          const outline = Math.pow(Math.sin(Math.PI * (0.15 + 0.65 * s)), 0.6) * Math.pow(1 - Math.pow(s, 5), 0.45);
+          const rad = (outer ? 26 : 21) * outline + 4 * Math.sin(Math.PI * s);
+          for (let ui = -5; ui <= 5; ui++) {
+            const u = ui / 5;
+            const ang = baseA + 0.78 * outline * u;
+            const px = Math.cos(ang) * rad;
+            const pz = Math.sin(ang) * rad;
+            const py = s * 54;
+            const rCol = Math.floor(210 + 45 * s);
+            const gCol = Math.floor(45 + 100 * s);
+            const bCol = Math.floor(105 + 75 * s);
+            pts.push({
+              x: f.x + px + py * f.tx,
+              y: f.h + py,
+              z: f.z + pz + py * f.tz,
+              c: `rgb(${rCol},${gCol},${bCol})`,
+              s: 2.6
+            });
+          }
+        }
+      }
+    });
+
+    for (let i = 0; i < 100; i++) {
+      pts.push({
+        x: (Math.random() - 0.5) * 260,
+        y: (Math.random() - 0.45) * 320,
+        z: (Math.random() - 0.5) * 260,
+        c: 'rgb(248, 140, 170)',
+        s: 2.4,
+        float: true,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    let rotY = 0.4, rotX = 0.12, dragging = false, lastX = 0, lastY = 0;
+    canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener('pointerup', () => dragging = false);
+    window.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      rotY += (e.clientX - lastX) * 0.01;
+      rotX = Math.max(-0.5, Math.min(0.6, rotX + (e.clientY - lastY) * 0.01));
+      lastX = e.clientX; lastY = e.clientY;
+    });
+
+    let tick = 0;
+    function render() {
+      tick += 0.02;
+      if (!dragging) rotY += 0.008;
+      ctx.fillStyle = '#070a09';
+      ctx.fillRect(0, 0, W, H);
+
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+      const proj = pts.map(p => {
+        let py = p.float ? p.y + Math.sin(tick + p.phase) * 6 : p.y;
+        let x1 = p.x * cosY - p.z * sinY;
+        let z1 = p.z * cosY + p.x * sinY;
+        let y2 = py * cosX - z1 * sinX;
+        let z2 = z1 * cosX + py * sinX;
+        let scale = 420 / (420 + z2);
+        return { sx: W / 2 + x1 * scale, sy: H / 2 - y2 * scale + 15, z: z2, c: p.c, s: p.s * scale };
+      });
+
+      proj.sort((a, b) => b.z - a.z);
+      for (const p of proj) {
+        ctx.fillStyle = p.c;
+        ctx.fillRect(p.sx - p.s / 2, p.sy - p.s / 2, p.s, p.s);
+      }
+      requestAnimationFrame(render);
+    }
+    render();
+    </script>
+    """, height=475)
     st.markdown("""
     <div class="cerita-box">
         <i>for my favorite person,</i><br><br>
