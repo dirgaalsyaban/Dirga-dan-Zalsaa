@@ -140,33 +140,37 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-# --- FUNGSI BUKET BUNGA TULIP 3D DIAMOND ART ---
 @st.cache_data
 def buat_buket_tulip(tema="pink"):
     rng = np.random.default_rng(42)
     x_all, y_all, z_all, colors = [], [], [], []
 
+    # 7 Kuntum Tulip mekar dengan posisi bertingkat & menyebar alami
     posisi_bunga = [
-        (0, 0, 1.2, 0, 0),
-        (-0.35, 0.2, 1.05, 0.25, -0.15),
-        (0.35, 0.15, 1.1, -0.25, -0.1),
-        (-0.2, -0.3, 1.0, 0.15, 0.25),
-        (0.25, -0.25, 1.05, -0.2, 0.2)
+        (0.0, 0.0, 1.45, 0.0, 0.0),
+        (-0.28, 0.18, 1.32, -0.22, 0.15),
+        (0.28, 0.16, 1.35, 0.22, 0.12),
+        (-0.18, -0.25, 1.28, -0.15, -0.22),
+        (0.22, -0.22, 1.30, 0.18, -0.20),
+        (-0.36, -0.04, 1.18, -0.32, -0.05),
+        (0.35, -0.05, 1.20, 0.30, -0.05),
     ]
 
     for bx, by, bz, tilt_x, tilt_y in posisi_bunga:
+        # 1. Kelopak Tulip Mekar (6 kelopak per bunga)
         for petal in range(6):
             outer = petal % 2 == 0
-            s = np.linspace(0, 1, 25)[:, None]
-            u = np.linspace(-1, 1, 20)[None, :]
-            outline = np.sin(np.pi * (0.15 + 0.62 * s)) ** 0.65 * (1 - s ** 6) ** 0.55
+            s = np.linspace(0, 1, 22)[:, None]
+            u = np.linspace(-1, 1, 18)[None, :]
+            # Bentuk mangkuk tulip khas
+            outline = np.sin(np.pi * (0.12 + 0.68 * s)) ** 0.6 * (1 - s ** 5) ** 0.45
 
-            r = (0.18 if outer else 0.15) * outline
-            angle = (2 * np.pi * petal / 6) + 0.8 * outline * u
+            r = (0.17 if outer else 0.14) * outline + 0.03 * np.sin(np.pi * s)
+            angle = (2 * np.pi * petal / 6) + 0.85 * outline * u
 
             px = r * np.cos(angle)
             py = r * np.sin(angle)
-            pz = s * 0.45
+            pz = s * 0.38
 
             px_rot = px + pz * tilt_x + bx
             py_rot = py + pz * tilt_y + by
@@ -176,67 +180,101 @@ def buat_buket_tulip(tema="pink"):
             y_all.extend(py_rot.flatten())
             z_all.extend(pz_rot.flatten())
 
-            for val in s.repeat(20, axis=1).flatten():
+            for val in s.repeat(18, axis=1).flatten():
                 if tema == "biru":
-                    colors.append(f"rgb({int(60 + 70*val)}, {int(140 + 75*val)}, {int(220 + 35*val)})")
+                    colors.append(f"rgb({int(45 + 85*val)}, {int(135 + 85*val)}, {int(225 + 30*val)})")
                 else:
-                    colors.append(f"rgb({int(210 + 45*val)}, {int(60 + 90*val)}, {int(110 + 70*val)})")
+                    colors.append(f"rgb({int(215 + 40*val)}, {int(45 + 105*val)}, {int(105 + 80*val)})")
 
-        # Tangkai Hijau
-        t = np.linspace(0, bz, 40)
-        x_all.extend(t * tilt_x + bx * (t / bz))
-        y_all.extend(t * tilt_y + by * (t / bz))
-        z_all.extend(t)
-        colors.extend(["rgb(75, 130, 65)"] * len(t))
+        # 2. Tangkai Hijau dari dasar buket (z=0.35) ke dasar bunga
+        t = np.linspace(0, 1, 35)
+        x_all.extend(bx * t)
+        y_all.extend(by * t)
+        z_all.extend(0.35 + (bz - 0.35) * t)
+        colors.extend(["rgb(65, 135, 55)"] * len(t))
 
-    # Kertas Pembungkus Buket
-    h_wrap = np.linspace(0.1, 1.25, 45)[:, None]
-    theta_wrap = np.linspace(0, 2 * np.pi, 60)[None, :]
-    r_wrap = 0.08 + 0.52 * ((h_wrap - 0.1) / 1.15) ** 1.1
+    # 3. Daun Hijau di sela-sela bunga
+    for daun_idx in range(6):
+        ang_d = 2 * np.pi * daun_idx / 6 + 0.4
+        sd = np.linspace(0, 1, 20)[:, None]
+        ud = np.linspace(-1, 1, 10)[None, :]
+        lebar_d = 0.08 * np.sin(np.pi * sd)
+        rd = 0.18 + 0.28 * sd
+        dx = rd * np.cos(ang_d) - lebar_d * ud * np.sin(ang_d)
+        dy = rd * np.sin(ang_d) + lebar_d * ud * np.cos(ang_d)
+        dz = 0.85 + 0.45 * sd
+        x_all.extend(dx.flatten())
+        y_all.extend(dy.flatten())
+        z_all.extend(dz.flatten())
+        colors.extend(["rgb(55, 115, 48)"] * dx.size)
+
+    # 4. Kertas Pembungkus Buket (Bagian atas mekar + bagian bawah pegangan + pita)
+    h_wrap = np.linspace(0.0, 1.38, 50)[:, None]
+    theta_wrap = np.linspace(0, 2 * np.pi, 65)[None, :]
+    # Pinggiran kertas bergelombang di atas, menyempit di pegangan z=0.38
+    wave = 0.05 * np.sin(5 * theta_wrap) * np.clip((h_wrap - 0.38) / 1.0, 0, 1)
+    r_wrap = np.where(
+        h_wrap >= 0.38,
+        0.11 + 0.48 * ((h_wrap - 0.38) / 1.0) ** 1.05 + wave,
+        0.11 + 0.14 * ((0.38 - h_wrap) / 0.38) ** 1.1
+    )
 
     wx = r_wrap * np.cos(theta_wrap)
     wy = r_wrap * np.sin(theta_wrap)
-    wz = np.repeat(h_wrap, 60, axis=1)
+    wz = np.repeat(h_wrap, 65, axis=1)
 
     x_all.extend(wx.flatten())
     y_all.extend(wy.flatten())
     z_all.extend(wz.flatten())
-    colors.extend(["rgb(175, 145, 115)"] * wx.size)
+    colors.extend(["rgb(185, 155, 120)"] * wx.size)
 
-    # Partikel Kelopak Melayang
-    n_float = 180
-    fx = rng.uniform(-0.85, 0.85, n_float)
-    fy = rng.uniform(-0.85, 0.85, n_float)
-    fz = rng.uniform(0.0, 1.75, n_float)
+    # 5. Pita Pengikat di Leher Buket (z = 0.38)
+    theta_pita = np.linspace(0, 2 * np.pi, 80)
+    for zp in [0.36, 0.38, 0.40]:
+        x_all.extend(0.125 * np.cos(theta_pita))
+        y_all.extend(0.125 * np.sin(theta_pita))
+        z_all.extend([zp] * 80)
+        warna_pita = "rgb(100, 180, 255)" if tema == "biru" else "rgb(240, 110, 145)"
+        colors.extend([warna_pita] * 80)
+
+    # 6. Partikel Kelopak Melayang di Sekitar Buket
+    n_float = 160
+    fx = rng.uniform(-0.75, 0.75, n_float)
+    fy = rng.uniform(-0.75, 0.75, n_float)
+    fz = rng.uniform(0.05, 1.85, n_float)
     x_all.extend(fx)
     y_all.extend(fy)
     z_all.extend(fz)
-    warna_partikel = "rgb(130, 195, 250)" if tema == "biru" else "rgb(245, 140, 165)"
+    warna_partikel = "rgb(130, 195, 250)" if tema == "biru" else "rgb(245, 135, 165)"
     colors.extend([warna_partikel] * n_float)
 
     fig = go.Figure(data=[go.Scatter3d(
         x=x_all, y=y_all, z=z_all,
         mode='markers',
         marker=dict(
-            size=3.2,
+            size=3.0,
             symbol='square',
             color=colors,
-            opacity=0.92
+            opacity=0.95
         )
     )])
 
     fig.update_layout(
-        paper_bgcolor="#0b1310",
-        plot_bgcolor="#0b1310",
+        paper_bgcolor="#080c0a",
+        plot_bgcolor="#080c0a",
         margin=dict(l=0, r=0, t=0, b=0),
         scene=dict(
+            aspectmode="data",  # KUNCI UTAMA: Mengunci rasio 1:1:1 agar tegak & tidak gepeng!
             xaxis=dict(visible=False),
             yaxis=dict(visible=False),
             zaxis=dict(visible=False),
-            bgcolor="#0b1310",
-            camera=dict(eye=dict(x=1.5, y=1.5, z=0.8))
+            bgcolor="#080c0a",
+            camera=dict(
+                eye=dict(x=1.8, y=1.8, z=0.6),
+                center=dict(x=0, y=0, z=-0.05)
+            )
         ),
-        height=460
+        height=480
     )
     return fig
 
