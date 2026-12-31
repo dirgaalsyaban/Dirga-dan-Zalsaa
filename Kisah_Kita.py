@@ -3,18 +3,6 @@ import random
 
 st.set_page_config(page_title="Untuk Zalsabila atau Acaaa, My Favorite Person", page_icon="✨", layout="centered")
 
-# --- SAMBUTAN URUT 4 KALI BUKA WEB ---
-if "jumlah_buka" not in st.session_state:
-    st.session_state.jumlah_buka = 0
-st.session_state.jumlah_buka += 1
-
-ucapan_sambutan = [
-    "Halooo, selamat datang di ruang khusus kita... ✨🤍",
-    "Cieee buka web ini lagi, lagi kangen ya? 🤭🌙",
-    "Ketahuan mampir lagi nih! Jangan lupa senyum hari ini ya, Ca. 😊🌿",
-    "Selamat datang pulang ke ruang khusus kita, Aca. Jaga diri baik-baik ya! 🤍✨"
-]
-
 # Mengambil ucapan secara urut (berhenti di ucapan ke-4 jika dibuka lebih dari 4 kali)
 indeks = min(st.session_state.jumlah_buka - 1, len(ucapan_sambutan) - 1)
 st.toast(ucapan_sambutan[indeks])
@@ -154,10 +142,49 @@ st.markdown("""
 # --- HEADER ---
 st.markdown('<div class="judul-utama">✨ Aku, Kamu, & Jalur Langit ✨</div>', unsafe_allow_html=True)
 st.markdown('<div class="subjudul">"Setiap pertemuan sederhana selalu menyimpan rencana terbaik-Nya."</div>', unsafe_allow_html=True)
+import streamlit.components.v1 as components
+
+# --- KARTU SAMBUTAN URUT 4 KALI (TERSIMPAN PERMANEN DI BROWSER HP) ---
+components.html("""
+    <div id="kotak-sambutan" style="
+        background: linear-gradient(90deg, #e8f5e9, #ffffff, #e8f5e9);
+        border: 1.5px solid #52b788;
+        border-radius: 16px;
+        padding: 14px 18px;
+        text-align: center;
+        font-family: sans-serif;
+        color: #1b4332;
+        font-size: 15px;
+        font-weight: bold;
+        box-shadow: 0 4px 12px rgba(45, 106, 79, 0.1);
+    "></div>
+
+    <script>
+        const daftarPesan = [
+            "✨ Halooo, selamat datang di ruang khusus kita... 🤍",
+            "🤭 Cieee buka web ini lagi, lagi kangen ya? 🌙",
+            "🌿 Ketahuan mampir lagi nih! Jangan lupa senyum hari ini ya, Ca. 😊",
+            "🤍 Selamat datang pulang ke ruang khusus kita, Aca. Jaga diri baik-baik ya! ✨"
+        ];
+
+        // Mengambil hitungan buka dari memori permanen HP
+        let hitungan = localStorage.getItem("aca_visit_count");
+        if (!hitungan) {
+            hitungan = 1;
+        } else {
+            hitungan = parseInt(hitungan) + 1;
+        }
+        localStorage.setItem("aca_visit_count", hitungan);
+
+        // Menampilkan pesan urut 1 sampai 4
+        let indeks = Math.min(hitungan - 1, daftarPesan.length - 1);
+        document.getElementById("kotak-sambutan").innerText = daftarPesan[indeks];
+    </script>
+""", height=75)
 
 # --- LAGU 1: SUASANA HANGAT & BAHAGIA ---
 st.info("🎵 **Lagu 1 (Momen Bahagia):** Putar lagu ini dulu yaaa baruu scrool, have funn...")
-st.video("https://youtu.be")
+st.video("https://youtu.be/Zb7asm6AD7U?si=7BtWqco0KgxunLhB")
 
 st.divider()
 
