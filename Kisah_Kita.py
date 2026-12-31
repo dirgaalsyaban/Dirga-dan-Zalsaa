@@ -198,7 +198,7 @@ elif mood == "🥺 Lagi kangen":
 elif mood == "😮‍💨 Lagi capek sama hari ini":
     st.warning("Istirahat dulu yaaa, acaa. Tarik napas dalam-dalam, minum air putih, dan jangan terlalu keras sama diri sendiri. acaa sudah hebat banget hari ini. acaa bolehh capee, acaa bolehh istirahatt sejenakk tapii acaa gaa bolehh nyerahh atass apaa yang sudahh acaa mulaiii. Allah SWT tidak pernah membebani seseorang melainkan dengan kesanggupannya, jangan biarkan satu hari buruk membuatmu lupaa betapaa kuatnyaa kamu selama inii. acaa hebatt bisaa bertahan sejauhh inii akuu selaluu banggaaa.  🌿")
 elif mood == "🌧️ Lagi sedih / overthinking":
-    st.error("Kalau kepalanya lagi ramai atau hatinya lagi berat, tarik napas pelan-pelan dan titipin semuanya lewat doa yaaa ga apaa apaa buat nangis bukan berarti acaa cengeng ituu tandaa bahwaa acaa juga manusiaa. "bersama kesulitan itu ada kemudahan" acaaa nggak pernah benar-benar sendirian kokk. kalau sudah agak baikan ingatt susun kembalii motivasii acaa, karenaa banyak mimpii kerenn yang menunggu semangatt terus ya favorite person akuuh love youuu moree. 🫂")
+    st.error("Kalau kepalanya lagi ramai atau hatinya lagi berat, tarik napas pelan-pelan dan titipin semuanya lewat doa yaaa ga apaa apaa buat nangis bukan berarti acaa cengeng ituu tandaa bahwaa acaa juga manusiaa. bersama kesulitan itu ada kemudahan acaaa nggak pernah benar-benar sendirian kokk. kalau sudah agak baikan ingatt susun kembalii motivasii acaa, karenaa banyak mimpii kerenn yang menunggu semangatt terus ya favorite person akuuh love youuu moree. 🫂")
 
 st.divider()
 # --- BAGIAN 1: AWAL MULA BERTEMU ---
