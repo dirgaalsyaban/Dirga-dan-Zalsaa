@@ -365,7 +365,7 @@ with st.expander("💌 Buka kalau Aca lagi capek sama hari ini"):
     st.write("Tarik napas pelan-pelan ya, Caaa. Kamu nggak harus selalu kelihatan kuat di depan semua orang. Istirahatin hati dan pikiran kamu sebentar, ingatt acaa ga sendiriann ada keluarga acaa teman-teman acaa yang semuanyaa baik dan selalu mendukung acaa dan adaa doa yang selalu membantuu acaa untuk melewati semuanyaa.")
 
 with st.expander("🌙 Buka kalau Aca tiba-tiba kangen"):
-    st.write("Kalau rasa rindu itu datang pas kita lagi nggak chat-an, jujur di sini pasti aku jugaa lagii kangen samaa acaa, rasanya emang berat buat ga nyariin kamu kayak biasanyaa tapii ingatt yaa jarak dan diamnya kita sekarang bukan berarti aku menjauhh. ingat aja kalau di sini aku juga lagi berjuang nyiapin versi terbaikku buat kamuu. Simpan rindunya jadi doa di jalur langit ya, aCaaaa.")
+    st.write("Kalau rasa rindu itu datang pas kita lagi nggak chatan, jujur di sini pasti aku jugaa lagii kangen samaa acaa, rasanya emang berat buat ga nyariin kamu kayak biasanyaa tapii ingatt yaa jarak dan diamnya kita sekarang bukan berarti aku menjauhh. ingat aja kalau di sini aku juga lagi berjuang nyiapin versi terbaikku buat kamuu. Simpan rindunya jadi doa di jalur langit ya, aCaaaa.")
 
 with st.expander("💍 Buka untuk mengingat janji kita"):
     st.write("Kita sama-sama sepakat menjaga hati dan bertumbuh jadi versi terbaik. Sampai ketemu lagi di waktu yang paling tepat buat ngewujudin semua wishlist kita, selaluu ada jalan untuk niat yang baikk, bismillah.")
