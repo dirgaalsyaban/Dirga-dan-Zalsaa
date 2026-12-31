@@ -3,6 +3,22 @@ import random
 
 st.set_page_config(page_title="Untuk Zalsabila atau Acaaa, My Favorite Person", page_icon="✨", layout="centered")
 
+# --- SAMBUTAN URUT 4 KALI BUKA WEB ---
+if "jumlah_buka" not in st.session_state:
+    st.session_state.jumlah_buka = 0
+st.session_state.jumlah_buka += 1
+
+ucapan_sambutan = [
+    "Halooo, selamat datang di ruang khusus kita... ✨🤍",
+    "Cieee buka web ini lagi, lagi kangen ya? 🤭🌙",
+    "Ketahuan mampir lagi nih! Jangan lupa senyum hari ini ya, Ca. 😊🌿",
+    "Selamat datang pulang ke ruang khusus kita, Aca. Jaga diri baik-baik ya! 🤍✨"
+]
+
+# Mengambil ucapan secara urut (berhenti di ucapan ke-4 jika dibuka lebih dari 4 kali)
+indeks = min(st.session_state.jumlah_buka - 1, len(ucapan_sambutan) - 1)
+st.toast(ucapan_sambutan[indeks])
+
 # CSS Tema Sage Green & Krem Hangat + Anti-Dark Mode
 st.markdown("""
     <style>
@@ -246,7 +262,7 @@ st.divider()
 
 # --- BAGIAN 4: KAPSUL WAKTU INTERAKTIF ---
 st.markdown("### 🕰️ Kapsul Pesan Buat Aca")
-st.write("Buka kotak pesan ini kapan pun kamu butuh selama kita lagi menepi sebentar:")
+st.write("Buka kotak pesan ini kapan pun acaaa butuh selama kita lagi menepi sebentar:")
 
 with st.expander("💌 Buka kalau Aca lagi capek sama hari ini"):
     st.write("Tarik napas pelan-pelan ya, Caaa. Kamu nggak harus selalu kelihatan kuat di depan semua orang. Istirahatin hati dan pikiran kamu sebentar, ingatt acaa ga sendiriann ada keluarga acaa teman-teman acaa yang semuanyaa baik dan selalu mendukung acaa dan adaa doa yang selalu membantuu acaa untuk melewati semuanyaa.")
@@ -261,7 +277,7 @@ st.divider()
 
 # --- FITUR ANTI-BOSAN: PENGINGAT ACAK HARIAN ---
 st.markdown("### 🎲 Pengingat Acak Buat Aca Hari Ini")
-st.write("Tekan tombol di bawah ini tiap kali kamu buka web ini lagi ya:")
+st.write("Tekan tombol di bawah ini tiap kali acaa buka web ini lagi ya:")
 
 daftar_pengingat = [
     "✨ Jangan lupa makan dan istirahat yang cukup hari ini ya, Ca.",
@@ -277,11 +293,22 @@ if st.button("Ambil Pengingat Hari Ini 💌", key="btn_acak", use_container_widt
     st.success(random.choice(daftar_pengingat))
 
 st.divider()
+st.markdown("### 🎆 Komitmen Kita Menyambut 2027")
+st.write("Centang kotak di bawah ini sebagai janji kita berdua ya, Ca:")
 
+c1 = st.checkbox("🤍 Tetap saling menjaga hati dan percaya lewat jalur langit")
+c2 = st.checkbox("📚 Fokus bertumbuh, belajar, dan jadi versi terbaik diri sendiri")
+c3 = st.checkbox("🏔️ Menjemput wishlist kita: Merbabu, Banda Neira, & Ranu Kumbolo")
+c4 = st.checkbox("💍 Bertemu kembali di waktu yang paling tepat dengan kesiapan penuh")
+
+if c1 and c2 and c3 and c4:
+    st.balloons()
+    st.success("✨ Selamat Tahun Baru 2027, Aca! Bismillah, semoga semesta memudahkan semua niat baik kita. 🤲🤍")
+    
 # --- LAGU 2: SUASANA MENDALAM & SYAHDU ---
 st.markdown("### 🤍 Pesan Terakhir Sebelum Kita Menepi Sebentar")
 st.warning("🎶 **Lagu 2 (Untuk Dibaca Pelan-pelan):** Jeda (*pause*) lagu yang di atas dulu ya, lalu putar lagu ini sebelum kamu buka surat di bawah...")
-st.video("https://youtu.be")
+st.video("https://youtu.be/aHxxbTq0TXE?si=q2_aoQGoGQbvKX2E")
 
 st.markdown("""
 <div class="cerita-box">
@@ -292,7 +319,34 @@ st.markdown("""
 
 # --- TOMBOL KEJUTAN UTAMA & SURAT LENGKAP ---
 if st.button("Pencett inii yaaa acaaaa ❤️✨", key="btn_utama", use_container_width=True):
-    st.snow()
+    # Animasi Hujan Hati & Kelopak Bunga Romantis
+    st.markdown("""
+        <style>
+        @keyframes jatuh-romantis {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+        .partikel-cinta {
+            position: fixed;
+            top: -10vh;
+            font-size: 26px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: jatuh-romantis 4.5s linear forwards;
+        }
+        </style>
+        <div class="partikel-cinta" style="left: 8%; animation-delay: 0s;">❤️</div>
+        <div class="partikel-cinta" style="left: 18%; animation-delay: 0.4s;">🌸</div>
+        <div class="partikel-cinta" style="left: 28%; animation-delay: 0.1s;">🤍</div>
+        <div class="partikel-cinta" style="left: 38%; animation-delay: 0.7s;">✨</div>
+        <div class="partikel-cinta" style="left: 48%; animation-delay: 0.2s;">🌷</div>
+        <div class="partikel-cinta" style="left: 58%; animation-delay: 0.5s;">❤️</div>
+        <div class="partikel-cinta" style="left: 68%; animation-delay: 0.3s;">🌸</div>
+        <div class="partikel-cinta" style="left: 78%; animation-delay: 0.8s;">🤍</div>
+        <div class="partikel-cinta" style="left: 88%; animation-delay: 0.1s;">✨</div>
+        <div class="partikel-cinta" style="left: 94%; animation-delay: 0.6s;">🌷</div>
+    """, unsafe_allow_html=True)
+
     st.success("🤍 Aku sayang banget sama Acaaa, selamat membacaa.")
     st.markdown("""
     <div class="cerita-box">
@@ -304,5 +358,9 @@ if st.button("Pencett inii yaaa acaaaa ❤️✨", key="btn_utama", use_containe
         Justru karena ituu, waktu menepi yang kita jalani, jadi punya arti yang besar buat aku. Aku sendiri gaa mau datang ke hadapan acaa dan keluarga dengan tangan kosong atau kesiapan dan niat yang setengah-setengah, aku mau mastiin saat hari itu tiba, aku sudah siap dan kuat buat jadi imam dan pemimpin rumah kamuu yang baruuu tempat yang nyaman buat bersandar dan jadi keluarga sakinah, mawaddah, warahmah hingga saat hari itu tiba kita bisa membuka lembaran baru dengan tenang baruu setelahnya kita rayakan wishlist kitaaa. Aamiin... Jadi, selama kita menepi sebentar, jaga diri baik-baik ya, Ca. Fokus sama langkahmu sekarang, dan aku juga bakal fokus nyiapin hal-hal terbaik buat masa depan kita nanti.<br><br>
         <b>Kalaupun kemarin kita dipertemukan dengan cara yang sederhana, nanti saat kita kembali dipertemukan oleh jalur langit, kita sudah sama-sama siap merayakan cerita yang jauh lebih bermakna.</b><br><br>
         <i>Dari aku, yang selalu memperjuangkanmu dalam doa dan usaha.</i>
+        <hr style="border: 0.5px dashed #95d5b2; margin: 20px 0;">
+        <small style="color: #2d6a4f !important;">
+            📸 <b>P.S.</b> Kalau Aca sudah selesai baca semuanya dan mencentang kotak komitmen di atas, boleh di-<i>screenshot</i> dan kirim ke aku ya sebagai tanda sebelum kita benar-benar mulai menepi sebentar. 🤍
+        </small>
     </div>
     """, unsafe_allow_html=True)
