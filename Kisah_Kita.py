@@ -136,8 +136,8 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # --- HEADER ---
-st.markdown('<div class="judul-utama">✨ Aku, Kamu, & Jalur Langit ✨</div>', unsafe_allow_html=True)
-st.markdown('<div class="subjudul">"Setiap pertemuan sederhana selalu menyimpan rencana terbaik-Nya."</div>', unsafe_allow_html=True)
+st.markdown('<div class="judul-utama">✨ Aku, Kamu, & Doa ✨</div>', unsafe_allow_html=True)
+st.markdown('<div class="subjudul">"Setiap pertemuan selalu menyimpan rencana terbaik-Nya."</div>', unsafe_allow_html=True)
 import streamlit.components.v1 as components
 
 # --- KARTU SAMBUTAN URUT 4 KALI (TERSIMPAN PERMANEN DI BROWSER HP) ---
@@ -179,7 +179,7 @@ components.html("""
 """, height=75)
 
 # --- LAGU 1: SUASANA HANGAT & BAHAGIA ---
-st.info("🎵 **Lagu 1 (Momen Bahagia):** Putar lagu ini dulu yaaa baruu scrool, have funn...")
+st.info("🎵 **Lagu 1:** Putar lagu ini dulu yaaa baruu scrool, have funn...")
 st.video("https://youtu.be/Zb7asm6AD7U?si=7BtWqco0KgxunLhB")
 
 st.divider()
