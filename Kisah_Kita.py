@@ -455,6 +455,70 @@ if st.button("Pencett inii yaaa acaaaa ❤️✨", key="btn_utama", use_containe
     </div>
     """, unsafe_allow_html=True)
 
+st.divider()
+
+# --- FITUR RUANG CURHAT & ANIMASI BURUNG MERPATI ---
+st.markdown("### 🕊️ Titip Pesan ke Jalur Langit")
+st.write("Kalau ada doa, cerita hari ini, atau rasa rindu yang pengen acaa keluarin tapi belum bisa kita obrolin langsung, tulis di sini yaaa,acaaa:")
+
+pesan_aca = st.text_area(
+    "Tulis pesan atau doamu di sini...", 
+    placeholder="Misal: Ya Allah, jaga dia di sana, mudahkan urusannya hari ini...",
+    height=120,
+    label_visibility="collapsed"
+)
+
+if st.button("Terbangkan ke Jalur Langit 🕊️✨", key="btn_merpati", use_container_width=True):
+    if pesan_aca.strip() != "":
+        # Animasi Banyak Burung Merpati Terbang ke Atas
+        st.markdown("""
+            <style>
+            @keyframes terbang-merpati {
+                0% { 
+                    transform: translateY(105vh) translateX(0px) scale(0.8) rotate(0deg); 
+                    opacity: 0; 
+                }
+                15% { 
+                    opacity: 1; 
+                }
+                50% { 
+                    transform: translateY(45vh) translateX(25px) scale(1.1) rotate(-10deg); 
+                }
+                85% { 
+                    opacity: 1; 
+                }
+                100% { 
+                    transform: translateY(-15vh) translateX(-20px) scale(1.3) rotate(10deg); 
+                    opacity: 0; 
+                }
+            }
+            .merpati-terbang {
+                position: fixed;
+                bottom: -10vh;
+                font-size: 32px;
+                z-index: 9999;
+                pointer-events: none;
+                animation: terbang-merpati 4.5s ease-in-out forwards;
+            }
+            </style>
+            <div class="merpati-terbang" style="left: 5%; animation-delay: 0.1s; font-size: 28px;">🕊️</div>
+            <div class="merpati-terbang" style="left: 15%; animation-delay: 0.5s; font-size: 36px;">🕊️</div>
+            <div class="merpati-terbang" style="left: 25%; animation-delay: 0.2s; font-size: 30px;">🕊️</div>
+            <div class="merpati-terbang" style="left: 35%; animation-delay: 0.8s; font-size: 38px;">🕊️</div>
+            <div class="merpati-terbang" style="left: 45%; animation-delay: 0.3s; font-size: 32px;">🕊️</div>
+            <div class="merpati-terbang" style="left: 55%; animation-delay: 0.6s; font-size: 40px;">🕊️</div>
+            <div class="merpati-terbang" style="left: 65%; animation-delay: 0.1s; font-size: 29px;">🕊️</div>
+            <div class="merpati-terbang" style="left: 75%; animation-delay: 0.7s; font-size: 35px;">🕊️</div>
+            <div class="merpati-terbang" style="left: 85%; animation-delay: 0.4s; font-size: 31px;">🕊️</div>
+            <div class="merpati-terbang" style="left: 92%; animation-delay: 0.9s; font-size: 34px;">🕊️</div>
+            <div class="merpati-terbang" style="left: 20%; animation-delay: 1.1s; font-size: 26px;">🕊️</div>
+            <div class="merpati-terbang" style="left: 50%; animation-delay: 1.2s; font-size: 33px;">🕊️</div>
+            <div class="merpati-terbang" style="left: 80%; animation-delay: 1.0s; font-size: 28px;">🕊️</div>
+        """, unsafe_allow_html=True)
+
+        st.success("🤍 Pesan dan doamu sudah diterbangkan ke jalur langit. Tetap kuattt dan jaga diriii yaaaa, acaaa sayanggg!")
+    else:
+        st.warning("Tulis dulu pesan atau doanya di kotak atas sebelum diterbangin yaaaa, Ca 🤍")
 
 
 
