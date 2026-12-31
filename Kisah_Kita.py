@@ -161,7 +161,7 @@ components.html("""
             "✨ Halooo, selamat datang di ruang khusus kita... 🤍",
             "🤭 Cieee buka web ini lagi, lagi kangen ya? 🌙",
             "🌿 Ketahuan mampir lagi nih! Jangan lupa senyum hari ini ya, Ca. 😊",
-            "🤍 Selamat datang pulang ke ruang khusus kita, Aca. Jaga diri baik-baik ya! ✨"
+            "🤍 Selamat datang ke ruang khusus kita, Acaaa. ✨"
         ];
 
         try {
