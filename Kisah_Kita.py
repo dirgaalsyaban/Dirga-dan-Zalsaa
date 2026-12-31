@@ -248,7 +248,7 @@ with w1:
         lihat_foto_wishlist(
             "🏔️ Gunung Merbabu",
             "Menatap awan berdua di puncak lalu berbaring di salah satu pohon iconic merbabu.",
-            ["merbabu1.jpg", "merbabu2.jpg"]
+            ["merbabu1.jpg.jpeg", "merbabu2.jpg.jpeg"]
         )
 
 with w2:
@@ -256,7 +256,7 @@ with w2:
         lihat_foto_wishlist(
             "🏝️ Banda Neira",
             "Menikmati senja dan laut tenang di pohon sejuta umat, lalu keliling menikmati indahnya banda neira.",
-            ["banda1.jpg", "banda2.jpg"]
+            ["banda1.jpg.jpeg", "banda2.jpg.jpeg"]
         )
 
 with w3:
@@ -264,7 +264,7 @@ with w3:
         lihat_foto_wishlist(
             "⛺ Ranu Kumbolo",
             "Menyambut pagi paling indah di dekat danau laluu kita mendaki tanjakan cinta tanpa menoleh ke belakang.",
-            ["ranu1.jpg", "ranu2.jpg"]
+            ["ranu1.jpg.jpeg", "ranu2.jpg.jpeg"]
         )
 
 st.divider()
