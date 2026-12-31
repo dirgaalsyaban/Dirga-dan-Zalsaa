@@ -3,10 +3,6 @@ import random
 
 st.set_page_config(page_title="Untuk Zalsabila atau Acaaa, My Favorite Person", page_icon="✨", layout="centered")
 
-# Mengambil ucapan secara urut (berhenti di ucapan ke-4 jika dibuka lebih dari 4 kali)
-indeks = min(st.session_state.jumlah_buka - 1, len(ucapan_sambutan) - 1)
-st.toast(ucapan_sambutan[indeks])
-
 # CSS Tema Sage Green & Krem Hangat + Anti-Dark Mode
 st.markdown("""
     <style>
