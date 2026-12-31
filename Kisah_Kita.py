@@ -472,7 +472,7 @@ st.write("Kalau ada doa, cerita hari ini, atau rasa rindu yang pengen acaa kelua
 
 pesan_aca = st.text_area(
     "Tulis pesan atau doamu di sini...", 
-    placeholder="Misal: Ya Allah, jaga dia di sana, mudahkan urusannya hari ini...",
+    placeholder="Misal: apaa gituuuu...",
     height=120,
     label_visibility="collapsed"
 )
