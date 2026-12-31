@@ -462,7 +462,7 @@ import json
 
 st.divider()
 
-# --- FITUR RUANG CURHAT, SIMPAN OTOMATIS & MERPATI TERBANG ---
+# --- FITUR RUANG CURHAT, MERPATI LAYAR PENUH & TOMBOL HAPUS ---
 st.markdown("### 🕊️ Titip Pesan ke Jalur Langit")
 st.write("Kalau ada doa, cerita hari ini, atau rasa rindu yang pengen acaa keluarin tapi belum bisa kita obrolin langsung, tulis di sini yaaa, acaaa:")
 
@@ -474,91 +474,115 @@ pesan_aca = st.text_area(
 )
 
 pesan_json = json.dumps(pesan_aca.strip())
+terbang_sekarang = "false"
 
 if st.button("Terbangkan ke Jalur Langit 🕊️✨", key="btn_merpati", use_container_width=True):
     if pesan_aca.strip() != "":
-        # 1. Animasi Banyak Burung Merpati Terbang ke Atas
-        st.markdown("""
-            <style>
-            @keyframes terbang-merpati {
-                0% { transform: translateY(105vh) translateX(0px) scale(0.8) rotate(0deg); opacity: 0; }
-                15% { opacity: 1; }
-                50% { transform: translateY(45vh) translateX(25px) scale(1.1) rotate(-10deg); }
-                85% { opacity: 1; }
-                100% { transform: translateY(-15vh) translateX(-20px) scale(1.3) rotate(10deg); opacity: 0; }
-            }
-            .merpati-terbang {
-                position: fixed;
-                bottom: -10vh;
-                z-index: 9999;
-                pointer-events: none;
-                animation: terbang-merpati 4.5s ease-in-out forwards;
-            }
-            </style>
-            <div class="merpati-terbang" style="left: 5%; animation-delay: 0.1s; font-size: 28px;">🕊️</div>
-            <div class="merpati-terbang" style="left: 15%; animation-delay: 0.5s; font-size: 36px;">🕊️</div>
-            <div class="merpati-terbang" style="left: 25%; animation-delay: 0.2s; font-size: 30px;">🕊️</div>
-            <div class="merpati-terbang" style="left: 35%; animation-delay: 0.8s; font-size: 38px;">🕊️</div>
-            <div class="merpati-terbang" style="left: 45%; animation-delay: 0.3s; font-size: 32px;">🕊️</div>
-            <div class="merpati-terbang" style="left: 55%; animation-delay: 0.6s; font-size: 40px;">🕊️</div>
-            <div class="merpati-terbang" style="left: 65%; animation-delay: 0.1s; font-size: 29px;">🕊️</div>
-            <div class="merpati-terbang" style="left: 75%; animation-delay: 0.7s; font-size: 35px;">🕊️</div>
-            <div class="merpati-terbang" style="left: 85%; animation-delay: 0.4s; font-size: 31px;">🕊️</div>
-            <div class="merpati-terbang" style="left: 92%; animation-delay: 0.9s; font-size: 34px;">🕊️</div>
-            <div class="merpati-terbang" style="left: 20%; animation-delay: 1.1s; font-size: 26px;">🕊️</div>
-            <div class="merpati-terbang" style="left: 50%; animation-delay: 1.2s; font-size: 33px;">🕊️</div>
-            <div class="merpati-terbang" style="left: 80%; animation-delay: 1.0s; font-size: 28px;">🕊️</div>
-        """, unsafe_allow_html=True)
-
-        st.success("🤍 Pesan dan doamu sudah diterbangkan & tersimpan rapi di bawah. Tetap kuattt dan jaga diriii yaaaa, acaaa sayanggg!")
-        
-        # 2. Simpan Pesan Baru ke Memori Permanen HP + Tampilkan Riwayat
-        components.html(f"""
-            <div id="wadah-arsip" style="font-family: sans-serif; color: #1b4332;"></div>
-            <script>
-                const pesanBaru = {pesan_json};
-                let arsip = JSON.parse(localStorage.getItem("aca_curhat_list") || "[]");
-                
-                // Cegah duplikat jika halaman ter-refresh
-                if (arsip.length === 0 || arsip[0].teks !== pesanBaru) {{
-                    const waktu = new Date().toLocaleDateString('id-ID', {{ 
-                        day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' 
-                    }});
-                    arsip.unshift({{ waktu: waktu, teks: pesanBaru }});
-                    localStorage.setItem("aca_curhat_list", JSON.stringify(arsip));
-                }}
-
-                let html = '<div style="font-weight:bold; margin-bottom:10px; color:#2d6a4f;">📜 Catatan & Doa yang Tersimpan (' + arsip.length + '):</div>';
-                arsip.forEach(item => {{
-                    html += `
-                        <div style="background: rgba(255,255,255,0.95); border-left: 4px solid #52b788; border-radius: 12px; padding: 12px 15px; margin-bottom: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
-                            <div style="font-size: 11px; color: #40916c; font-weight: bold; margin-bottom: 4px;">🕊️ ${{item.waktu}}</div>
-                            <div style="font-size: 14px; color: #212529; white-space: pre-wrap;">${{item.teks}}</div>
-                        </div>
-                    `;
-                }});
-                document.getElementById("wadah-arsip").innerHTML = html;
-            </script>
-        """, height=260, scrolling=True)
+        terbang_sekarang = "true"
+        st.success("🤍 Pesan dan doamu sudah diterbangkan ke jalur langit. Tetap kuattt dan jaga diriii yaaaa, acaaa sayanggg!")
     else:
         st.warning("Tulis dulu pesan atau doanya di kotak atas sebelum diterbangin yaaaa, Ca 🤍")
-else:
-    # Tetap tampilkan riwayat catatan lama saat web baru dibuka (sebelum tombol diklik)
-    components.html("""
-        <div id="wadah-arsip" style="font-family: sans-serif; color: #1b4332;"></div>
-        <script>
-            let arsip = JSON.parse(localStorage.getItem("aca_curhat_list") || "[]");
-            if (arsip.length > 0) {
-                let html = '<div style="font-weight:bold; margin-bottom:10px; color:#2d6a4f;">📜 Catatan & Doa Aca Sebelumnya (' + arsip.length + '):</div>';
-                arsip.forEach(item => {
-                    html += `
-                        <div style="background: rgba(255,255,255,0.95); border-left: 4px solid #52b788; border-radius: 12px; padding: 12px 15px; margin-bottom: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
-                            <div style="font-size: 11px; color: #40916c; font-weight: bold; margin-bottom: 4px;">🕊️ ${item.waktu}</div>
-                            <div style="font-size: 14px; color: #212529; white-space: pre-wrap;">${item.teks}</div>
+
+# Komponen JavaScript untuk Merpati Terbang Full-Screen + Arsip + Tombol Hapus
+components.html(f"""
+    <div id="wadah-arsip" style="font-family: sans-serif; color: #1b4332; padding-top: 5px;"></div>
+
+    <script>
+        const pesanBaru = {pesan_json};
+        const harusTerbang = {terbang_sekarang};
+
+        // 1. Fungsi Menembakkan Kawanan Merpati ke Layar Utama (Persis st.balloons)
+        function luncurkanMerpati() {{
+            const docUtama = window.parent.document;
+            if (!docUtama.getElementById('gaya-merpati-global')) {{
+                const style = docUtama.createElement('style');
+                style.id = 'gaya-merpati-global';
+                style.innerHTML = `
+                    @keyframes merpatiNaik {{
+                        0% {{ transform: translateY(105vh) translateX(0px) scale(0.8) rotate(0deg); opacity: 0; }}
+                        15% {{ opacity: 1; }}
+                        50% {{ transform: translateY(45vh) translateX(30px) scale(1.15) rotate(-12deg); }}
+                        85% {{ opacity: 1; }}
+                        100% {{ transform: translateY(-15vh) translateX(-25px) scale(1.3) rotate(12deg); opacity: 0; }}
+                    }}
+                    .burung-merpati-fx {{
+                        position: fixed;
+                        top: 0;
+                        z-index: 999999;
+                        pointer-events: none;
+                        animation: merpatiNaik 4.2s ease-in-out forwards;
+                    }}
+                `;
+                docUtama.head.appendChild(style);
+            }}
+
+            for (let i = 0; i < 18; i++) {{
+                const burung = docUtama.createElement('div');
+                burung.className = 'burung-merpati-fx';
+                burung.innerText = '🕊️';
+                burung.style.left = (Math.random() * 90 + 2) + 'vw';
+                burung.style.fontSize = (Math.random() * 18 + 26) + 'px';
+                burung.style.animationDelay = (Math.random() * 1.3) + 's';
+                docUtama.body.appendChild(burung);
+                setTimeout(() => burung.remove(), 5600);
+            }}
+        }}
+
+        // 2. Simpan Pesan Baru ke Memori Browser
+        let arsip = JSON.parse(localStorage.getItem("aca_curhat_list") || "[]");
+        if (harusTerbang && pesanBaru !== "") {{
+            luncurkanMerpati();
+            if (arsip.length === 0 || arsip[0].teks !== pesanBaru) {{
+                const waktu = new Date().toLocaleDateString('id-ID', {{ 
+                    day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' 
+                }});
+                arsip.unshift({{ waktu: waktu, teks: pesanBaru }});
+                localStorage.setItem("aca_curhat_list", JSON.stringify(arsip));
+            }}
+        }}
+
+        // 3. Fungsi Hapus Satu Catatan atau Hapus Semua
+        window.hapusSatu = function(index) {{
+            arsip.splice(index, 1);
+            localStorage.setItem("aca_curhat_list", JSON.stringify(arsip));
+            renderArsip();
+        }};
+
+        window.hapusSemua = function() {{
+            localStorage.removeItem("aca_curhat_list");
+            arsip = [];
+            renderArsip();
+        }};
+
+        // 4. Tampilkan Daftar Catatan + Tombol Hapus
+        function renderArsip() {{
+            const wadah = document.getElementById("wadah-arsip");
+            if (arsip.length === 0) {{
+                wadah.innerHTML = "";
+                return;
+            }}
+
+            let html = `
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <span style="font-weight:bold; color:#2d6a4f; font-size:14px;">📜 Catatan & Doa Tersimpan (${{arsip.length}}):</span>
+                    <button onclick="hapusSemua()" style="background:#ffe5ec; color:#c9184a; border:1px solid #ffb3c1; border-radius:8px; padding:4px 10px; font-size:12px; font-weight:bold; cursor:pointer;">🗑️ Hapus Semua</button>
+                </div>
+            `;
+
+            arsip.forEach((item, idx) => {{
+                html += `
+                    <div style="background: rgba(255,255,255,0.96); border-left: 4px solid #52b788; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                            <span style="font-size: 11px; color: #40916c; font-weight: bold;">🕊️ ${{item.waktu}}</span>
+                            <button onclick="hapusSatu(${{idx}})" style="background:transparent; border:none; color:#d90429; font-size:12px; cursor:pointer; font-weight:bold;">🗑️ Hapus</button>
                         </div>
-                    `;
-                });
-                document.getElementById("wadah-arsip").innerHTML = html;
-            }
-        </script>
-    """, height=240, scrolling=True)
+                        <div style="font-size: 14px; color: #212529; white-space: pre-wrap; line-height:1.5;">${{item.teks}}</div>
+                    </div>
+                `;
+            }});
+            wadah.innerHTML = html;
+        }}
+
+        renderArsip();
+    </script>
+""", height=300, scrolling=True)
