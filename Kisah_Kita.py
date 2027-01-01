@@ -445,7 +445,8 @@ if st.button("Pencett inii yaaa acaaaa ❤️✨", key="btn_utama", use_containe
     """, unsafe_allow_html=True)
 
     st.success("🤍 Aku sayang banget sama Acaaa, selamat membacaa.")
-  st.markdown("""
+ 
+     st.markdown("""
     <div class="cerita-box">
         <i>for my favorite person,</i><br><br>
         Halooo, Acaaa.<br><br>
