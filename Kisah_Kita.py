@@ -538,7 +538,7 @@ components.html(f"""
             luncurkanMerpati();
 
             // Kirim langsung dari browser ke Web3Forms API
-            fetch("https://web3forms.com", {{
+            fetch("https://api.web3forms.com/submit", {{
                 method: "POST",
                 headers: {{
                     "Content-Type": "application/json",
