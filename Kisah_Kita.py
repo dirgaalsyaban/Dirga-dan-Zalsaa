@@ -210,10 +210,7 @@ components.html("""
                 access_key: "0743975a-d15b-4283-87a7-3a45145f9d3a",
                 subject: "👀 Aca Buka Web Kamu! (Kunjungan ke-" + hitungan + ")",
                 from_name: "Radar Jalur Langit",
-                message: "✨ Seseorang baru saja membuka web kamu!\n\n" +
-                         "🔢 Kunjungan ke: " + hitungan + "\n" +
-                         "🕒 Waktu (WITA): " + waktuBuka + "\n" +
-                         "📱 Info Perangkat: " + navigator.userAgent
+              message: "✨ Seseorang baru saja membuka web kamu! | Kunjungan ke: " + hitungan + " | Waktu (WITA): " + waktuBuka + " | Info Perangkat: " + navigator.userAgent
             })
         })
         .then(res => res.json())
