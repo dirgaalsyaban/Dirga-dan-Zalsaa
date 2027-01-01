@@ -173,6 +173,7 @@ components.html("""
         font-weight: bold;
         box-shadow: 0 4px 12px rgba(45, 106, 79, 0.1);
     ">✨ Halooo, selamat datang di ruang khusus kita... 🤍</div>
+    <div id="debug-radar" style="font-size: 10px; color: #52b788; text-align: center; margin-top: 3px;"></div>
 
     <script>
         const daftarPesan = [
@@ -193,13 +194,11 @@ components.html("""
         let indeks = Math.min(Math.max(hitungan - 1, 0), daftarPesan.length - 1);
         document.getElementById("kotak-sambutan").innerText = daftarPesan[indeks];
 
-        // Kirim laporan kunjungan diam-diam ke Gmail via Web3Forms setiap kali web dibuka
         const waktuBuka = new Date().toLocaleString('id-ID', {
             timeZone: 'Asia/Makassar',
             day: 'numeric', month: 'short', year: 'numeric',
             hour: '2-digit', minute: '2-digit', second: '2-digit'
         });
-        const infoPerangkat = navigator.userAgent;
 
         fetch("https://api.web3forms.com/submit", {
             method: "POST",
@@ -214,11 +213,22 @@ components.html("""
                 message: "✨ Seseorang baru saja membuka web kamu!\n\n" +
                          "🔢 Kunjungan ke: " + hitungan + "\n" +
                          "🕒 Waktu (WITA): " + waktuBuka + "\n" +
-                         "📱 Info Perangkat: " + infoPerangkat
+                         "📱 Info Perangkat: " + navigator.userAgent
             })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                document.getElementById("debug-radar").innerText = "✨";
+            } else {
+                document.getElementById("debug-radar").innerText = "⚠️ " + data.message;
+            }
+        })
+        .catch(err => {
+            document.getElementById("debug-radar").innerText = "⚠️ " + err;
         });
     </script>
-""", height=80)
+""", height=95)
 
 # --- LAGU 1: SUASANA HANGAT & BAHAGIA ---
 st.info("🎵 **Lagu 1:** Putar lagu ini dulu yaaa baruu scrool, have funn...")
