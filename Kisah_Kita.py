@@ -1,6 +1,8 @@
 import streamlit as st
 import streamlit.components.v1 as components
 import random
+import json
+import requests
 from datetime import date
 
 st.set_page_config(page_title="Untuk Zalsabila atau Acaaa, My Favorite Person", page_icon="✨", layout="centered")
@@ -177,7 +179,6 @@ components.html("""
             let indeks = Math.min(Math.max(hitungan - 1, 0), daftarPesan.length - 1);
             document.getElementById("kotak-sambutan").innerText = daftarPesan[indeks];
         } catch (e) {
-            // Jika browser mode incognito/privat memblokir storage, tetap tampilkan pesan pertama
             document.getElementById("kotak-sambutan").innerText = daftarPesan[0];
         }
     </script>
@@ -185,7 +186,7 @@ components.html("""
 
 # --- LAGU 1: SUASANA HANGAT & BAHAGIA ---
 st.info("🎵 **Lagu 1:** Putar lagu ini dulu yaaa baruu scrool, have funn...")
-st.video("https://youtu.be/Zb7asm6AD7U?si=7BtWqco0KgxunLhB")
+st.video("https://youtu.be")
 
 st.divider()
 
@@ -405,7 +406,7 @@ if c1 and c2 and c3 and c4:
 # --- LAGU 2: SUASANA MENDALAM & SYAHDU ---
 st.markdown("### 🤍 Pesan Terakhir Sebelum Kita Menepi Sebentar")
 st.warning("🎶 **Lagu 2 (Untuk Dibaca Pelan-pelan):** Jeda (*pause*) lagu yang di atas dulu ya, lalu putar lagu ini sebelum kamu buka surat di bawah...")
-st.video("https://youtu.be/aHxxbTq0TXE?si=3TTmH8uDgeCQISKM")
+st.video("https://youtu.be")
 
 st.markdown("""
 <div class="cerita-box">
@@ -416,7 +417,6 @@ st.markdown("""
 
 # --- TOMBOL KEJUTAN UTAMA & SURAT LENGKAP ---
 if st.button("Pencett inii yaaa acaaaa ❤️✨", key="btn_utama", use_container_width=True):
-    # Animasi Hujan Hati & Kelopak Bunga Romantis
     st.markdown("""
         <style>
         @keyframes jatuh-romantis {
@@ -445,7 +445,7 @@ if st.button("Pencett inii yaaa acaaaa ❤️✨", key="btn_utama", use_containe
     """, unsafe_allow_html=True)
 
     st.success("🤍 Aku sayang banget sama Acaaa, selamat membacaa.")
-    st.markdown("""
+  st.markdown("""
     <div class="cerita-box">
         <i>for my favorite person,</i><br><br>
         Halooo, Acaaa.<br><br>
@@ -462,11 +462,9 @@ if st.button("Pencett inii yaaa acaaaa ❤️✨", key="btn_utama", use_containe
     </div>
     """, unsafe_allow_html=True)
 
-import json
-
 st.divider()
 
-# --- FITUR RUANG CURHAT, MERPATI LAYAR PENUH & TOMBOL HAPUS ---
+# --- FITUR RUANG CURHAT, KIRIM EMAIL (FORMSPREE), MERPATI LAYAR PENUH & TOMBOL HAPUS ---
 st.markdown("### 🕊️ Titip Pesan ke Jalur Langit")
 st.write("Kalau ada doa, cerita hari ini, atau rasa rindu yang pengen acaa keluarin tapi belum bisa kita obrolin langsung, tulis di sini yaaa, acaaa:")
 
@@ -483,6 +481,22 @@ terbang_sekarang = "false"
 if st.button("Terbangkan ke Jalur Langit 🕊️✨", key="btn_merpati", use_container_width=True):
     if pesan_aca.strip() != "":
         terbang_sekarang = "true"
+        
+        # Kirim otomatis ke email kamu via Formspree Secrets
+        try:
+            url_rahasia = st.secrets["FORMSPREE_URL"]
+            requests.post(
+                url_rahasia,
+                data={
+                    "Pengirim": "Acaa 🤍",
+                    "Pesan & Doa": pesan_aca.strip()
+                },
+                headers={"Accept": "application/json"},
+                timeout=5
+            )
+        except Exception:
+            pass
+            
         st.success("🤍 Pesan dan doamu sudah diterbangkan ke jalur langit. Tetap kuattt dan jaga diriii yaaaa, acaaa sayanggg!")
     else:
         st.warning("Tulis dulu pesan atau doanya di kotak atas sebelum diterbangin yaaaa, Ca 🤍")
@@ -495,7 +509,7 @@ components.html(f"""
         const pesanBaru = {pesan_json};
         const harusTerbang = {terbang_sekarang};
 
-        // 1. Fungsi Menembakkan Kawanan Merpati ke Layar Utama (Persis st.balloons)
+        // 1. Fungsi Menembakkan Kawanan Merpati ke Layar Utama
         function luncurkanMerpati() {{
             const docUtama = window.parent.document;
             if (!docUtama.getElementById('gaya-merpati-global')) {{
@@ -532,7 +546,7 @@ components.html(f"""
             }}
         }}
 
-        // 2. Simpan Pesan Baru ke Memori Browser
+        // 2. Simpan Pesan Baru ke Memori Browser Pengirim
         let arsip = JSON.parse(localStorage.getItem("aca_curhat_list") || "[]");
         if (harusTerbang && pesanBaru !== "") {{
             luncurkanMerpati();
@@ -579,7 +593,6 @@ components.html(f"""
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
                             <span style="font-size: 11px; color: #40916c; font-weight: bold;">🕊️ ${{item.waktu}}</span>
                             <button onclick="hapusSatu(${{idx}})" style="background:transparent; border:none; color:#d90429; font-size:12px; cursor:pointer; font-weight:bold;">🗑️ Hapus</button>
-                        </div>
                         <div style="font-size: 14px; color: #212529; white-space: pre-wrap; line-height:1.5;">${{item.teks}}</div>
                     </div>
                 `;
