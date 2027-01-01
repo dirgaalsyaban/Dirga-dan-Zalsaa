@@ -486,7 +486,7 @@ if st.button("Terbangkan ke Jalur Langit 🕊️✨", key="btn_merpati", use_con
         # Kirim otomatis ke Gmail kamu via Web3Forms
         try:
             requests.post(
-                "https://web3forms.com",
+                "https://api.web3forms.com/submit",
                 json={
                     "access_key": "0743975a-d15b-4283-87a7-3a45145f9d3a",
                     "subject": "🕊️ Pesan & Doa Baru dari Acaa",
