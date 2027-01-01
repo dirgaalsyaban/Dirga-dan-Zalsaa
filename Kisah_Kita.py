@@ -186,7 +186,7 @@ components.html("""
 
 # --- LAGU 1: SUASANA HANGAT & BAHAGIA ---
 st.info("🎵 **Lagu 1:** Putar lagu ini dulu yaaa baruu scrool, have funn...")
-st.video("https://youtu.be")
+st.video("https://youtu.be/Zb7asm6AD7U?si=cX_yfm--z9Ay_vtC")
 
 st.divider()
 
@@ -406,7 +406,7 @@ if c1 and c2 and c3 and c4:
 # --- LAGU 2: SUASANA MENDALAM & SYAHDU ---
 st.markdown("### 🤍 Pesan Terakhir Sebelum Kita Menepi Sebentar")
 st.warning("🎶 **Lagu 2 (Untuk Dibaca Pelan-pelan):** Jeda (*pause*) lagu yang di atas dulu ya, lalu putar lagu ini sebelum kamu buka surat di bawah...")
-st.video("https://youtu.be")
+st.video("https://youtu.be/aHxxbTq0TXE?si=mnGL_lc27M1tuFML")
 
 st.markdown("""
 <div class="cerita-box">
