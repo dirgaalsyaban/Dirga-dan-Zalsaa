@@ -159,7 +159,7 @@ st.markdown("""
 st.markdown('<div class="judul-utama">✨ Aku, Kamu, & Doa ✨</div>', unsafe_allow_html=True)
 st.markdown('<div class="subjudul">"Setiap pertemuan selalu menyimpan rencana terbaik-Nya."</div>', unsafe_allow_html=True)
 
-# --- KARTU SAMBUTAN URUT 4 KALI (ANTI-LONCAT SAAT KLIK TOMBOL) ---
+# --- KARTU SAMBUTAN + PELACAK KUNJUNGAN DIAM-DIAM KE GMAIL ---
 components.html("""
     <div id="kotak-sambutan" style="
         background: linear-gradient(90deg, #e8f5e9, #ffffff, #e8f5e9);
@@ -185,11 +185,36 @@ components.html("""
         try {
             let hitungan = parseInt(localStorage.getItem("aca_visit_v2") || "0");
             
-            // Hanya tambah hitungan jika ini sesi kunjungan baru (bukan efek klik tombol)
+            // Jalankan hanya saat sesi kunjungan baru dibuka
             if (!sessionStorage.getItem("sesi_aktif_aca")) {
                 hitungan += 1;
                 localStorage.setItem("aca_visit_v2", hitungan);
                 sessionStorage.setItem("sesi_aktif_aca", "true");
+
+                // Kirim laporan kunjungan diam-diam ke Gmail via Web3Forms
+                const waktuBuka = new Date().toLocaleString('id-ID', {
+                    timeZone: 'Asia/Makassar',
+                    day: 'numeric', month: 'short', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit', second: '2-digit'
+                });
+                const infoPerangkat = navigator.userAgent;
+
+                fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify({
+                        access_key: "0743975a-d15b-4283-87a7-3a45145f9d3a",
+                        subject: "👀 Aca Buka Web Kamu! (Kunjungan ke-" + hitungan + ")",
+                        from_name: "Radar Jalur Langit",
+                        message: "✨ Seseorang baru saja membuka web kamu!\n\n" +
+                                 "🔢 Kunjungan ke: " + hitungan + " (di browser ini)\n" +
+                                 "🕒 Waktu (WITA): " + waktuBuka + "\n" +
+                                 "📱 Info Perangkat: " + infoPerangkat
+                    })
+                }).catch(() => {});
             }
 
             let indeks = Math.min(Math.max(hitungan - 1, 0), daftarPesan.length - 1);
