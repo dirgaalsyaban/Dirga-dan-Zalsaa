@@ -296,11 +296,11 @@ st.markdown("### 🎧 Album Lagu Kita")
 st.write("Pilih lagu yang pengen acaa dengerin sambil baca-baca atau lihat galeri di sini yaaa:")
 
 playlist_kita = {
-    "🎵 Track 1 — Judul Lagu Pertama": "https://youtu.be",
-    "🌿 Track 2 — Judul Lagu Kedua": "https://youtu.be",
-    "🌙 Track 3 — Judul Lagu Ketiga": "https://youtu.be",
-    "🤍 Track 4 — Judul Lagu Keempat": "https://youtu.be",
-    "✨ Track 5 — Judul Lagu Kelima": "https://youtu.be"
+    "🎵 Track 1 — Judul Lagu Pertama": "https://youtu.be/v9mRdBumgIE?si=lyfEEq4agwvJIU2U",
+    "🌿 Track 2 — Judul Lagu Kedua": "https://youtu.be/HM3DeT4UXqM?si=7SWsr2W7pzNl0h7-",
+    "🌙 Track 3 — Judul Lagu Ketiga": "https://youtu.be/By5iooXQWwY?si=pop7yySVi26wfdzr",
+    "🤍 Track 4 — Judul Lagu Keempat": "https://youtu.be/s6H6ffS6zJI?si=7MecnYeG5VB6QObW",
+    "✨ Track 5 — Judul Lagu Kelima": "https://youtu.be/2lugCOicoz8?si=9yvB4CGZNBSmzoxj"
 }
 
 lagu_dipilih = st.selectbox(
