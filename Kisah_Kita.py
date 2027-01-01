@@ -482,28 +482,13 @@ terbang_sekarang = "false"
 if st.button("Terbangkan ke Jalur Langit 🕊️✨", key="btn_merpati", use_container_width=True):
     if pesan_aca.strip() != "":
         terbang_sekarang = "true"
-
-        # Kirim otomatis ke Gmail kamu via Web3Forms
-        try:
-            requests.post(
-                "https://api.web3forms.com/submit",
-                json={
-                    "access_key": "0743975a-d15b-4283-87a7-3a45145f9d3a",
-                    "subject": "🕊️ Pesan & Doa Baru dari Acaa",
-                    "from_name": "Web Jalur Langit",
-                    "message": pesan_aca.strip()
-                },
-                timeout=5
-            )
-        except Exception:
-            pass
-
         st.success("🤍 Pesan dan doamu sudah diterbangkan ke jalur langit. Tetap kuattt dan jaga diriii yaaaa, acaaa sayanggg!")
     else:
         st.warning("Tulis dulu pesan atau doanya di kotak atas sebelum diterbangin yaaaa, Ca 🤍")
 
-# Komponen JavaScript untuk Merpati Terbang Full-Screen + Arsip + Tombol Hapus
+# Komponen JavaScript: Kirim ke Gmail via Web3Forms + Merpati Full-Screen + Arsip
 components.html(f"""
+    <div id="status-kirim" style="font-family: sans-serif; font-size: 12px; color: #2d6a4f; margin-bottom: 6px;"></div>
     <div id="wadah-arsip" style="font-family: sans-serif; color: #1b4332; padding-top: 5px;"></div>
 
     <script>
@@ -547,10 +532,38 @@ components.html(f"""
             }}
         }}
 
-        // 2. Simpan Pesan Baru ke Memori Browser Pengirim
+        // 2. Kirim ke Gmail lewat Browser (Web3Forms) & Simpan ke Arsip Lokal
         let arsip = JSON.parse(localStorage.getItem("aca_curhat_list") || "[]");
         if (harusTerbang && pesanBaru !== "") {{
             luncurkanMerpati();
+
+            // Kirim langsung dari browser ke Web3Forms API
+            fetch("https://web3forms.com", {{
+                method: "POST",
+                headers: {{
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                }},
+                body: JSON.stringify({{
+                    access_key: "0743975a-d15b-4283-87a7-3a45145f9d3a",
+                    subject: "🕊️ Pesan & Doa Baru dari Acaa",
+                    from_name: "Web Jalur Langit",
+                    message: pesanBaru
+                }})
+            }})
+            .then(async (response) => {{
+                const hasil = await response.json();
+                const boxStatus = document.getElementById("status-kirim");
+                if (response.status === 200) {{
+                    boxStatus.innerText = "✨ Terkirim ke jalur langit";
+                }} else {{
+                    boxStatus.innerText = "⚠️ Info server: " + hasil.message;
+                }}
+            }})
+            .catch((err) => {{
+                document.getElementById("status-kirim").innerText = "⚠️ Gagal koneksi: " + err;
+            }});
+
             if (arsip.length === 0 || arsip[0].teks !== pesanBaru) {{
                 const waktu = new Date().toLocaleDateString('id-ID', {{ 
                     day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' 
@@ -594,6 +607,7 @@ components.html(f"""
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
                             <span style="font-size: 11px; color: #40916c; font-weight: bold;">🕊️ ${{item.waktu}}</span>
                             <button onclick="hapusSatu(${{idx}})" style="background:transparent; border:none; color:#d90429; font-size:12px; cursor:pointer; font-weight:bold;">🗑️ Hapus</button>
+                        </div>
                         <div style="font-size: 14px; color: #212529; white-space: pre-wrap; line-height:1.5;">${{item.teks}}</div>
                     </div>
                 `;
