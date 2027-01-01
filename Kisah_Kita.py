@@ -92,7 +92,23 @@ st.markdown("""
         color: #6c757d !important;
         opacity: 1 !important;
     }
-
+/* Kotak Pilihan Lagu (Selectbox) Anti-Dark Mode */
+    div[data-baseweb="select"] > div {
+        background-color: rgba(255, 255, 255, 0.98) !important;
+        border: 1.5px solid #52b788 !important;
+        border-radius: 15px !important;
+        color: #1b4332 !important;
+    }
+    div[data-baseweb="select"] span, div[data-baseweb="select"] svg {
+        color: #1b4332 !important;
+        fill: #1b4332 !important;
+    }
+    ul[role="listbox"] {
+        background-color: #ffffff !important;
+    }
+    ul[role="listbox"] li {
+        color: #1b4332 !important;
+    }
     /* Pop-up Dialog Wishlist Anti-Dark Mode */
     div[role="dialog"] {
         background-color: #f8fcf9 !important;
@@ -275,7 +291,27 @@ with col4:
         st.warning("Foto 5 belum terbaca")
 
 st.divider()
+# --- RUANG KHUSUS ALBUM LAGU KITA (PILIH LAGU BEBAS) ---
+st.markdown("### 🎧 Album Lagu Kita")
+st.write("Pilih lagu yang pengen acaa dengerin sambil baca-baca atau lihat galeri di sini yaaa:")
 
+playlist_kita = {
+    "🎵 Track 1 — Judul Lagu Pertama": "https://youtu.be",
+    "🌿 Track 2 — Judul Lagu Kedua": "https://youtu.be",
+    "🌙 Track 3 — Judul Lagu Ketiga": "https://youtu.be",
+    "🤍 Track 4 — Judul Lagu Keempat": "https://youtu.be",
+    "✨ Track 5 — Judul Lagu Kelima": "https://youtu.be"
+}
+
+lagu_dipilih = st.selectbox(
+    "Pilih lagu dari album:",
+    list(playlist_kita.keys()),
+    label_visibility="collapsed"
+)
+
+st.video(playlist_kita[lagu_dipilih])
+
+st.divider()
 # --- BAGIAN 3: WISHLIST IMPIAN BERDUA ---
 st.markdown("### 🏔️ Wishlist Kita yang Harus Terwujud")
 st.write("Sentuh kartunya ini tempat-tempat yang bakal kita datangi bareng nanti saat waktunya tiba:")
@@ -614,6 +650,7 @@ components.html(f"""
             }});
             wadah.innerHTML = html;
         }}
+        
 
         renderArsip();
     </script>
