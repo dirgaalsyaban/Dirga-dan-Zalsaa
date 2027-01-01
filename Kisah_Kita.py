@@ -482,22 +482,22 @@ terbang_sekarang = "false"
 if st.button("Terbangkan ke Jalur Langit 🕊️✨", key="btn_merpati", use_container_width=True):
     if pesan_aca.strip() != "":
         terbang_sekarang = "true"
-        
-        # Kirim otomatis ke email kamu via Formspree Secrets
+
+        # Kirim otomatis ke Gmail kamu via Web3Forms
         try:
-            url_rahasia = st.secrets["FORMSPREE_URL"]
             requests.post(
-                url_rahasia,
-                data={
-                    "Pengirim": "Acaa 🤍",
-                    "Pesan & Doa": pesan_aca.strip()
+                "https://web3forms.com",
+                json={
+                    "access_key": "0743975a-d15b-4283-87a7-3a45145f9d3a",
+                    "subject": "🕊️ Pesan & Doa Baru dari Acaa",
+                    "from_name": "Web Jalur Langit",
+                    "message": pesan_aca.strip()
                 },
-                headers={"Accept": "application/json"},
                 timeout=5
             )
         except Exception:
             pass
-            
+
         st.success("🤍 Pesan dan doamu sudah diterbangkan ke jalur langit. Tetap kuattt dan jaga diriii yaaaa, acaaa sayanggg!")
     else:
         st.warning("Tulis dulu pesan atau doanya di kotak atas sebelum diterbangin yaaaa, Ca 🤍")
