@@ -802,7 +802,7 @@ components.html("""
         });
     }, 800);
     </script>
-""", height=0)
+""", height=1)
 
 components.html("""
     <script>
