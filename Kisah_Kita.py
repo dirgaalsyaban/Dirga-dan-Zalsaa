@@ -1180,10 +1180,10 @@ components.html(
 
     <script>
         const BIN_ID = "6b38a14327a63f3294e8e294";
-        const MASTER_KEY = "$2a$10$imgkvPbsx4qMJ/o6R6/ti00abA3gefzkFA.DQrpRT/0fxU2fBncXb2";
+        const MASTER_KEY = "$2a$10$mXgMVpbsxdqMJo6R6/t1OOaBAJgefzkfA.DQrpRT/OfxU2fBncXb2";
         const URL_BIN = "https://api.jsonbin.io/v3/b/" + BIN_ID;
 
-        const defaultWishlist = [
+        const defaultWishlist = [];
             { teks: "🕌 Sholat berjamaah dan berdoa bareng di rumah kita sendiri", selesai: false },
             { teks: "🍳 Masak bareng di dapur & nyobain resep-resep baru", selesai: false },
             { teks: "🚗 Jalan sore santai tanpa buru-buru sambil dengerin album lagu kita", selesai: false },
