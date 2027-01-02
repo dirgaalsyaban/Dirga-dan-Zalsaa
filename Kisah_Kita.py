@@ -210,6 +210,9 @@ st.markdown("""
         border-radius: 14px !important;
         border: 2px solid #b7e4c7 !important;
     }
+    [data-testid="stElementContainer"], .stVideo, .stImage {
+        overflow: visible !important;
+    }
     /* Gaya Tombol */
     @keyframes pulse-btn {
         0% { box-shadow: 0 0 0 0 rgba(64, 145, 108, 0.5); }
