@@ -367,7 +367,7 @@ components.html(
     <!-- Kotak Notifikasi yang Muncul Saat Saklar ON -->
     <div id="box-notif-update" class="notif-baru-simple">
         <div style="font-size: 13.5px; line-height: 1.45; color: #1b4332;">
-            ✨ <b>Ada yang terbaru di halaman ini!</b> Coba <i>scroll</i> ke bawah ya, Ca—ada beberapa hal baru yang baru aku tambahin buat kamu 🤍
+            ✨ <b>Ada yang terbaru di halaman ini!</b> Coba <i>scroll</i> selamatt melihatt lihat dan mengisiii ya, sayanggggg ada beberapa hal baru yang baru aku tambahin buat acaaaaa 🤍
         </div>
         <span class="pil-new" onclick="ketukRahasia()" title="Ketuk 3x untuk sembunyikan">NEW ✨</span>
     </div>
