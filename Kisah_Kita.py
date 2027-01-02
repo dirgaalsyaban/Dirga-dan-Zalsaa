@@ -3,7 +3,7 @@ import streamlit.components.v1 as components
 import random
 import json
 import requests
-from datetime import date
+from datetime import datef
 
 st.set_page_config(page_title="Untuk Zalsabila atau Acaaa, My Favorite Person", page_icon="✨", layout="centered")
 
@@ -764,9 +764,9 @@ components.html(
     </div>
 
     <script>
-        var ALB_BIN_ID = "6b38a14327a63f3294e8e294";
+        var ALB_BIN_ID = "6b38b89b27a63f3294e8fb2d";
         var ALB_KEY = "$2a$10$imgkvPbsx4qMJ/o6R6/ti00abA3gefzkFA.DQrpRT/0fxU2fBncXb2";
-        var ALB_URL = "https://" + "api.jsonbin.io/v3/b/" + ALB_BIN_ID;
+        var ALB_URL = "https://api.jsonbin.io/v3/b/" + ALB_BIN_ID;
 
         var daftarLagu = [];
 
