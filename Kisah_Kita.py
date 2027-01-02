@@ -119,11 +119,21 @@ st.markdown("""
         color: #1b4332 !important;
     }
 
-@keyframes melayang-estetik {
+/* --- ANTI DARK-MODE KOTAK PESAN --- */
+    [data-testid="stAlert"] {
+        background-color: rgba(255, 255, 255, 0.96) !important;
+        border: 1.5px solid #52b788 !important;
+        border-radius: 16px !important;
+    }
+    [data-testid="stAlert"] * {
+        color: #1b4332 !important;
+    }
+
+    /* --- BINGKAI FOTO ESTETIK --- */
+    @keyframes melayang-estetik {
         0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
         50% { transform: translateY(-5px) rotate(0.8deg); }
     }
-
     [data-testid="stImage"] {
         position: relative !important;
         overflow: visible !important;
@@ -136,12 +146,10 @@ st.markdown("""
         box-shadow: 0 12px 28px rgba(45, 106, 79, 0.2) !important;
         animation: melayang-estetik 5s ease-in-out infinite !important;
     }
-
     [data-testid="stImage"] img {
         border-radius: 8px !important;
         border: 2px solid #b7e4c7 !important;
     }
-
     [data-testid="stImage"] [data-testid="stImageCaption"] {
         font-family: 'Georgia', serif !important;
         font-style: italic !important;
@@ -152,41 +160,35 @@ st.markdown("""
         margin-top: 10px !important;
     }
 
-    /* --- BINGKAI KUBAH RETRO (ARCH PLAYER) UNTUK SEMUA LAGU --- */
+    /* --- BINGKAI LAGU KUBAH RETRO --- */
     [data-testid="stVideo"] {
         position: relative !important;
         overflow: visible !important;
         background: linear-gradient(180deg, #ffffff 0%, #f8fcf9 100%) !important;
-        padding: 46px 18px 20px 18px !important;
-        margin: 34px 8px 26px 8px !important;
-        border-radius: 140px 140px 22px 22px !important; /* Bentuk Kubah Estetik */
+        padding: 38px 14px 16px 14px !important;
+        margin: 24px 4px 22px 4px !important;
+        border-radius: 55px 55px 20px 20px !important;
         border: 2.5px solid #52b788 !important;
         outline: 5px solid #ffffff !important;
-        box-shadow: 0 14px 30px rgba(45, 106, 79, 0.18) !important;
+        box-shadow: 0 12px 26px rgba(45, 106, 79, 0.18) !important;
     }
-
-    /* Tulisan "Play the music first" di Bagian Kubah Atas */
     [data-testid="stVideo"]::before {
         content: "✦ Play the music first ✦";
         position: absolute;
-        top: 14px;
+        top: 11px;
         left: 50%;
         transform: translateX(-50%);
         font-family: 'Georgia', serif;
         font-style: italic;
         font-weight: bold;
-        font-size: 13.5px;
-        color: #2d6a4f;
-        letter-spacing: 0.8px;
+        font-size: 13px;
+        color: #2d6a4f !important;
         white-space: nowrap;
         z-index: 10;
     }
-
-    /* Sudut Layar Video di Dalam Bingkai */
     [data-testid="stVideo"] iframe, [data-testid="stVideo"] video {
-        border-radius: 14px !important;
+        border-radius: 16px !important;
         border: 2px solid #b7e4c7 !important;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
     }
     /* Gaya Tombol */
     @keyframes pulse-btn {
@@ -804,35 +806,80 @@ components.html("""
 
 components.html("""
     <script>
-    setTimeout(() => {
+    setInterval(() => {
         const doc = window.parent.document;
-        const semuaVideo = doc.querySelectorAll('[data-testid="stVideo"]');
-        semuaVideo.forEach((box) => {
-            if (box.dataset.sudahDihiasVideo) return;
-            box.dataset.sudahDihiasVideo = "true";
+
+        // 1. Hias Semua Foto (Renda + Buket Bunga)
+        doc.querySelectorAll('[data-testid="stImage"]').forEach((box) => {
+            if (box.dataset.hiasFoto) return;
+            box.dataset.hiasFoto = "true";
             box.style.overflow = "visible";
 
-            // Lukisan Stiker Kaset Pita Retro di Pojok Kiri Bawah
-            const kaset = doc.createElement("canvas");
-            kaset.width = 96;
-            kaset.height = 68;
-            kaset.style.cssText = "position:absolute; bottom:-18px; left:-14px; width:76px; height:54px; z-index:99; pointer-events:none; transform:rotate(-14deg); filter:drop-shadow(2px 4px 5px rgba(0,0,0,0.22));";
-            const ctx = kaset.getContext("2d");
+            const rAtas = doc.createElement("div");
+            rAtas.style.cssText = "position:absolute; top:-10px; left:6px; right:6px; height:14px; background-image:radial-gradient(circle, #ffffff 6px, transparent 7px); background-size:16px 16px; pointer-events:none; z-index:20; filter:drop-shadow(0 -2px 2px rgba(45,106,79,0.18));";
+            box.appendChild(rAtas);
 
-            // Badan Kaset Krem
+            const rBawah = doc.createElement("div");
+            rBawah.style.cssText = "position:absolute; bottom:-10px; left:6px; right:6px; height:14px; background-image:radial-gradient(circle, #ffffff 6px, transparent 7px); background-size:16px 16px; pointer-events:none; z-index:20; filter:drop-shadow(0 2px 2px rgba(45,106,79,0.18));";
+            box.appendChild(rBawah);
+
+            const c = doc.createElement("canvas");
+            c.width = 90; c.height = 90;
+            c.style.cssText = "position:absolute; bottom:-18px; left:-18px; width:75px; height:75px; z-index:999; pointer-events:none; filter:drop-shadow(2px 4px 5px rgba(0,0,0,0.22));";
+            const ctx = c.getContext("2d");
+
+            ctx.fillStyle = "#52b788";
+            ctx.beginPath(); ctx.ellipse(28, 65, 16, 7, -0.6, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = "#74c69d";
+            ctx.beginPath(); ctx.ellipse(62, 65, 16, 7, 0.6, 0, Math.PI*2); ctx.fill();
+
+            for (let i = 0; i < 8; i++) {
+                ctx.save();
+                ctx.translate(45, 45);
+                ctx.rotate((Math.PI / 4) * i);
+                ctx.fillStyle = i % 2 === 0 ? "#fffdf5" : "#fefae0";
+                ctx.strokeStyle = "#d4a373";
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.ellipse(0, -18, 8, 15, 0, 0, Math.PI*2);
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            ctx.fillStyle = "#e9c46a";
+            ctx.beginPath(); ctx.arc(45, 45, 9, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = "#e76f51";
+            ctx.beginPath(); ctx.arc(42, 43, 2, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(48, 47, 2, 0, Math.PI*2); ctx.fill();
+            box.appendChild(c);
+
+            const kilau = doc.createElement("div");
+            kilau.innerText = "✨";
+            kilau.style.cssText = "position:absolute; top:-14px; right:-10px; font-size:26px; z-index:999; pointer-events:none;";
+            box.appendChild(kilau);
+        });
+
+        // 2. Hias Semua Lagu (Stiker Kaset Pita Retro)
+        doc.querySelectorAll('[data-testid="stVideo"]').forEach((box) => {
+            if (box.dataset.hiasVideo) return;
+            box.dataset.hiasVideo = "true";
+            box.style.overflow = "visible";
+
+            const k = doc.createElement("canvas");
+            k.width = 96; k.height = 68;
+            k.style.cssText = "position:absolute; bottom:-16px; left:-10px; width:74px; height:52px; z-index:999; pointer-events:none; transform:rotate(-12deg); filter:drop-shadow(2px 4px 5px rgba(0,0,0,0.22));";
+            const ctx = k.getContext("2d");
+
             ctx.fillStyle = "#fefae0";
             ctx.strokeStyle = "#2d6a4f";
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.roundRect(4, 4, 88, 60, 8);
-            ctx.fill();
-            ctx.stroke();
+            ctx.lineWidth = 3.5;
+            ctx.fillRect(4, 4, 88, 60);
+            ctx.strokeRect(4, 4, 88, 60);
 
-            // Label Sage Green Kaset
             ctx.fillStyle = "#95d5b2";
             ctx.fillRect(12, 12, 72, 28);
 
-            // Dua Lubang Roda Kaset
             ctx.fillStyle = "#1b4332";
             ctx.beginPath(); ctx.arc(32, 26, 7, 0, Math.PI*2); ctx.fill();
             ctx.beginPath(); ctx.arc(64, 26, 7, 0, Math.PI*2); ctx.fill();
@@ -840,18 +887,15 @@ components.html("""
             ctx.beginPath(); ctx.arc(32, 26, 3, 0, Math.PI*2); ctx.fill();
             ctx.beginPath(); ctx.arc(64, 26, 3, 0, Math.PI*2); ctx.fill();
 
-            // Bagian Bawah Trapesium Kaset
             ctx.fillStyle = "#d8f3dc";
             ctx.fillRect(22, 46, 52, 14);
+            box.appendChild(k);
 
-            box.appendChild(kaset);
-
-            // Stiker Kilau di Pojok Kanan Atas
             const bintang = doc.createElement("div");
             bintang.innerText = "✨";
-            bintang.style.cssText = "position:absolute; top:12px; right:14px; font-size:22px; z-index:99; pointer-events:none;";
+            bintang.style.cssText = "position:absolute; top:10px; right:14px; font-size:20px; z-index:999; pointer-events:none;";
             box.appendChild(bintang);
         });
-    }, 900);
+    }, 1000);
     </script>
 """, height=0)
