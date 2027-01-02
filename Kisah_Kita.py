@@ -694,25 +694,7 @@ with col4:
         st.warning("Foto 5 belum terbaca")
 
 st.divider()
-# --- RUANG KHUSUS ALBUM LAGU KITA (PILIH LAGU BEBAS) ---
-st.markdown("### 🎧 Album Lagu Kita")
-st.write("Pilih lagu yang pengen acaa dengerin sambil baca-baca atau lihat galeri di sini yaaa:")
 
-playlist_kita = {
-    "🎵 Track 1 — Judul Lagu bercinta lewat kata": "https://youtu.be/v9mRdBumgIE?si=lyfEEq4agwvJIU2U",
-    "🌿 Track 2 — Judul Lagu Masa kini,Masa nanti,Dan Masa indah lainnya": "https://youtu.be/HM3DeT4UXqM?si=7SWsr2W7pzNl0h7-",
-    "🌙 Track 3 — Judul Lagu i'd like to watch you sleeping": "https://youtu.be/By5iooXQWwY?si=pop7yySVi26wfdzr",
-    "🤍 Track 4 — Judul Lagu Nanti kita seperti ini": "https://youtu.be/s6H6ffS6zJI?si=7MecnYeG5VB6QObW",
-    "✨ Track 5 — Judul Lagu Segalanya itu Kamu": "https://youtu.be/2lugCOicoz8?si=9yvB4CGZNBSmzoxj"
-}
-
-lagu_dipilih = st.selectbox(
-    "Pilih lagu dari album:",
-    list(playlist_kita.keys()),
-    label_visibility="collapsed"
-)
-
-st.video(playlist_kita[lagu_dipilih])
 # --- ALBUM LAGU INTERAKTIF (ACA BISA TAMBAH LINK YOUTUBE LANGSUNG & SINKRON ONLINE) ---
 st.markdown("### 🎶 Tambah Lagu Favorit Aca ke Album Kita")
 st.write(
