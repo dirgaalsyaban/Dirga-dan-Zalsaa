@@ -319,7 +319,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 # --- HEADER ---
-st.markdown('<div class="judul-utama">✨ Menuju Rumah Yang Kita Usahakan ✨</div>', unsafe_allow_html=True)
+st.markdown('<div class="judul-utama">✨ Tentang Kita ✨</div>', unsafe_allow_html=True)
 st.markdown('<div class="subjudul">"Setiap pertemuan selalu menyimpan rencana terbaik-Nya."</div>', unsafe_allow_html=True)
 
 # --- KARTU SAMBUTAN + PELACAK KUNJUNGAN DIAM-DIAM KE GMAIL ---
