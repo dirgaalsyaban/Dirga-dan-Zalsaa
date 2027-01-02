@@ -321,6 +321,140 @@ st.markdown(
 # --- HEADER ---
 st.markdown('<div class="judul-utama">✨ Tentang Kita ✨</div>', unsafe_allow_html=True)
 st.markdown('<div class="subjudul">"Setiap pertemuan selalu menyimpan rencana terbaik-Nya."</div>', unsafe_allow_html=True)
+# --- PENANDA UPDATE DENGAN SAKLAR RAHASIA (BISA ON/OFF LANGSUNG DARI HP) ---
+components.html(
+    """
+    <style>
+        @keyframes kedip-halus {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(82, 183, 136, 0.45); }
+            50% { transform: scale(1.03); box-shadow: 0 0 0 7px rgba(82, 183, 136, 0); }
+        }
+        .notif-baru-simple {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f8e9 100%);
+            border: 1.5px solid #52b788;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-family: sans-serif;
+            display: none; /* Otomatis muncul jika saklar di Cloud = ON */
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 6px 16px rgba(45, 106, 79, 0.1);
+            animation: kedip-halus 2.5s infinite;
+        }
+        .pil-new {
+            background: linear-gradient(135deg, #40916c 0%, #2d6a4f 100%);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 99px;
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+        }
+        .titik-rahasia {
+            width: 100%;
+            text-align: center;
+            font-size: 11px;
+            color: rgba(45, 106, 79, 0.25);
+            cursor: pointer;
+            padding: 2px 0;
+            user-select: none;
+        }
+    </style>
+
+    <!-- Kotak Notifikasi yang Muncul Saat Saklar ON -->
+    <div id="box-notif-update" class="notif-baru-simple">
+        <div style="font-size: 13.5px; line-height: 1.45; color: #1b4332;">
+            ✨ <b>Ada yang terbaru di halaman ini!</b> Coba <i>scroll</i> ke bawah ya, Ca—ada beberapa hal baru yang baru aku tambahin buat kamu 🤍
+        </div>
+        <span class="pil-new" onclick="ketukRahasia()" title="Ketuk 3x untuk sembunyikan">NEW ✨</span>
+    </div>
+
+    <!-- Titik Hening untuk Munculkan Kembali Saat Saklar OFF (Ketuk 3x) -->
+    <div id="area-pemicu-rahasia" class="titik-rahasia" onclick="ketukRahasia()">• • •</div>
+
+    <script>
+        var UPD_BIN_ID = "6b38a14327a63f3294e8e294";
+        var UPD_KEY = "$2a$10$imgkvPbsx4qMJ/o6R6/ti00abA3gefzkFA.DQrpRT/0fxU2fBncXb2";
+        var UPD_URL = "https://" + "api.jsonbin.io/v3/b/" + UPD_BIN_ID;
+
+        var statusNyala = true;
+        var jumlahKetuk = 0;
+        var timerKetuk = null;
+
+        function terapkanTampilan() {
+            var box = document.getElementById("box-notif-update");
+            var titik = document.getElementById("area-pemicu-rahasia");
+            if (statusNyala) {
+                box.style.display = "flex";
+                titik.style.display = "none";
+            } else {
+                box.style.display = "none";
+                titik.style.display = "block";
+            }
+        }
+
+        async function cekStatusUpdate() {
+            try {
+                var res = await fetch(UPD_URL + "/latest", {
+                    headers: { "X-Master-Key": UPD_KEY }
+                });
+                var json = await res.json();
+                if (Array.isArray(json.record)) {
+                    var meta = json.record.find(function(x) { return x && x._tipe === "status_update_aca"; });
+                    if (meta && typeof meta.aktif === "boolean") {
+                        statusNyala = meta.aktif;
+                    }
+                }
+            } catch (e) {}
+            terapkanTampilan();
+        }
+
+        async function simpanStatusUpdate(nilaiBaru) {
+            statusNyala = nilaiBaru;
+            terapkanTampilan();
+            try {
+                var resGet = await fetch(UPD_URL + "/latest", {
+                    headers: { "X-Master-Key": UPD_KEY }
+                });
+                var jsonGet = await resGet.json();
+                var arr = Array.isArray(jsonGet.record) ? jsonGet.record : [];
+                arr = arr.filter(function(x) { return !(x && x._tipe === "status_update_aca"); });
+                arr.push({ _tipe: "status_update_aca", aktif: nilaiBaru });
+
+                await fetch(UPD_URL, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-Master-Key": UPD_KEY
+                    },
+                    body: JSON.stringify(arr)
+                });
+            } catch (e) {}
+        }
+
+        // Ketuk 3 kali cepat pada lencana "NEW ✨" atau titik "• • •" untuk ON/OFF dari HP!
+        function ketukRahasia() {
+            jumlahKetuk++;
+            clearTimeout(timerKetuk);
+            timerKetuk = setTimeout(function() { jumlahKetuk = 0; }, 1200);
+
+            if (jumlahKetuk >= 3) {
+                jumlahKetuk = 0;
+                var tujuan = !statusNyala;
+                simpanStatusUpdate(tujuan);
+                alert(tujuan ? "✨ Penanda 'ADA YANG BARU' diaktifkan!" : "🙈 Penanda 'ADA YANG BARU' disembunyikan!");
+            }
+        }
+
+        terapkanTampilan();
+        cekStatusUpdate();
+    </script>
+""",
+    height=95,
+)
 # --- FITUR HIDUP: LIVE COUNTER WAKTU SEJAK 8 NOVEMBER 2026 ---
 components.html(
     """
@@ -680,7 +814,7 @@ st.divider()
 # --- FITUR 2: MINI LOVE LETTER (GAYA AMPLOP SURAT KLASIK + EFEK KILAU) ---
 st.markdown("### 💌 Sepucuk Surat Kecil untuk Zalsabilaa")
 st.write(
-    "Nggak butuh alasan buat mencintai Aca sepenuh hati, cukup dengan jatuh"
+    "Tau nggak apaa yang bikin akuu sayang banget samaa acaaaa"
     " cinta:"
 )
 
