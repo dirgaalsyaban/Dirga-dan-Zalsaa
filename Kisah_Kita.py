@@ -161,17 +161,18 @@ st.markdown("""
     }
 
 /* --- ANTI DARK-MODE KOTAK PESAN LAGU --- */
-    div[data-testid="stAlert"] {
+    [data-testid="stAlert"], div[role="alert"] {
         background: #ffffff !important;
         border: 1.5px solid #52b788 !important;
         border-radius: 16px !important;
     }
-    div[data-testid="stAlert"] p, div[data-testid="stAlert"] div {
+    [data-testid="stAlert"] *, div[role="alert"] * {
         color: #1b4332 !important;
     }
 
-    /* --- BINGKAI KUBAH LAGU + KASET RETRO --- */
-    div[data-testid="stVideo"] {
+    /* --- BINGKAI KUBAH LAGU + KASET RETRO (TARGET LANGSUNG KE VIDEO YOUTUBE) --- */
+    [data-testid="stElementContainer"]:has(iframe[src*="youtube"]),
+    [data-testid="stElementContainer"]:has(iframe[src*="youtu.be"]) {
         position: relative !important;
         overflow: visible !important;
         background: linear-gradient(180deg, #ffffff 0%, #f8fcf9 100%) !important;
@@ -182,7 +183,9 @@ st.markdown("""
         outline: 5px solid #ffffff !important;
         box-shadow: 0 12px 26px rgba(45, 106, 79, 0.18) !important;
     }
-    div[data-testid="stVideo"]::before {
+
+    [data-testid="stElementContainer"]:has(iframe[src*="youtube"])::before,
+    [data-testid="stElementContainer"]:has(iframe[src*="youtu.be"])::before {
         content: "✦ Play the music first ✦";
         position: absolute;
         top: 12px;
@@ -196,7 +199,9 @@ st.markdown("""
         white-space: nowrap;
         z-index: 999;
     }
-    div[data-testid="stVideo"]::after {
+
+    [data-testid="stElementContainer"]:has(iframe[src*="youtube"])::after,
+    [data-testid="stElementContainer"]:has(iframe[src*="youtu.be"])::after {
         content: "📼✨";
         position: absolute;
         bottom: -16px;
@@ -206,11 +211,14 @@ st.markdown("""
         transform: rotate(-12deg);
         filter: drop-shadow(2px 4px 5px rgba(0, 0, 0, 0.22));
     }
-    div[data-testid="stVideo"] iframe, div[data-testid="stVideo"] video {
+
+    [data-testid="stElementContainer"]:has(iframe[src*="youtube"]) iframe,
+    [data-testid="stElementContainer"]:has(iframe[src*="youtu.be"]) iframe {
         border-radius: 14px !important;
         border: 2px solid #b7e4c7 !important;
     }
-    [data-testid="stElementContainer"], .stVideo, .stImage {
+
+    [data-testid="stElementContainer"], .stImage {
         overflow: visible !important;
     }
     /* Gaya Tombol */
