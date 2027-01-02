@@ -716,8 +716,8 @@ st.video(playlist_kita[lagu_dipilih])
 # --- ALBUM LAGU INTERAKTIF (ACA BISA TAMBAH LINK YOUTUBE LANGSUNG & SINKRON ONLINE) ---
 st.markdown("### 🎶 Tambah Lagu Favorit Aca ke Album Kita")
 st.write(
-    "Aca punya lagu yang lagi sering didengerin atau ngingetin sama kita? Tempel"
-    " link YouTube-nya di sini ya biar otomatis masuk ke album:"
+    "Aca punya lagu yang lagi sering didengerin Tempel"
+    " link YouTubenya di sini ya biar otomatis masuk ke album:"
 )
 
 components.html(
