@@ -119,68 +119,29 @@ st.markdown("""
         color: #1b4332 !important;
     }
 
-/* --- ANIMASI GERAK HALUS BIAR BINGKAI TERLIHAT HIDUP --- */
-    @keyframes melayang-estetik {
+@keyframes melayang-estetik {
         0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
         50% { transform: translateY(-5px) rotate(0.8deg); }
     }
 
-    /* --- BINGKAI RENDA BERGELOMBANG (LACE FRAME) --- */
     [data-testid="stImage"] {
         position: relative !important;
         overflow: visible !important;
         background: #ffffff !important;
-        padding: 16px 16px 24px 16px !important;
-        margin: 26px 8px !important;
-        border-radius: 14px !important;
-        border: 14px solid transparent !important;
-        border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='60' height='60' viewBox='0 0 60 60'%3E%3Ccircle cx='10' cy='10' r='9' fill='%23ffffff' stroke='%2395d5b2' stroke-width='1.5'/%3E%3Ccircle cx='30' cy='10' r='9' fill='%23ffffff' stroke='%2395d5b2' stroke-width='1.5'/%3E%3Ccircle cx='50' cy='10' r='9' fill='%23ffffff' stroke='%2395d5b2' stroke-width='1.5'/%3E%3Ccircle cx='10' cy='50' r='9' fill='%23ffffff' stroke='%2395d5b2' stroke-width='1.5'/%3E%3Ccircle cx='30' cy='50' r='9' fill='%23ffffff' stroke='%2395d5b2' stroke-width='1.5'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%23ffffff' stroke='%2395d5b2' stroke-width='1.5'/%3E%3Ccircle cx='10' cy='30' r='9' fill='%23ffffff' stroke='%2395d5b2' stroke-width='1.5'/%3E%3Ccircle cx='50' cy='30' r='9' fill='%23ffffff' stroke='%2395d5b2' stroke-width='1.5'/%3E%3Crect x='10' y='10' width='40' height='40' fill='%23ffffff'/%3E%3C/svg%3E") !important;
-        border-image-slice: 20 fill !important;
-        border-image-repeat: round !important;
-        filter: drop-shadow(0 10px 20px rgba(45, 106, 79, 0.22)) !important;
+        padding: 18px 18px 26px 18px !important;
+        margin: 28px 10px !important;
+        border-radius: 16px !important;
+        border: 3px dashed #74c69d !important;
+        outline: 6px solid #ffffff !important;
+        box-shadow: 0 12px 28px rgba(45, 106, 79, 0.2) !important;
         animation: melayang-estetik 5s ease-in-out infinite !important;
-        transition: transform 0.35s ease !important;
     }
 
-    /* Stiker Buket Bunga Estetik di Pojok Kiri Bawah */
-    [data-testid="stImage"]::before {
-        content: "";
-        position: absolute;
-        bottom: -14px;
-        left: -14px;
-        width: 78px;
-        height: 78px;
-        z-index: 999;
-        pointer-events: none;
-        filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.2));
-        background-repeat: no-repeat;
-        background-size: contain;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Cg transform='rotate(-15 50 50)'%3E%3Cellipse cx='30' cy='72' rx='18' ry='8' transform='rotate(-35 30 72)' fill='%2352b788'/%3E%3Cellipse cx='70' cy='70' rx='18' ry='8' transform='rotate(35 70 70)' fill='%2374c69d'/%3E%3Cellipse cx='50' cy='25' rx='12' ry='22' fill='%23fff8e7' stroke='%23d4a373' stroke-width='1.5'/%3E%3Cellipse cx='50' cy='75' rx='12' ry='22' fill='%23fff8e7' stroke='%23d4a373' stroke-width='1.5'/%3E%3Cellipse cx='25' cy='50' rx='22' ry='12' fill='%23fff8e7' stroke='%23d4a373' stroke-width='1.5'/%3E%3Cellipse cx='75' cy='50' rx='22' ry='12' fill='%23fff8e7' stroke='%23d4a373' stroke-width='1.5'/%3E%3Cellipse cx='33' cy='33' rx='12' ry='20' transform='rotate(-45 33 33)' fill='%23fefae0' stroke='%23d4a373' stroke-width='1.5'/%3E%3Cellipse cx='67' cy='67' rx='12' ry='20' transform='rotate(-45 67 67)' fill='%23fefae0' stroke='%23d4a373' stroke-width='1.5'/%3E%3Cellipse cx='67' cy='33' rx='12' ry='20' transform='rotate(45 67 33)' fill='%23fefae0' stroke='%23d4a373' stroke-width='1.5'/%3E%3Cellipse cx='33' cy='67' rx='12' ry='20' transform='rotate(45 33 67)' fill='%23fefae0' stroke='%23d4a373' stroke-width='1.5'/%3E%3Ccircle cx='50' cy='50' r='11' fill='%23e9c46a'/%3E%3Ccircle cx='47' cy='47' r='3' fill='%23e76f51'/%3E%3Ccircle cx='53' cy='52' r='2.5' fill='%23e76f51'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* Stiker Bintang Kilau di Pojok Kanan Atas */
-    [data-testid="stImage"]::after {
-        content: "";
-        position: absolute;
-        top: -12px;
-        right: -12px;
-        width: 54px;
-        height: 54px;
-        z-index: 999;
-        pointer-events: none;
-        filter: drop-shadow(1px 3px 4px rgba(0, 0, 0, 0.16));
-        background-repeat: no-repeat;
-        background-size: contain;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Cpath d='M32 6 L36 24 L54 28 L36 32 L32 50 L28 32 L10 28 L28 24 Z' fill='%2374c69d' stroke='%23ffffff' stroke-width='2'/%3E%3Ccircle cx='50' cy='14' r='4.5' fill='%23ffd166'/%3E%3Ccircle cx='16' cy='46' r='3.5' fill='%23ffd166'/%3E%3C/svg%3E");
-    }
-
-    /* Foto di dalam bingkai renda */
     [data-testid="stImage"] img {
-        border-radius: 6px !important;
+        border-radius: 8px !important;
         border: 2px solid #b7e4c7 !important;
     }
 
-    /* Teks Caption Estetik di Bawah Foto */
     [data-testid="stImage"] [data-testid="stImageCaption"] {
         font-family: 'Georgia', serif !important;
         font-style: italic !important;
@@ -189,12 +150,6 @@ st.markdown("""
         color: #1b4332 !important;
         text-align: center !important;
         margin-top: 10px !important;
-    }
-
-    /* Efek Membesar Saat Foto Disentuh */
-    [data-testid="stImage"]:hover {
-        animation-play-state: paused !important;
-        transform: scale(1.03) rotate(0deg) !important;
     }
     /* Gaya Tombol */
     @keyframes pulse-btn {
@@ -749,3 +704,63 @@ components.html(f"""
         renderArsip();
     </script>
 """, height=300, scrolling=True)
+
+components.html("""
+    <script>
+    setTimeout(() => {
+        const doc = window.parent.document;
+        const semuaFoto = doc.querySelectorAll('[data-testid="stImage"]');
+        semuaFoto.forEach((box) => {
+            if (box.dataset.sudahDihias) return;
+            box.dataset.sudahDihias = "true";
+            box.style.overflow = "visible";
+
+            const rendaAtas = doc.createElement("div");
+            rendaAtas.style.cssText = "position:absolute; top:-10px; left:6px; right:6px; height:14px; background-image:radial-gradient(circle, #ffffff 6px, transparent 7px); background-size:16px 16px; pointer-events:none; z-index:20; filter:drop-shadow(0 -2px 2px rgba(45,106,79,0.18));";
+            box.appendChild(rendaAtas);
+
+            const rendaBawah = doc.createElement("div");
+            rendaBawah.style.cssText = "position:absolute; bottom:-10px; left:6px; right:6px; height:14px; background-image:radial-gradient(circle, #ffffff 6px, transparent 7px); background-size:16px 16px; pointer-events:none; z-index:20; filter:drop-shadow(0 2px 2px rgba(45,106,79,0.18));";
+            box.appendChild(rendaBawah);
+
+            const canvas = doc.createElement("canvas");
+            canvas.width = 90;
+            canvas.height = 90;
+            canvas.style.cssText = "position:absolute; bottom:-18px; left:-18px; width:75px; height:75px; z-index:99; pointer-events:none; filter:drop-shadow(2px 4px 5px rgba(0,0,0,0.22));";
+            const ctx = canvas.getContext("2d");
+
+            ctx.fillStyle = "#52b788";
+            ctx.beginPath(); ctx.ellipse(28, 65, 16, 7, -0.6, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = "#74c69d";
+            ctx.beginPath(); ctx.ellipse(62, 65, 16, 7, 0.6, 0, Math.PI*2); ctx.fill();
+
+            for (let i = 0; i < 8; i++) {
+                ctx.save();
+                ctx.translate(45, 45);
+                ctx.rotate((Math.PI / 4) * i);
+                ctx.fillStyle = i % 2 === 0 ? "#fffdf5" : "#fefae0";
+                ctx.strokeStyle = "#d4a373";
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.ellipse(0, -18, 8, 15, 0, 0, Math.PI*2);
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            ctx.fillStyle = "#e9c46a";
+            ctx.beginPath(); ctx.arc(45, 45, 9, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = "#e76f51";
+            ctx.beginPath(); ctx.arc(42, 43, 2, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(48, 47, 2, 0, Math.PI*2); ctx.fill();
+
+            box.appendChild(canvas);
+
+            const kilau = doc.createElement("div");
+            kilau.innerText = "✨";
+            kilau.style.cssText = "position:absolute; top:-14px; right:-10px; font-size:26px; z-index:99; pointer-events:none; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.15));";
+            box.appendChild(kilau);
+        });
+    }, 800);
+    </script>
+""", height=0)
