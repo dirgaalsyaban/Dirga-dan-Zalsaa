@@ -160,22 +160,32 @@ st.markdown("""
         margin-top: 10px !important;
     }
 
-    /* --- BINGKAI LAGU KUBAH RETRO --- */
-    [data-testid="stVideo"] {
+/* --- ANTI DARK-MODE KOTAK PESAN LAGU --- */
+    div[data-testid="stAlert"] {
+        background: #ffffff !important;
+        border: 1.5px solid #52b788 !important;
+        border-radius: 16px !important;
+    }
+    div[data-testid="stAlert"] p, div[data-testid="stAlert"] div {
+        color: #1b4332 !important;
+    }
+
+    /* --- BINGKAI KUBAH LAGU + KASET RETRO --- */
+    div[data-testid="stVideo"] {
         position: relative !important;
         overflow: visible !important;
         background: linear-gradient(180deg, #ffffff 0%, #f8fcf9 100%) !important;
-        padding: 38px 14px 16px 14px !important;
-        margin: 24px 4px 22px 4px !important;
-        border-radius: 55px 55px 20px 20px !important;
+        padding: 40px 14px 16px 14px !important;
+        margin: 26px 6px 24px 6px !important;
+        border-radius: 48px 48px 20px 20px !important;
         border: 2.5px solid #52b788 !important;
         outline: 5px solid #ffffff !important;
         box-shadow: 0 12px 26px rgba(45, 106, 79, 0.18) !important;
     }
-    [data-testid="stVideo"]::before {
+    div[data-testid="stVideo"]::before {
         content: "✦ Play the music first ✦";
         position: absolute;
-        top: 11px;
+        top: 12px;
         left: 50%;
         transform: translateX(-50%);
         font-family: 'Georgia', serif;
@@ -184,10 +194,20 @@ st.markdown("""
         font-size: 13px;
         color: #2d6a4f !important;
         white-space: nowrap;
-        z-index: 10;
+        z-index: 999;
     }
-    [data-testid="stVideo"] iframe, [data-testid="stVideo"] video {
-        border-radius: 16px !important;
+    div[data-testid="stVideo"]::after {
+        content: "📼✨";
+        position: absolute;
+        bottom: -16px;
+        left: -10px;
+        font-size: 32px;
+        z-index: 999;
+        transform: rotate(-12deg);
+        filter: drop-shadow(2px 4px 5px rgba(0, 0, 0, 0.22));
+    }
+    div[data-testid="stVideo"] iframe, div[data-testid="stVideo"] video {
+        border-radius: 14px !important;
         border: 2px solid #b7e4c7 !important;
     }
     /* Gaya Tombol */
