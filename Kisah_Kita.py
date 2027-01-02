@@ -696,10 +696,10 @@ with col4:
 st.divider()
 
 # --- ALBUM LAGU INTERAKTIF (ACA BISA TAMBAH LINK YOUTUBE LANGSUNG & SINKRON ONLINE) ---
-st.markdown("### 🎶 Tambah Lagu Favorit Aca ke Album Kita")
+st.markdown("### 🎶 Album Lagu Kita")
 st.write(
-    "Aca punya lagu yang lagi sering didengerin Tempel"
-    " link YouTubenya di sini ya biar otomatis masuk ke album:"
+    "Pilih dan putar lagu kita, atau tempel link YouTube favorit Aca di bawah"
+    " ini biar otomatis masuk ke album:"
 )
 
 components.html(
@@ -750,27 +750,32 @@ components.html(
     </style>
 
     <div class="kartu-album">
-        <!-- Form Input Link YouTube dari Aca -->
-        <input type="text" id="judul-lagu-baru" class="input-album" placeholder="Judul lagu / alasan suka lagu ini (misal: Lagu pas kangen)...">
+        <input type="text" id="judul-lagu-baru" class="input-album" placeholder="Judul lagu / catatan kecil (misal: Lagu pas kangen)...">
         <input type="text" id="link-yt-baru" class="input-album" placeholder="Tempel link YouTube di sini (https://youtu.be...)">
         <button class="btn-tambah-lagu" onclick="tambahLaguYT()">🎵 + Masukkan ke Album Kita</button>
 
-        <!-- Wadah Pemutar Lagu-Lagu yang Ditambahkan -->
         <div id="daftar-lagu-album"></div>
 
         <div id="status-album" style="font-size: 12px; color: #40916c; text-align: center; margin-top: 8px; font-style: italic;">
-            ⏳ Memuat koleksi lagu tambahan kita...
+            ⏳ Menghubungkan ke album kita...
         </div>
     </div>
 
     <script>
         var ALB_BIN_ID = "6b38b89b27a63f3294e8fb2d";
         var ALB_KEY = "$2a$10$imgkvPbsx4qMJ/o6R6/ti00abA3gefzkFA.DQrpRT/0fxU2fBncXb2";
-        var ALB_URL = "https://api.jsonbin.io/v3/b/" + ALB_BIN_ID;
+        var ALB_URL = "https://" + "api.jsonbin" + ".io/v3/b/" + ALB_BIN_ID;
 
-        var daftarLagu = [];
+        var laguBawaan = [
+            { judul: "🎵 Track 1 - Bercinta Lewat Kata (Donne Maula)", videoId: "v9mRdBumgIE" },
+            { judul: "🌙 Track 2 - Masa Kini, Masa Nanti, Dan Masa Indah Lainnya", videoId: "M93DeT4UKqo" },
+            { judul: "🤍 Track 3 - I'd Like to Watch You Sleeping", videoId: "By5iooXQhWY" },
+            { judul: "✨ Track 4 - Nanti Kita Seperti Ini (Batas Senja)", videoId: "s6H6ffS6zJI" },
+            { judul: "🌷 Track 5 - Segalanya Itu Kamu", videoId: "2lugCOicoz8" }
+        ];
 
-        // Ekstrak ID Video dari segala jenis link YouTube (youtu.be, https://youtube.com, shorts, dll)
+        var daftarLagu = [...laguBawaan];
+
         function ambilIdYoutube(url) {
             var regExp = /^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|shorts\/)([^#\&\?]*).*/;
             var match = url.match(regExp);
@@ -780,11 +785,6 @@ components.html(
         function renderAlbum() {
             var wadah = document.getElementById("daftar-lagu-album");
             wadah.innerHTML = "";
-
-            if (daftarLagu.length === 0) {
-                wadah.innerHTML = '<div style="text-align:center; font-size:13px; color:#6c757d; padding:10px;">Belum ada lagu tambahan dari Aca. Yuk tambahin lagu favoritmu di atas 🎶</div>';
-                return;
-            }
 
             for (var i = 0; i < daftarLagu.length; i++) {
                 (function(idx) {
@@ -796,12 +796,11 @@ components.html(
                     header.style.cssText = "display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px;";
 
                     var judul = document.createElement("div");
-                    judul.innerText = "🎧 " + item.judul;
+                    judul.innerText = item.judul;
                     judul.style.cssText = "font-weight:bold; font-size:14px; color:#1b4332; flex:1;";
 
                     var btnHapus = document.createElement("button");
                     btnHapus.innerText = "🗑️";
-                    btnHapus.title = "Hapus lagu";
                     btnHapus.style.cssText = "background:#fff5f5; border:1px solid #ffc9c9; border-radius:8px; padding:4px 7px; cursor:pointer; font-size:12px;";
                     btnHapus.onclick = function() {
                         if (confirm("Hapus lagu ini dari album, Ca?")) {
@@ -814,9 +813,8 @@ components.html(
                     header.appendChild(judul);
                     header.appendChild(btnHapus);
 
-                    // Pemutar YouTube Embed
                     var iframe = document.createElement("iframe");
-                    iframe.src = "https://youtube.com/embed/" + item.videoId;
+                    iframe.src = "https://" + "www.youtube" + ".com/embed/" + item.videoId;
                     iframe.style.cssText = "width:100%; height:190px; border-radius:12px; border:1.5px solid #b7e4c7;";
                     iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture");
                     iframe.setAttribute("allowfullscreen", "true");
@@ -831,7 +829,7 @@ components.html(
         function tambahLaguYT() {
             var inputJudul = document.getElementById("judul-lagu-baru");
             var inputLink = document.getElementById("link-yt-baru");
-            var judulVal = inputJudul.value.trim() || "Lagu Pilihan Aca 🤍";
+            var judulVal = inputJudul.value.trim() || "🎧 Lagu Pilihan Aca 🤍";
             var linkVal = inputLink.value.trim();
 
             if (!linkVal) {
@@ -841,59 +839,66 @@ components.html(
 
             var vidId = ambilIdYoutube(linkVal);
             if (!vidId) {
-                alert("Link YouTube-nya belum valid nih, coba salin ulang link videonya dari aplikasi YouTube ya Ca!");
+                alert("Link YouTube-nya belum valid nih, coba salin ulang link videonya ya Ca!");
                 return;
             }
 
-            daftarLagu.push({ judul: judulVal, videoId: vidId });
+            daftarLagu.push({ judul: "🎧 " + judulVal, videoId: vidId });
             inputJudul.value = "";
             inputLink.value = "";
             renderAlbum();
-            simpanAlbum("🎶 Lagu baru berhasil masuk ke album kita!");
+            simpanAlbum("🎶 Lagu baru tersimpan permanen!");
         }
 
         async function muatAlbum() {
             try {
                 var res = await fetch(ALB_URL + "/latest", {
-                    headers: { "X-Master-Key": ALB_KEY }
-                });
-                var json = await res.json();
-                if (Array.isArray(json.record)) {
-                    var metaAlbum = json.record.find(function(x) { return x && x._tipe === "album_lagu_aca"; });
-                    if (metaAlbum && Array.isArray(metaAlbum.lagu)) {
-                        daftarLagu = metaAlbum.lagu;
+                    method: "GET",
+                    headers: {
+                        "X-Master-Key": ALB_KEY,
+                        "X-Bin-Meta": "false"
                     }
+                });
+                var data = await res.json();
+
+                // Mendukung format array langsung maupun format lama
+                if (Array.isArray(data) && data.length > 0 && data[0].lagu) {
+                    daftarLagu = data[0].lagu;
+                } else if (data && Array.isArray(data.lagu) && data.lagu.length > 0) {
+                    daftarLagu = data.lagu;
                 }
-                document.getElementById("status-album").innerText = "✨ Semua lagu tersimpan permanen di album kita 🤍";
+
+                // Jika di server baru ada 1 lagu, gabungkan dengan 5 lagu bawaanmu lalu simpan permanen
+                if (daftarLagu.length <= 1) {
+                    daftarLagu = [...laguBawaan];
+                    await simpanAlbum("✨ 5 Lagu bawaan & album siap digunakan 🤍");
+                } else {
+                    document.getElementById("status-album").innerText = "✨ Tersinkron & tersimpan permanen 🤍";
+                }
             } catch (e) {
-                document.getElementById("status-album").innerText = "✨ Album lagu siap diisi 🤍";
+                document.getElementById("status-album").innerText = "✨ Album lagu siap diputar 🤍";
             }
             renderAlbum();
         }
 
         async function simpanAlbum(pesan) {
-            document.getElementById("status-album").innerText = "⏳ Menyimpan lagu ke album...";
+            document.getElementById("status-album").innerText = "⏳ Menyimpan ke server...";
             try {
-                var resGet = await fetch(ALB_URL + "/latest", {
-                    headers: { "X-Master-Key": ALB_KEY }
-                });
-                var jsonGet = await resGet.json();
-                var arr = Array.isArray(jsonGet.record) ? jsonGet.record : [];
-
-                arr = arr.filter(function(x) { return !(x && x._tipe === "album_lagu_aca"); });
-                arr.push({ _tipe: "album_lagu_aca", lagu: daftarLagu });
-
-                await fetch(ALB_URL, {
+                var res = await fetch(ALB_URL, {
                     method: "PUT",
                     headers: {
                         "Content-Type": "application/json",
                         "X-Master-Key": ALB_KEY
                     },
-                    body: JSON.stringify(arr)
+                    body: JSON.stringify({ lagu: daftarLagu })
                 });
-                document.getElementById("status-album").innerText = pesan || "🤍 Lagu tersimpan!";
+                if (res.ok) {
+                    document.getElementById("status-album").innerText = pesan || "🤍 Tersimpan permanen!";
+                } else {
+                    document.getElementById("status-album").innerText = "⚠️ Gagal simpan (kode: " + res.status + ")";
+                }
             } catch (e) {
-                document.getElementById("status-album").innerText = "⚠️ Gagal menyimpan (cek koneksi internet)";
+                document.getElementById("status-album").innerText = "⚠️ Cek koneksi internetmu ya";
             }
         }
 
@@ -901,7 +906,7 @@ components.html(
         muatAlbum();
     </script>
 """,
-    height=460,
+    height=520,
     scrolling=True,
 )
 st.divider()
