@@ -1362,107 +1362,56 @@ components.html(
             color: #1b4332;
             box-shadow: 0 10px 26px rgba(45, 106, 79, 0.12);
         }
-        .tab-bar {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 14px;
-        }
+        .tab-bar { display: flex; gap: 8px; margin-bottom: 14px; }
         .tab-btn {
-            flex: 1;
-            padding: 10px;
-            border-radius: 12px;
-            font-weight: bold;
-            font-size: 13.5px;
-            cursor: pointer;
-            border: 1.5px solid #95d5b2;
+            flex: 1; padding: 10px; border-radius: 12px; font-weight: bold;
+            font-size: 13.5px; cursor: pointer; border: 1.5px solid #95d5b2;
             transition: all 0.25s ease;
         }
-        .tab-aktif-suka {
-            background: linear-gradient(135deg, #40916c 0%, #2d6a4f 100%);
-            color: #ffffff;
-            border-color: #2d6a4f;
-        }
-        .tab-aktif-gasuka {
-            background: linear-gradient(135deg, #e07a5f 0%, #bc4749 100%);
-            color: #ffffff;
-            border-color: #bc4749;
-        }
-        .tab-nonaktif {
-            background: #ffffff;
-            color: #2d6a4f;
-        }
+        .tab-aktif-suka { background: linear-gradient(135deg, #40916c 0%, #2d6a4f 100%); color: #ffffff; border-color: #2d6a4f; }
+        .tab-aktif-gasuka { background: linear-gradient(135deg, #e07a5f 0%, #bc4749 100%); color: #ffffff; border-color: #bc4749; }
+        .tab-nonaktif { background: #ffffff; color: #2d6a4f; }
         .chip-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 10px 12px;
-            border-radius: 12px;
-            margin-bottom: 8px;
-            font-size: 14px;
-            line-height: 1.45;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; padding: 10px 12px; border-radius: 12px;
+            margin-bottom: 8px; font-size: 14px; line-height: 1.45;
         }
     </style>
 
     <div class="kartu-preferensi">
-        <!-- Tab Pilihan: Suka vs Nggak Suka -->
         <div class="tab-bar">
             <button id="tab-suka" class="tab-btn tab-aktif-suka" onclick="gantiTab('suka')">💚 Hal yang Aca Suka</button>
             <button id="tab-gasuka" class="tab-btn tab-nonaktif" onclick="gantiTab('gasuka')">🚫 Hal yang Nggak Disuka</button>
         </div>
 
-        <!-- Form Tambah Item -->
         <div style="display: flex; gap: 8px; margin-bottom: 14px;">
             <input type="text" id="input-pref" placeholder="Misal: matcha, hujan sore, tempat tenang..." style="
-                flex: 1;
-                padding: 10px 13px;
-                border: 1.5px solid #52b788;
-                border-radius: 12px;
-                font-size: 13.5px;
-                color: #1b4332;
-                background: #ffffff;
-                outline: none;
+                flex: 1; padding: 10px 13px; border: 1.5px solid #52b788;
+                border-radius: 12px; font-size: 13.5px; color: #1b4332;
+                background: #ffffff; outline: none;
             ">
             <button id="btn-tambah-pref" onclick="tambahPref()" style="
                 background: linear-gradient(135deg, #40916c 0%, #2d6a4f 100%);
-                color: #ffffff;
-                border: none;
-                border-radius: 12px;
-                padding: 10px 14px;
-                font-weight: bold;
-                font-size: 13.5px;
-                cursor: pointer;
-                white-space: nowrap;
+                color: #ffffff; border: none; border-radius: 12px; padding: 10px 14px;
+                font-weight: bold; font-size: 13.5px; cursor: pointer; white-space: nowrap;
             ">+ Simpan</button>
         </div>
 
-        <!-- Daftar Item -->
         <div id="wadah-list-pref"></div>
 
-        <!-- Status -->
-        <div id="status-pref" style="
-            font-size: 12px;
-            color: #40916c;
-            text-align: center;
-            margin-top: 10px;
-            font-style: italic;
-        ">⏳ Memuat catatan tentang Aca...</div>
+        <div id="status-pref" style="font-size: 12px; color: #40916c; text-align: center; margin-top: 10px; font-style: italic;">
+            ⏳ Memuat catatan tentang Aca...
+        </div>
     </div>
 
-  <script>
-        var PREF_BIN_ID = "6b38a14327a63f3294e8e294";
-        var PREF_MASTER_KEY = "$2a$10$imgkvPbsx4qMJ/o6R6/ti00abA3gefzkFA.DQrpRT/0fxU2fBncXb2";
-        var PREF_URL = "https://" + "api.jsonbin.io/v3/b/" + PREF_BIN_ID;
+    <script>
+        var PREF_BIN_ID = "6b38be6320bef432c7543c86";
+        var PREF_MASTER_KEY = "$2a$10$mXgMVpbsxdqMJo6R6/t1OOaBAJgefzkfA.DQrpRT/OfxU2fBncXb2";
+        var PREF_URL = "https://api.jsonbin.io/v3/b/" + PREF_BIN_ID;
 
         var tabAktif = "suka";
-        var dataSuka = [
-            "🌿 Suasana tenang & obrolan jujur dari hati ke hati",
-            "🌷 Bunga tulip biru, lavender, & hal-hal estetik"
-        ];
-        var dataGasuka = [
-            "🌧️ Dipendam sendirian pas lagi capek atau overthinking",
-            "⚡ Diburu-buru atau janji yang nggak ditepati"
-        ];
+        var dataSuka = [];
+        var dataGasuka = [];
 
         function gantiTab(tab) {
             tabAktif = tab;
@@ -1491,6 +1440,11 @@ components.html(
             var wadah = document.getElementById("wadah-list-pref");
             wadah.innerHTML = "";
             var listAktif = (tabAktif === "suka") ? dataSuka : dataGasuka;
+
+            if (listAktif.length === 0) {
+                wadah.innerHTML = '<div style="text-align:center; font-size:13px; color:#6c757d; padding:12px;">Belum ada catatan. Tambahin di atas ya, Ca 🤍</div>';
+                return;
+            }
 
             for (var i = 0; i < listAktif.length; i++) {
                 (function(idx) {
@@ -1557,54 +1511,39 @@ components.html(
         async function muatPref() {
             try {
                 var res = await fetch(PREF_URL + "/latest", {
-                    headers: { "X-Master-Key": PREF_MASTER_KEY }
-                });
-                var json = await res.json();
-                if (Array.isArray(json.record)) {
-                    var metaPref = json.record.find(function(item) {
-                        return item && item._tipe === "preferensi_aca";
-                    });
-                    if (metaPref) {
-                        if (Array.isArray(metaPref.suka)) dataSuka = metaPref.suka;
-                        if (Array.isArray(metaPref.gasuka)) dataGasuka = metaPref.gasuka;
-                        renderPref();
+                    headers: {
+                        "X-Master-Key": PREF_MASTER_KEY,
+                        "X-Bin-Meta": "false"
                     }
-                }
-                document.getElementById("status-pref").innerText = "✨ Tersimpan & selalu aku ingat 🤍";
+                });
+                var data = await res.json();
+                if (data && Array.isArray(data.suka)) dataSuka = data.suka;
+                if (data && Array.isArray(data.gasuka)) dataGasuka = data.gasuka;
+                renderPref();
+                document.getElementById("status-pref").innerText = "✨ Tersinkron & selalu aku ingat 🤍";
             } catch (e) {
-                document.getElementById("status-pref").innerText = "✨ Catatan tentang Aca siap diisi 🤍";
+                document.getElementById("status-pref").innerText = "⚠️ Gagal memuat (cek kunci API)";
             }
         }
 
         async function simpanPref(pesan) {
-            document.getElementById("status-pref").innerText = "⏳ Menyimpan catatan...";
+            document.getElementById("status-pref").innerText = "⏳ Menyimpan...";
             try {
-                var resGet = await fetch(PREF_URL + "/latest", {
-                    headers: { "X-Master-Key": PREF_MASTER_KEY }
-                });
-                var jsonGet = await resGet.json();
-                var daftarTerbaru = Array.isArray(jsonGet.record) ? jsonGet.record : [];
-
-                daftarTerbaru = daftarTerbaru.filter(function(item) {
-                    return !(item && item._tipe === "preferensi_aca");
-                });
-                daftarTerbaru.push({
-                    _tipe: "preferensi_aca",
-                    suka: dataSuka,
-                    gasuka: dataGasuka
-                });
-
-                await fetch(PREF_URL, {
+                var res = await fetch(PREF_URL, {
                     method: "PUT",
                     headers: {
                         "Content-Type": "application/json",
                         "X-Master-Key": PREF_MASTER_KEY
                     },
-                    body: JSON.stringify(daftarTerbaru)
+                    body: JSON.stringify({ suka: dataSuka, gasuka: dataGasuka })
                 });
-                document.getElementById("status-pref").innerText = pesan || "🤍 Tersimpan permanen!";
+                if (res.ok) {
+                    document.getElementById("status-pref").innerText = pesan || "🤍 Tersimpan permanen!";
+                } else {
+                    document.getElementById("status-pref").innerText = "⚠️ Gagal simpan (" + res.status + ")";
+                }
             } catch (e) {
-                document.getElementById("status-pref").innerText = "⚠️ Gagal menyinkronkan (cek internet)";
+                document.getElementById("status-pref").innerText = "⚠️ Gagal menyinkronkan";
             }
         }
 
@@ -1612,15 +1551,13 @@ components.html(
             if (e.key === "Enter") tambahPref();
         });
 
-        renderPref();
         muatPref();
     </script>
-
 """,
-height=380,
-scrolling=True,
+    height=380,
+    scrolling=True,
 )
-st.divider()
+
 st.divider()
 # --- FITUR ANTI-BOSAN: PENGINGAT ACAK HARIAN ---
 st.markdown("### 🎲 Pengingat Acak Buat Aca Hari Ini")
