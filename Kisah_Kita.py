@@ -598,7 +598,345 @@ with st.expander("💍 Buka untuk mengingat janji kita"):
     st.write("Kita sama-sama sepakat menjaga hati dan bertumbuh jadi versi terbaik. Sampai ketemu lagi di waktu yang paling tepat buat ngewujudin semua wishlist kita, selaluu ada jalan untuk niat yang baikk, bismillah.")
 
 st.divider()
+# --- FITUR 2: MINI LOVE LETTER (GAYA AMPLOP SURAT KLASIK + EFEK KILAU) ---
+st.markdown("### 💌 Sepucuk Surat Kecil untuk Zalsabilaa")
+st.write(
+    "Nggak butuh alasan buat mencintai Aca sepenuh hati, cukup dengan jatuh"
+    " cinta:"
+)
 
+if st.button(
+    "Buka Sepucuk Surat Kecil Ini 🤍✨",
+    key="btn_mini_letter",
+    use_container_width=True,
+):
+  st.markdown(
+      """
+    <style>
+    @keyframes buka-surat {
+        0% { opacity: 0; transform: translateY(15px) scale(0.97); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .kartu-love-letter {
+        position: relative;
+        background: linear-gradient(135deg, #ffffff 0%, #fffef5 55%, #f1f8e9 100%);
+        border: 2px solid #74c69d;
+        border-radius: 20px;
+        padding: 26px 24px;
+        margin: 16px 0;
+        color: #1b4332 !important;
+        font-family: 'Georgia', serif;
+        font-size: 16px;
+        line-height: 1.8;
+        text-align: justify;
+        box-shadow: 0 12px 30px rgba(45, 106, 79, 0.16), inset 0 0 0 6px #ffffff, inset 0 0 0 7.5px #b7e4c7;
+        animation: buka-surat 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    .kartu-love-letter * {
+        color: #1b4332 !important;
+    }
+    </style>
+
+    <div class="kartu-love-letter">
+        <div style="text-align: center; font-size: 22px; margin-bottom: 10px;">🌷 🤍 🌷</div>
+        <i>Untuk Acaaa,</i><br><br>
+        Kalau ditanya kenapa aku bisa sayang dan memilih kamu sejauh ini, jujur aku nggak pernah punya jawaban yang rumit. <b>Aku nggak butuh alasan apa pun buat mencintai Aca sepenuh hati, cukup dengan jatuh cinta.</b><br><br>
+        Sesederhana saat namamu selalu hadir di setiap doa, saat senyummu jadi hal paling menenangkan buat diingat, dan saat rasa nyaman itu tumbuh begitu saja tanpa pernah direncanakan. Kamu nggak perlu menjadi siapa-siapa untuk selalu punya tempat paling utuh di hatiku—cukup jadi Aca yang aku kenal hari ini.<br><br>
+        <div style="text-align: right; font-style: italic; color: #2d6a4f !important; font-weight: bold;">
+            — Dari aku, yang jatuh cinta padamu tanpa syarat. 🤍
+        </div>
+    </div>
+    """,
+      unsafe_allow_html=True,
+  )
+
+st.divider()
+
+# --- FITUR 3: WISHLIST INTERAKTIF HIDUP & SINKRON ONLINE (JSONBIN) ---
+st.markdown("### 📝 Wishlist & Hal-Hal Sederhana Kita")
+st.write(
+    "Aca bisa centang, edit kalimatnya (ikon ✏️), atau tambahin sendiri"
+    " *wishlist* yang pengen kita lakuin nanti ya:"
+)
+
+components.html(
+    """
+    <style>
+        @keyframes muncul-kartu {
+            0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes denyut-hati {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.18); }
+        }
+        .item-wish {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: muncul-kartu 0.4s ease forwards;
+            box-shadow: 0 3px 10px rgba(45, 106, 79, 0.06);
+        }
+        .item-wish:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(45, 106, 79, 0.14);
+        }
+        .btn-aksi {
+            border-radius: 10px;
+            padding: 6px 9px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: transform 0.2s ease;
+        }
+        .btn-aksi:active {
+            transform: scale(0.9);
+        }
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: #d8f3dc;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #52b788, #2d6a4f);
+            border-radius: 999px;
+            transition: width 0.5s ease;
+        }
+    </style>
+
+    <div id="wadah-wishlist" style="
+        background: linear-gradient(145deg, #ffffff 0%, #f8fcf9 60%, #fffef5 100%);
+        border: 2px solid #74c69d;
+        border-radius: 20px;
+        padding: 20px 16px;
+        font-family: sans-serif;
+        color: #1b4332;
+        box-shadow: 0 10px 26px rgba(45, 106, 79, 0.12);
+    ">
+        <!-- Header Progres Impian -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <span style="font-size: 13px; font-weight: bold; color: #2d6a4f;">🌿 Jejak Impian Kita</span>
+            <span id="teks-progres" style="font-size: 12px; font-weight: bold; color: #40916c; background: #e8f5e9; padding: 3px 10px; border-radius: 99px;">0 / 5 Terwujud ✨</span>
+        </div>
+        <div class="progress-bar-bg">
+            <div id="isi-progres" class="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+
+        <!-- Form Tambah Wishlist Baru -->
+        <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+            <input type="text" id="input-wish-baru" placeholder="Tulis wishlist baru dari Aca..." style="
+                flex: 1;
+                padding: 11px 14px;
+                border: 1.5px solid #52b788;
+                border-radius: 14px;
+                font-size: 14px;
+                color: #1b4332;
+                background: #ffffff;
+                outline: none;
+                box-shadow: inset 0 2px 4px rgba(0,0,0,0.03);
+            ">
+            <button onclick="tambahWishlist()" style="
+                background: linear-gradient(135deg, #40916c 0%, #2d6a4f 100%);
+                color: #ffffff;
+                border: none;
+                border-radius: 14px;
+                padding: 11px 16px;
+                font-weight: bold;
+                font-size: 14px;
+                cursor: pointer;
+                white-space: nowrap;
+                box-shadow: 0 4px 12px rgba(45, 106, 79, 0.25);
+            ">+ Tambah</button>
+        </div>
+
+        <!-- Daftar Item Wishlist -->
+        <div id="daftar-wish-list"></div>
+
+        <!-- Status Sinkronisasi -->
+        <div id="info-wish" style="
+            font-size: 12px;
+            color: #40916c;
+            text-align: center;
+            margin-top: 12px;
+            font-style: italic;
+        ">⏳ Memuat daftar wishlist kita...</div>
+    </div>
+
+    <script>
+        const BIN_ID = "6b38a14327a63f3294e8e294";
+        const MASTER_KEY = "$2a$10$imgkvPbsx4qMJ/o6R6/ti00abA3gefzkFA.DQrpRT/0fxU2fBncXb2";
+        const URL_BIN = "https://api.jsonbin.io/v3/b/" + BIN_ID;
+
+        const defaultWishlist = [
+            { teks: "🕌 Sholat berjamaah dan berdoa bareng di rumah kita sendiri", selesai: false },
+            { teks: "🍳 Masak bareng di dapur & nyobain resep-resep baru", selesai: false },
+            { teks: "🚗 Jalan sore santai tanpa buru-buru sambil dengerin album lagu kita", selesai: false },
+            { teks: "☕ Ngobrol panjang di meja makan setelah seharian sibuk masing-masing", selesai: false },
+            { teks: "📸 Foto berdua lagi buat nambahin koleksi bingkai di halaman ini", selesai: false }
+        ];
+
+        let dataWish = [...defaultWishlist];
+
+        async function muatDariCloud() {
+            try {
+                const res = await fetch(URL_BIN + "/latest", {
+                    headers: { "X-Master-Key": MASTER_KEY }
+                });
+                const json = await res.json();
+                if (Array.isArray(json.record)) {
+                    dataWish = json.record;
+                    localStorage.setItem("aca_custom_wishlist_v1", JSON.stringify(dataWish));
+                }
+                document.getElementById("info-wish").innerText = "✨ Tersinkron & tersimpan permanen 🤍";
+            } catch (e) {
+                const lokal = localStorage.getItem("aca_custom_wishlist_v1");
+                if (lokal) dataWish = JSON.parse(lokal);
+                document.getElementById("info-wish").innerText = "✨ Tersimpan di perangkat 🤍";
+            }
+            renderWishlist();
+        }
+
+        async function simpanKeCloud(pesanStatus) {
+            localStorage.setItem("aca_custom_wishlist_v1", JSON.stringify(dataWish));
+            document.getElementById("info-wish").innerText = "⏳ Menyimpan perubahan...";
+            try {
+                await fetch(URL_BIN, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-Master-Key": MASTER_KEY
+                    },
+                    body: JSON.stringify(dataWish)
+                });
+                document.getElementById("info-wish").innerText = pesanStatus || "🤍 Tersimpan permanen!";
+            } catch (e) {
+                document.getElementById("info-wish").innerText = "⚠️ Tersimpan lokal (cek koneksi)";
+            }
+        }
+
+        function updateProgres() {
+            const total = dataWish.length;
+            const selesai = dataWish.filter(item => item.selesai).length;
+            const persen = total === 0 ? 0 : Math.round((selesai / total) * 100);
+            document.getElementById("teks-progres").innerText = `${selesai} / ${total} Terwujud ✨`;
+            document.getElementById("isi-progres").style.width = persen + "%";
+        }
+
+        function renderWishlist() {
+            const container = document.getElementById("daftar-wish-list");
+            container.innerHTML = "";
+            updateProgres();
+
+            dataWish.forEach((item, idx) => {
+                const baris = document.createElement("div");
+                baris.className = "item-wish";
+                baris.style.background = item.selesai
+                ? "linear-gradient(90deg, #e8f5e9 0%, #f1f8e9 100%)"
+                    : "#ffffff";
+                baris.style.border = item.selesai
+                    ? "1.5px solid #52b788"
+                    : "1.5px solid #d8f3dc";
+
+                const kiri = document.createElement("div");
+                kiri.style.cssText = "display: flex; align-items: center; gap: 10px; flex: 1; cursor: pointer;";
+                kiri.onclick = () => toggleSelesai(idx);
+
+                const ikonCek = document.createElement("span");
+                ikonCek.innerText = item.selesai ? "💚" : "🤍";
+                ikonCek.style.cssText = `font-size: 18px; flex-shrink: 0; ${item.selesai ? 'animation: denyut-hati 1.5s infinite;' : ''}`;
+
+                const label = document.createElement("span");
+                label.innerText = item.teks;
+                label.style.cssText = `
+                    font-size: 14.5px;
+                    line-height: 1.5;
+                    color: ${item.selesai ? '#2d6a4f' : '#1b4332'};
+                    font-weight: ${item.selesai ? 'bold' : 'normal'};
+                    text-decoration: ${item.selesai ? 'line-through' : 'none'};
+                    word-break: break-word;
+                `;
+
+                kiri.appendChild(ikonCek);
+                kiri.appendChild(label);
+
+                const tombolAksi = document.createElement("div");
+                tombolAksi.style.cssText = "display: flex; gap: 5px; flex-shrink: 0;";
+
+                const btnEdit = document.createElement("button");
+                btnEdit.className = "btn-aksi";
+                btnEdit.innerText = "✏️";
+                btnEdit.title = "Edit wishlist";
+                btnEdit.style.cssText = "background: #f1f8e9; border: 1px solid #95d5b2;";
+                btnEdit.onclick = () => editWishlist(idx);
+
+                const btnHapus = document.createElement("button");
+                btnHapus.className = "btn-aksi";
+                btnHapus.innerText = "🗑️";
+                btnHapus.title = "Hapus wishlist";
+                btnHapus.style.cssText = "background: #fff5f5; border: 1px solid #ffc9c9;";
+                btnHapus.onclick = () => hapusWishlist(idx);
+
+                tombolAksi.appendChild(btnEdit);
+                tombolAksi.appendChild(btnHapus);
+
+                baris.appendChild(kiri);
+                baris.appendChild(tombolAksi);
+                container.appendChild(baris);
+            });
+        }
+
+        function toggleSelesai(idx) {
+            dataWish[idx].selesai = !dataWish[idx].selesai;
+            renderWishlist();
+            simpanKeCloud(dataWish[idx].selesai ? "💚 Alhamdulillah satu impian terwujud!" : "✨ Status wishlist diperbarui!");
+        }
+
+        function tambahWishlist() {
+            const input = document.getElementById("input-wish-baru");
+            const teksBaru = input.value.trim();
+            if (!teksBaru) return;
+
+            dataWish.push({ teks: "✨ " + teksBaru, selesai: false });
+            input.value = "";
+            renderWishlist();
+            simpanKeCloud("🤍 Wishlist baru tersimpan permanen!");
+        }
+
+        function editWishlist(idx) {
+            const teksLama = dataWish[idx].teks;
+            const teksEdit = prompt("Edit wishlist ini ya, Ca:", teksLama);
+            if (teksEdit !== null && teksEdit.trim() !== "") {
+                dataWish[idx].teks = teksEdit.trim();
+                renderWishlist();
+                simpanKeCloud("✏️ Perubahan wishlist tersimpan!");
+            }
+        }
+
+        function hapusWishlist(idx) {
+            if (confirm("Hapus item wishlist ini, Ca?")) {
+                dataWish.splice(idx, 1);
+                renderWishlist();
+                simpanKeCloud("🗑️ Item wishlist dihapus!");
+            }
+        }
+
+        document.getElementById("input-wish-baru").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") tambahWishlist();
+        });
+
+        muatDariCloud();
+    </script>
+""", height=460, scrolling=True)
+
+st.divider()
 # --- FITUR ANTI-BOSAN: PENGINGAT ACAK HARIAN ---
 st.markdown("### 🎲 Pengingat Acak Buat Aca Hari Ini")
 st.write("Tekan tombol di bawah ini tiap kali acaa buka web ini lagi ya:")
