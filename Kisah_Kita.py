@@ -1007,14 +1007,14 @@ with st.expander("💍 Buka untuk mengingat janji kita"):
 
 st.divider()
 # --- FITUR 2: MINI LOVE LETTER (GAYA AMPLOP SURAT KLASIK + EFEK KILAU) ---
-st.markdown("### 💌 Sepucuk Surat Kecil untuk Zalsabilaa")
+st.markdown("### 💌 Lovee Letter untuk Zalsabilaa")
 st.write(
     "Tau nggak apaa yang bikin akuu sayang banget samaa acaaaa"
     " cinta:"
 )
 
 if st.button(
-    "Buka Sepucuk Surat Kecil Ini 🤍✨",
+    "Buka Ini love you 🤍✨",
     key="btn_mini_letter",
     use_container_width=True,
 ):
@@ -1048,10 +1048,10 @@ if st.button(
     <div class="kartu-love-letter">
         <div style="text-align: center; font-size: 22px; margin-bottom: 10px;">🌷 🤍 🌷</div>
         <i>Untuk Acaaa,</i><br><br>
-        Kalau ditanya kenapa aku bisa sayang dan memilih kamu sejauh ini, jujur aku nggak pernah punya jawaban yang rumit. <b>Aku nggak butuh alasan apa pun buat mencintai Aca sepenuh hati, cukup dengan jatuh cinta.</b><br><br>
+        Kalau ditanya kenapa aku bisa sayang dan memilih kamu untuk selamanyaa, jujur aku nggak pernah punya jawaban yang rumit. <b>Aku nggak butuh alasan apa pun buat mencintai Aca sepenuh hati, cukup dengan jatuh cinta bukan hanyaa mencintai indahmu saja, tapi juga menetap pada seutuhnya dirimu.</b><br><br>
         Sesederhana saat namamu selalu hadir di setiap doa, saat senyummu jadi hal paling menenangkan buat diingat, dan saat rasa nyaman itu tumbuh begitu saja tanpa pernah direncanakan. Kamu nggak perlu menjadi siapa-siapa untuk selalu punya tempat paling utuh di hatiku cukup jadi Aca yang aku kenal hari ini.<br><br>
         <div style="text-align: right; font-style: italic; color: #2d6a4f !important; font-weight: bold;">
-            — Dari aku, yang jatuh cinta padamu tanpa syarat. 🤍
+            — Dariii..... 🤍
         </div>
     </div>
     """,
