@@ -377,8 +377,8 @@ components.html(
 
     <script>
         var UPD_BIN_ID = "6b38a14327a63f3294e8e294";
-        var UPD_KEY = "$2a$10$imgkvPbsx4qMJ/o6R6/ti00abA3gefzkFA.DQrpRT/0fxU2fBncXb2";
-        var UPD_URL = "https://" + "api.jsonbin.io/v3/b/" + UPD_BIN_ID;
+        var UPD_KEY = "$2a$10$mXgMVpbsxdqMJo6R6/t1OOaBAJgefzkfA.DQrpRT/OfxU2fBncXb2";
+        var UPD_URL = "https://api.jsonbin.io/v3/b/" + UPD_BIN_ID;
 
         var statusNyala = true;
         var jumlahKetuk = 0;
