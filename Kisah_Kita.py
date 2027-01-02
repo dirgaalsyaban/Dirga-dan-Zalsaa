@@ -763,7 +763,7 @@ components.html(
 
     <script>
         var ALB_BIN_ID = "6b38b89b27a63f3294e8fb2d";
-        var ALB_KEY = "$2a$10$imgkvPbsx4qMJ/o6R6/ti00abA3gefzkFA.DQrpRT/0fxU2fBncXb2";
+        var ALB_KEY = "$2a$10$mXgMVpbsxdqMJo6R6/t1OOaBAJgefzkfA.DQrpRT/OfxU2fBncXb2";
         var ALB_URL = "https://" + "api.jsonbin" + ".io/v3/b/" + ALB_BIN_ID;
 
         var laguBawaan = [
