@@ -119,14 +119,60 @@ st.markdown("""
         color: #1b4332 !important;
     }
 
-    [data-testid="stImage"] img {
-        border-radius: 16px;
-        border: 6px solid white;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-        transition: transform 0.35s ease;
+   /* --- BINGKAI POLAROID ESTETIK & EFEK HIDUP UNTUK SEMUA FOTO --- */
+    [data-testid="stImage"] {
+        background: #ffffff !important;
+        padding: 12px 12px 22px 12px !important;
+        border-radius: 14px !important;
+        border: 1.5px solid #d8f3dc !important;
+        box-shadow: 0 10px 25px rgba(45, 106, 79, 0.14), 0 4px 8px rgba(0,0,0,0.05) !important;
+        position: relative !important;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+        margin-top: 15px !important;
+        margin-bottom: 15px !important;
     }
-    [data-testid="stImage"] img:hover {
-        transform: scale(1.02) rotate(1deg);
+
+    /* Efek Selotip Transparan (Washi Tape) di Atas Tengah Bingkai */
+    [data-testid="stImage"]::before {
+        content: "";
+        position: absolute;
+        top: -11px;
+        left: 50%;
+        transform: translateX(-50%) rotate(-2deg);
+        width: 95px;
+        height: 24px;
+        background: rgba(149, 213, 178, 0.65);
+        border-left: 2px dashed rgba(255, 255, 255, 0.7);
+        border-right: 2px dashed rgba(255, 255, 255, 0.7);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+        z-index: 10;
+        border-radius: 3px;
+    }
+
+    /* Foto di dalam bingkai */
+    [data-testid="stImage"] img {
+        border-radius: 8px !important;
+        border: none !important;
+        box-shadow: none !important;
+        transition: transform 0.4s ease !important;
+    }
+
+    /* Teks Caption di Bawah Foto */
+    [data-testid="stImage"] [data-testid="stImageCaption"] {
+        font-family: 'Georgia', serif !important;
+        font-style: italic !important;
+        font-size: 14.5px !important;
+        color: #2d6a4f !important;
+        text-align: center !important;
+        margin-top: 10px !important;
+        letter-spacing: 0.3px !important;
+    }
+
+    /* Efek Hidup Saat Kursor / Sentuhan Diarahkan ke Foto */
+    [data-testid="stImage"]:hover {
+        transform: translateY(-7px) rotate(1.2deg) scale(1.02) !important;
+        box-shadow: 0 18px 35px rgba(45, 106, 79, 0.24) !important;
+        border-color: #74c69d !important;
     }
 
     /* Gaya Tombol */
