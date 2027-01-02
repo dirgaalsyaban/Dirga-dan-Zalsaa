@@ -119,62 +119,97 @@ st.markdown("""
         color: #1b4332 !important;
     }
 
-   /* --- BINGKAI POLAROID ESTETIK & EFEK HIDUP UNTUK SEMUA FOTO --- */
-    [data-testid="stImage"] {
-        background: #ffffff !important;
-        padding: 12px 12px 22px 12px !important;
-        border-radius: 14px !important;
-        border: 1.5px solid #d8f3dc !important;
-        box-shadow: 0 10px 25px rgba(45, 106, 79, 0.14), 0 4px 8px rgba(0,0,0,0.05) !important;
-        position: relative !important;
-        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
-        margin-top: 15px !important;
-        margin-bottom: 15px !important;
+  /* --- ANIMASI GERAK HALUS BIAR BINGKAI TERLIHAT HIDUP --- */
+    @keyframes melayang-estetik {
+        0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+        50% { transform: translateY(-5px) rotate(0.8deg); }
     }
 
-    /* Efek Selotip Transparan (Washi Tape) di Atas Tengah Bingkai */
+    /* --- BINGKAI RENDA BERGELOMBANG (LACE DOILY) ALA CANVA --- */
+    [data-testid="stImage"] {
+        position: relative !important;
+        padding: 20px 20px 28px 20px !important;
+        margin: 24px 6px !important;
+        border-radius: 12px !important;
+        /* Pola renda bergelombang putih di seluruh pinggiran bingkai */
+        background-color: #ffffff !important;
+        background-image: 
+            radial-gradient(circle at 10px 0, transparent 6px, #ffffff 6.5px),
+            radial-gradient(circle at 10px 100%, transparent 6px, #ffffff 6.5px),
+            radial-gradient(circle at 0 10px, transparent 6px, #ffffff 6.5px),
+            radial-gradient(circle at 100% 10px, transparent 6px, #ffffff 6.5px) !important;
+        background-size: 20px 100%, 20px 100%, 100% 20px, 100% 20px !important;
+        background-repeat: repeat-x, repeat-x, repeat-y, repeat-y !important;
+        /* Garis jahitan renda di bagian dalam */
+        box-shadow: 
+            0 12px 28px rgba(45, 106, 79, 0.16),
+            inset 0 0 0 8px #ffffff,
+            inset 0 0 0 10px #b7e4c7,
+            inset 0 0 0 13px #ffffff !important;
+        animation: melayang-estetik 5s ease-in-out infinite !important;
+        transition: transform 0.35s ease, box-shadow 0.35s ease !important;
+    }
+
+    /* Stiker Buket Bunga Estetik di Pojok Kiri Bawah (Persis Seperti Contoh) */
     [data-testid="stImage"]::before {
         content: "";
         position: absolute;
-        top: -11px;
-        left: 50%;
-        transform: translateX(-50%) rotate(-2deg);
-        width: 95px;
-        height: 24px;
-        background: rgba(149, 213, 178, 0.65);
-        border-left: 2px dashed rgba(255, 255, 255, 0.7);
-        border-right: 2px dashed rgba(255, 255, 255, 0.7);
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
-        z-index: 10;
-        border-radius: 3px;
+        bottom: -14px;
+        left: -14px;
+        width: 72px;
+        height: 72px;
+        z-index: 15;
+        pointer-events: none;
+        filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.15));
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Cg transform='rotate(-15 50 50)'%3E%3Cellipse cx='30' cy='72' rx='18' ry='8' transform='rotate(-35 30 72)' fill='%2352b788'/%3E%3Cellipse cx='70' cy='70' rx='18' ry='8' transform='rotate(35 70 70)' fill='%2374c69d'/%3E%3Cellipse cx='50' cy='25' rx='12' ry='22' fill='%23fff8e7' stroke='%23e9d8a6' stroke-width='1.5'/%3E%3Cellipse cx='50' cy='75' rx='12' ry='22' fill='%23fff8e7' stroke='%23e9d8a6' stroke-width='1.5'/%3E%3Cellipse cx='25' cy='50' rx='22' ry='12' fill='%23fff8e7' stroke='%23e9d8a6' stroke-width='1.5'/%3E%3Cellipse cx='75' cy='50' rx='22' ry='12' fill='%23fff8e7' stroke='%23e9d8a6' stroke-width='1.5'/%3E%3Cellipse cx='33' cy='33' rx='12' ry='20' transform='rotate(-45 33 33)' fill='%23fefae0' stroke='%23e9d8a6' stroke-width='1.5'/%3E%3Cellipse cx='67' cy='67' rx='12' ry='20' transform='rotate(-45 67 67)' fill='%23fefae0' stroke='%23e9d8a6' stroke-width='1.5'/%3E%3Cellipse cx='67' cy='33' rx='12' ry='20' transform='rotate(45 67 33)' fill='%23fefae0' stroke='%23e9d8a6' stroke-width='1.5'/%3E%3Cellipse cx='33' cy='67' rx='12' ry='20' transform='rotate(45 33 67)' fill='%23fefae0' stroke='%23e9d8a6' stroke-width='1.5'/%3E%3Ccircle cx='50' cy='50' r='11' fill='%23e9c46a'/%3E%3Ccircle cx='47' cy='47' r='3' fill='%23f4a261'/%3E%3Ccircle cx='53' cy='52' r='2.5' fill='%23f4a261'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* Foto di dalam bingkai */
+    /* Stiker Pita & Kilau Estetik di Pojok Kanan Atas */
+    [data-testid="stImage"]::after {
+        content: "";
+        position: absolute;
+        top: -12px;
+        right: -10px;
+        width: 48px;
+        height: 48px;
+        z-index: 15;
+        pointer-events: none;
+        filter: drop-shadow(1px 3px 4px rgba(0, 0, 0, 0.12));
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Cpath d='M32 6 L36 24 L54 28 L36 32 L32 50 L28 32 L10 28 L28 24 Z' fill='%2395d5b2' stroke='%23ffffff' stroke-width='2'/%3E%3Ccircle cx='50' cy='14' r='4' fill='%23ffd166'/%3E%3Ccircle cx='16' cy='46' r='3' fill='%23ffd166'/%3E%3C/svg%3E");
+    }
+
+    /* Foto di dalam bingkai renda */
     [data-testid="stImage"] img {
-        border-radius: 8px !important;
-        border: none !important;
-        box-shadow: none !important;
-        transition: transform 0.4s ease !important;
+        border-radius: 6px !important;
+        border: 2px solid #d8f3dc !important;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important;
     }
 
-    /* Teks Caption di Bawah Foto */
+    /* Teks Caption Estetik di Bawah Foto */
     [data-testid="stImage"] [data-testid="stImageCaption"] {
         font-family: 'Georgia', serif !important;
         font-style: italic !important;
         font-size: 14.5px !important;
-        color: #2d6a4f !important;
+        color: #1b4332 !important;
         text-align: center !important;
-        margin-top: 10px !important;
-        letter-spacing: 0.3px !important;
+        margin-top: 12px !important;
+        letter-spacing: 0.4px !important;
     }
 
-    /* Efek Hidup Saat Kursor / Sentuhan Diarahkan ke Foto */
+    /* Efek Membesar Saat Foto Disentuh */
     [data-testid="stImage"]:hover {
-        transform: translateY(-7px) rotate(1.2deg) scale(1.02) !important;
-        box-shadow: 0 18px 35px rgba(45, 106, 79, 0.24) !important;
-        border-color: #74c69d !important;
+        animation-play-state: paused !important;
+        transform: scale(1.03) rotate(0deg) !important;
+        box-shadow: 
+            0 18px 36px rgba(45, 106, 79, 0.25),
+            inset 0 0 0 8px #ffffff,
+            inset 0 0 0 10px #74c69d,
+            inset 0 0 0 13px #ffffff !important;
     }
-
     /* Gaya Tombol */
     @keyframes pulse-btn {
         0% { box-shadow: 0 0 0 0 rgba(64, 145, 108, 0.5); }
