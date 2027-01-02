@@ -1184,12 +1184,6 @@ components.html(
         const URL_BIN = "https://api.jsonbin.io/v3/b/" + BIN_ID;
 
         const defaultWishlist = [];
-            { teks: "🕌 Sholat berjamaah dan berdoa bareng di rumah kita sendiri", selesai: false },
-            { teks: "🍳 Masak bareng di dapur & nyobain resep-resep baru", selesai: false },
-            { teks: "🚗 Jalan sore santai tanpa buru-buru sambil dengerin album lagu kita", selesai: false },
-            { teks: "☕ Ngobrol panjang di meja makan setelah seharian sibuk masing-masing", selesai: false },
-            { teks: "📸 Foto berdua lagi buat nambahin koleksi bingkai di halaman ini", selesai: false }
-        ];
 
         let dataWish = [...defaultWishlist];
 
