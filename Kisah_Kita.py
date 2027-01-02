@@ -3,7 +3,7 @@ import streamlit.components.v1 as components
 import random
 import json
 import requests
-from datetime import datef
+from datetime import date
 
 st.set_page_config(page_title="Untuk Zalsabila atau Acaaa, My Favorite Person", page_icon="✨", layout="centered")
 
