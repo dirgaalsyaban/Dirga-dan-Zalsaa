@@ -151,6 +151,43 @@ st.markdown("""
         text-align: center !important;
         margin-top: 10px !important;
     }
+
+    /* --- BINGKAI KUBAH RETRO (ARCH PLAYER) UNTUK SEMUA LAGU --- */
+    [data-testid="stVideo"] {
+        position: relative !important;
+        overflow: visible !important;
+        background: linear-gradient(180deg, #ffffff 0%, #f8fcf9 100%) !important;
+        padding: 46px 18px 20px 18px !important;
+        margin: 34px 8px 26px 8px !important;
+        border-radius: 140px 140px 22px 22px !important; /* Bentuk Kubah Estetik */
+        border: 2.5px solid #52b788 !important;
+        outline: 5px solid #ffffff !important;
+        box-shadow: 0 14px 30px rgba(45, 106, 79, 0.18) !important;
+    }
+
+    /* Tulisan "Play the music first" di Bagian Kubah Atas */
+    [data-testid="stVideo"]::before {
+        content: "✦ Play the music first ✦";
+        position: absolute;
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: 'Georgia', serif;
+        font-style: italic;
+        font-weight: bold;
+        font-size: 13.5px;
+        color: #2d6a4f;
+        letter-spacing: 0.8px;
+        white-space: nowrap;
+        z-index: 10;
+    }
+
+    /* Sudut Layar Video di Dalam Bingkai */
+    [data-testid="stVideo"] iframe, [data-testid="stVideo"] video {
+        border-radius: 14px !important;
+        border: 2px solid #b7e4c7 !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+    }
     /* Gaya Tombol */
     @keyframes pulse-btn {
         0% { box-shadow: 0 0 0 0 rgba(64, 145, 108, 0.5); }
@@ -762,5 +799,59 @@ components.html("""
             box.appendChild(kilau);
         });
     }, 800);
+    </script>
+""", height=0)
+
+components.html("""
+    <script>
+    setTimeout(() => {
+        const doc = window.parent.document;
+        const semuaVideo = doc.querySelectorAll('[data-testid="stVideo"]');
+        semuaVideo.forEach((box) => {
+            if (box.dataset.sudahDihiasVideo) return;
+            box.dataset.sudahDihiasVideo = "true";
+            box.style.overflow = "visible";
+
+            // Lukisan Stiker Kaset Pita Retro di Pojok Kiri Bawah
+            const kaset = doc.createElement("canvas");
+            kaset.width = 96;
+            kaset.height = 68;
+            kaset.style.cssText = "position:absolute; bottom:-18px; left:-14px; width:76px; height:54px; z-index:99; pointer-events:none; transform:rotate(-14deg); filter:drop-shadow(2px 4px 5px rgba(0,0,0,0.22));";
+            const ctx = kaset.getContext("2d");
+
+            // Badan Kaset Krem
+            ctx.fillStyle = "#fefae0";
+            ctx.strokeStyle = "#2d6a4f";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.roundRect(4, 4, 88, 60, 8);
+            ctx.fill();
+            ctx.stroke();
+
+            // Label Sage Green Kaset
+            ctx.fillStyle = "#95d5b2";
+            ctx.fillRect(12, 12, 72, 28);
+
+            // Dua Lubang Roda Kaset
+            ctx.fillStyle = "#1b4332";
+            ctx.beginPath(); ctx.arc(32, 26, 7, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(64, 26, 7, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath(); ctx.arc(32, 26, 3, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(64, 26, 3, 0, Math.PI*2); ctx.fill();
+
+            // Bagian Bawah Trapesium Kaset
+            ctx.fillStyle = "#d8f3dc";
+            ctx.fillRect(22, 46, 52, 14);
+
+            box.appendChild(kaset);
+
+            // Stiker Kilau di Pojok Kanan Atas
+            const bintang = doc.createElement("div");
+            bintang.innerText = "✨";
+            bintang.style.cssText = "position:absolute; top:12px; right:14px; font-size:22px; z-index:99; pointer-events:none;";
+            box.appendChild(bintang);
+        });
+    }, 900);
     </script>
 """, height=0)
