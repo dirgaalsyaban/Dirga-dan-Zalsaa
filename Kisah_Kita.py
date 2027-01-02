@@ -246,7 +246,78 @@ st.markdown("""
     }
     </style>
 """, unsafe_allow_html=True)
+# --- BANNER ATAS: KELOPAK MELAYANG & LENCANA SPESIAL ---
+st.markdown(
+    """
+    <style>
+    /* Sekalian mencerahkan kotak Lagu 1 & Lagu 2 di Dark Mode HP */
+    .stAlert, .stAlert > div {
+        background: rgba(255, 255, 255, 0.96) !important;
+        border-color: #52b788 !important;
+        border-radius: 16px !important;
+    }
+    .stAlert p, .stAlert span, .stAlert div {
+        color: #1b4332 !important;
+    }
 
+    @keyframes kelopak-turun {
+        0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+        25% { opacity: 0.85; }
+        75% { opacity: 0.85; }
+        100% { transform: translateY(150px) rotate(360deg); opacity: 0; }
+    }
+    .header-botani-wrap {
+        position: relative;
+        width: 100%;
+        height: 125px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: -10px;
+    }
+    .kelopak-atas {
+        position: absolute;
+        top: -15px;
+        font-size: 18px;
+        pointer-events: none;
+        animation: kelopak-turun 6s linear infinite;
+    }
+    .badge-spesial {
+        background: rgba(255, 255, 255, 0.95);
+        border: 1.5px solid #74c69d;
+        color: #2d6a4f !important;
+        padding: 6px 18px;
+        border-radius: 999px;
+        font-family: 'Georgia', serif;
+        font-style: italic;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 0.8px;
+        box-shadow: 0 4px 14px rgba(45, 106, 79, 0.12);
+        z-index: 5;
+    }
+    .ornamen-daun {
+        font-size: 22px;
+        margin-top: 8px;
+        letter-spacing: 6px;
+        z-index: 5;
+    }
+    </style>
+
+    <div class="header-botani-wrap">
+        <div class="kelopak-atas" style="left: 12%; animation-delay: 0s;">🌸</div>
+        <div class="kelopak-atas" style="left: 28%; animation-delay: 1.8s;">🍃</div>
+        <div class="kelopak-atas" style="left: 50%; animation-delay: 3.2s;">✨</div>
+        <div class="kelopak-atas" style="left: 72%; animation-delay: 0.9s;">🌷</div>
+        <div class="kelopak-atas" style="left: 88%; animation-delay: 2.5s;">🤍</div>
+        <div class="badge-spesial">✦ For My Favorite Person, Zalsabilaa ✦</div>
+        <div class="ornamen-daun">🌿 🌷 🌿</div>
+    </div>
+""",
+    unsafe_allow_html=True,
+)
 # --- HEADER ---
 st.markdown('<div class="judul-utama">✨ Aku, Kamu, & Doa ✨</div>', unsafe_allow_html=True)
 st.markdown('<div class="subjudul">"Setiap pertemuan selalu menyimpan rencana terbaik-Nya."</div>', unsafe_allow_html=True)
