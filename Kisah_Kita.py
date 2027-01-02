@@ -641,7 +641,7 @@ if st.button(
         <div style="text-align: center; font-size: 22px; margin-bottom: 10px;">🌷 🤍 🌷</div>
         <i>Untuk Acaaa,</i><br><br>
         Kalau ditanya kenapa aku bisa sayang dan memilih kamu sejauh ini, jujur aku nggak pernah punya jawaban yang rumit. <b>Aku nggak butuh alasan apa pun buat mencintai Aca sepenuh hati, cukup dengan jatuh cinta.</b><br><br>
-        Sesederhana saat namamu selalu hadir di setiap doa, saat senyummu jadi hal paling menenangkan buat diingat, dan saat rasa nyaman itu tumbuh begitu saja tanpa pernah direncanakan. Kamu nggak perlu menjadi siapa-siapa untuk selalu punya tempat paling utuh di hatiku—cukup jadi Aca yang aku kenal hari ini.<br><br>
+        Sesederhana saat namamu selalu hadir di setiap doa, saat senyummu jadi hal paling menenangkan buat diingat, dan saat rasa nyaman itu tumbuh begitu saja tanpa pernah direncanakan. Kamu nggak perlu menjadi siapa-siapa untuk selalu punya tempat paling utuh di hatiku cukup jadi Aca yang aku kenal hari ini.<br><br>
         <div style="text-align: right; font-style: italic; color: #2d6a4f !important; font-weight: bold;">
             — Dari aku, yang jatuh cinta padamu tanpa syarat. 🤍
         </div>
@@ -935,7 +935,287 @@ components.html(
         muatDariCloud();
     </script>
 """, height=460, scrolling=True)
+# --- FITUR 4: RUANG MENGENAL ACA (HAL YANG DISUKA & NGGAK DISUKA - SINKRON ONLINE) ---
+st.markdown("### 🌿 Biar Aku Makin Mengenal Aca")
+st.write(
+    "Tulis atau tambahin hal-hal yang Aca suka dan nggak suka di sini ya, biar"
+    " aku selalu ingat dan ngerti cara terbaik bahagiain Aca:"
+)
 
+components.html(
+    """
+    <style>
+        .kartu-preferensi {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fcf9 60%, #fffef5 100%);
+            border: 2px solid #74c69d;
+            border-radius: 20px;
+            padding: 18px 16px;
+            font-family: sans-serif;
+            color: #1b4332;
+            box-shadow: 0 10px 26px rgba(45, 106, 79, 0.12);
+        }
+        .tab-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 13.5px;
+            cursor: pointer;
+            border: 1.5px solid #95d5b2;
+            transition: all 0.25s ease;
+        }
+        .tab-aktif-suka {
+            background: linear-gradient(135deg, #40916c 0%, #2d6a4f 100%);
+            color: #ffffff;
+            border-color: #2d6a4f;
+        }
+        .tab-aktif-gasuka {
+            background: linear-gradient(135deg, #e07a5f 0%, #bc4749 100%);
+            color: #ffffff;
+            border-color: #bc4749;
+        }
+        .tab-nonaktif {
+            background: #ffffff;
+            color: #2d6a4f;
+        }
+        .chip-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+    </style>
+
+    <div class="kartu-preferensi">
+        <!-- Tab Pilihan: Suka vs Nggak Suka -->
+        <div class="tab-bar">
+            <button id="tab-suka" class="tab-btn tab-aktif-suka" onclick="gantiTab('suka')">💚 Hal yang Aca Suka</button>
+            <button id="tab-gasuka" class="tab-btn tab-nonaktif" onclick="gantiTab('gasuka')">🚫 Hal yang Nggak Disuka</button>
+        </div>
+
+        <!-- Form Tambah Item -->
+        <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+            <input type="text" id="input-pref" placeholder="Misal: matcha, hujan sore, tempat tenang..." style="
+                flex: 1;
+                padding: 10px 13px;
+                border: 1.5px solid #52b788;
+                border-radius: 12px;
+                font-size: 13.5px;
+                color: #1b4332;
+                background: #ffffff;
+                outline: none;
+            ">
+            <button id="btn-tambah-pref" onclick="tambahPref()" style="
+                background: linear-gradient(135deg, #40916c 0%, #2d6a4f 100%);
+                color: #ffffff;
+                border: none;
+                border-radius: 12px;
+                padding: 10px 14px;
+                font-weight: bold;
+                font-size: 13.5px;
+                cursor: pointer;
+                white-space: nowrap;
+            ">+ Simpan</button>
+        </div>
+
+        <!-- Daftar Item -->
+        <div id="wadah-list-pref"></div>
+
+        <!-- Status -->
+        <div id="status-pref" style="
+            font-size: 12px;
+            color: #40916c;
+            text-align: center;
+            margin-top: 10px;
+            font-style: italic;
+        ">⏳ Memuat catatan tentang Aca...</div>
+    </div>
+
+    <script>
+        const PREF_BIN_ID = "6b38a14327a63f3294e8e294";
+        const PREF_MASTER_KEY = "$2a$10$imgkvPbsx4qMJ/o6R6/ti00abA3gefzkFA.DQrpRT/0fxU2fBncXb2";
+        const PREF_URL = "https://jsonbin.io" + PREF_BIN_ID;
+
+        let tabAktif = "suka";
+        let fullRecord = [];
+        let dataSuka = [
+            "🌿 Suasana tenang & obrolan jujur dari hati ke hati",
+            "🌷 Bunga tulip biru, lavender, & hal-hal estetik"
+        ];
+        let dataGasuka = [
+            "🌧️ Dipendam sendirian pas lagi capek atau overthinking",
+            "⚡ Diburu-buru atau janji yang nggak ditepati"
+        ];
+
+        function gantiTab(tab) {
+            tabAktif = tab;
+            const bSuka = document.getElementById("tab-suka");
+            const bGasuka = document.getElementById("tab-gasuka");
+            const input = document.getElementById("input-pref");
+            const btnTambah = document.getElementById("btn-tambah-pref");
+
+            if (tab === "suka") {
+                bSuka.className = "tab-btn tab-aktif-suka";
+                bGasuka.className = "tab-btn tab-nonaktif";
+                input.placeholder = "Tulis hal yang Aca suka (makanan, warna, kebiasaan)...";
+                input.style.borderColor = "#52b788";
+                btnTambah.style.background = "linear-gradient(135deg, #40916c 0%, #2d6a4f 100%)";
+            } else {
+                bSuka.className = "tab-btn tab-nonaktif";
+                bGasuka.className = "tab-btn tab-aktif-gasuka";
+                input.placeholder = "Tulis hal yang Aca kurang/nggak suka...";
+                input.style.borderColor = "#e07a5f";
+                btnTambah.style.background = "linear-gradient(135deg, #e07a5f 0%, #bc4749 100%)";
+            }
+            renderPref();
+        }
+
+        async function muatPref() {
+            try {
+                const res = await fetch(PREF_URL + "/latest", {
+                    headers: { "X-Master-Key": PREF_MASTER_KEY }
+                });
+                const json = await res.json();
+                if (Array.isArray(json.record)) {
+                    fullRecord = json.record;
+                    const metaPref = fullRecord.find(item => item && item._tipe === "preferensi_aca");
+                    if (metaPref) {
+                        dataSuka = metaPref.suka || [];
+                        dataGasuka = metaPref.gasuka || [];
+                    }
+                }
+                document.getElementById("status-pref").innerText = "✨ Tersimpan & selalu aku ingat 🤍";
+            } catch (e) {
+                document.getElementById("status-pref").innerText = "✨ Catatan tentang Aca siap diisi 🤍";
+            }
+            renderPref();
+        }
+
+        async function simpanPref(pesan) {
+            document.getElementById("status-pref").innerText = "⏳ Menyimpan catatan...";
+            try {
+                // Ambil record terbaru dulu agar tidak menimpa wishlist
+                const resGet = await fetch(PREF_URL + "/latest", {
+                    headers: { "X-Master-Key": PREF_MASTER_KEY }
+                });
+                const jsonGet = await resGet.json();
+                let daftarTerbaru = Array.isArray(jsonGet.record) ? jsonGet.record : [];
+
+                // Pisahkan item wishlist biasa dari objek preferensi_aca
+                daftarTerbaru = daftarTerbaru.filter(item => !(item && item._tipe === "preferensi_aca"));
+                daftarTerbaru.push({
+                    _tipe: "preferensi_aca",
+                    suka: dataSuka,
+                    gasuka: dataGasuka
+                });
+
+                await fetch(PREF_URL, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-Master-Key": PREF_MASTER_KEY
+                    },
+                    body: JSON.stringify(daftarTerbaru)
+                });
+                document.getElementById("status-pref").innerText = pesan || "🤍 Tersimpan permanen!";
+            } catch (e) {
+                document.getElementById("status-pref").innerText = "⚠️ Gagal menyinkronkan (cek internet)";
+            }
+        }
+
+        function renderPref() {
+            const wadah = document.getElementById("wadah-list-pref");
+            wadah.innerHTML = "";
+            const listAktif = tabAktif === "suka" ? dataSuka : dataGasuka;
+
+            if (listAktif.length === 0) {
+                wadah.innerHTML = `<div style="text-align:center; font-size:13px; color:#6c757d; padding:12px;">Belum ada catatan di bagian ini. Tambahin di atas ya, Ca 🤍</div>`;
+                return;
+            }
+
+            listAktif.forEach((teks, idx) => {
+                const baris = document.createElement("div");
+                baris.className = "chip-item";
+                baris.style.background = tabAktif === "suka" ? "#f1f8e9" : "#fff5f5";
+                baris.style.border = tabAktif === "suka" ? "1.5px solid #b7e4c7" : "1.5px solid #f5c2c7";
+                baris.style.color = tabAktif === "suka" ? "#1b4332" : "#58151c";
+
+                const span = document.createElement("span");
+                span.innerText = teks;
+                span.style.flex = "1";
+
+                const aksi = document.createElement("div");
+                aksi.style.cssText = "display:flex; gap:4px; flex-shrink:0;";
+
+                const bEdit = document.createElement("button");
+                bEdit.innerText = "✏️";
+                bEdit.style.cssText = "background:#ffffff; border:1px solid #ced4da; border-radius:7px; padding:3px 6px; cursor:pointer; font-size:12px;";
+                bEdit.onclick = () => editPref(idx);
+
+                const bHapus = document.createElement("button");
+                bHapus.innerText = "🗑️";
+                bHapus.style.cssText = "background:#ffffff; border:1px solid #ced4da; border-radius:7px; padding:3px 6px; cursor:pointer; font-size:12px;";
+                bHapus.onclick = () => hapusPref(idx);
+
+                aksi.appendChild(bEdit);
+                aksi.appendChild(bHapus);
+                baris.appendChild(span);
+                baris.appendChild(aksi);
+                wadah.appendChild(baris);
+            });
+        }
+
+        function tambahPref() {
+            const input = document.getElementById("input-pref");
+            const val = input.value.trim();
+            if (!val) return;
+
+            if (tabAktif === "suka") {
+dataSuka.push("💚 " + val);
+} else {
+dataGasuka.push("🚫 " + val);
+}
+input.value = "";
+renderPref();
+simpanPref("🤍 Makasih sudah kasih tahu aku, Ca!");
+}
+function editPref(idx) {
+const listAktif = tabAktif === "suka" ? dataSuka : dataGasuka;
+const baru = prompt("Edit catatan ini ya, Ca:", listAktif[idx]);
+if (baru !== null && baru.trim() !== "") {
+listAktif[idx] = baru.trim();
+renderPref();
+simpanPref("✏️ Catatan diperbarui!");
+}
+}
+function hapusPref(idx) {
+if (confirm("Hapus catatan ini, Ca?")) {
+if (tabAktif === "suka") dataSuka.splice(idx, 1);
+else dataGasuka.splice(idx, 1);
+renderPref();
+simpanPref("🗑️ Catatan dihapus!");
+}
+}
+document.getElementById("input-pref").addEventListener("keypress", function(e) {
+if (e.key === "Enter") tambahPref();
+});
+muatPref();
+
+""",
+height=380,
+scrolling=True,
+)
+st.divider()
 st.divider()
 # --- FITUR ANTI-BOSAN: PENGINGAT ACAK HARIAN ---
 st.markdown("### 🎲 Pengingat Acak Buat Aca Hari Ini")
