@@ -453,7 +453,7 @@ components.html(
         cekStatusUpdate();
     </script>
 """,
-    height=95,
+    height=135,
 )
 # --- FITUR HIDUP: LIVE COUNTER WAKTU SEJAK 8 NOVEMBER 2026 ---
 components.html(
