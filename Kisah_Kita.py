@@ -321,35 +321,29 @@ st.markdown(
 # --- HEADER ---
 st.markdown('<div class="judul-utama">✨ Tentang Kita ✨</div>', unsafe_allow_html=True)
 st.markdown('<div class="subjudul">"Setiap pertemuan selalu menyimpan rencana terbaik-Nya."</div>', unsafe_allow_html=True)
-# --- FITUR HIDUP: LIVE COUNTER WAKTU & CEK MOOD ACA ---
+# --- FITUR HIDUP: LIVE COUNTER WAKTU SEJAK 8 NOVEMBER 2026 ---
 components.html(
     """
     <style>
         @keyframes detak-jantung {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.15); }
-        }
-        @keyframes terbang-hati {
-            0% { transform: translateY(0) scale(0.8); opacity: 1; }
-            100% { transform: translateY(-90px) scale(1.4); opacity: 0; }
+            50% { transform: scale(1.18); }
         }
         .box-hidup {
             background: linear-gradient(145deg, #ffffff 0%, #f8fcf9 60%, #fffef5 100%);
             border: 2px solid #74c69d;
             border-radius: 20px;
-            padding: 18px 14px;
+            padding: 16px 14px;
             font-family: sans-serif;
             color: #1b4332;
             text-align: center;
             box-shadow: 0 10px 25px rgba(45, 106, 79, 0.12);
-            position: relative;
-            overflow: hidden;
         }
         .grid-waktu {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 8px;
-            margin: 12px 0 16px 0;
+            margin-top: 12px;
         }
         .kotak-angka {
             background: #f1f8e9;
@@ -368,49 +362,9 @@ components.html(
             color: #40916c;
             font-weight: bold;
         }
-        .grid-mood {
-            display: flex;
-            gap: 6px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 10px;
-        }
-        .btn-mood {
-            background: #ffffff;
-            border: 1.5px solid #52b788;
-            color: #1b4332;
-            border-radius: 99px;
-            padding: 7px 12px;
-            font-size: 12.5px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .btn-mood:active {
-            transform: scale(0.93);
-            background: #d8f3dc;
-        }
-        .pesan-mood {
-            margin-top: 12px;
-            padding: 10px 12px;
-            background: #fffef5;
-            border: 1px dashed #74c69d;
-            border-radius: 12px;
-            font-size: 13.5px;
-            line-height: 1.5;
-            color: #1b4332;
-            display: none;
-        }
-        .hati-terbang {
-            position: absolute;
-            bottom: 20px;
-            font-size: 20px;
-            pointer-events: none;
-            animation: terbang-hati 1.4s ease-out forwards;
-        }
     </style>
 
-    <div class="box-hidup" id="area-hidup">
+    <div class="box-hidup">
         <div style="font-size: 13px; font-weight: bold; color: #2d6a4f;">
             ⏳ Waktu yang Terus Berjalan Sejak 8 November 2026 <span style="display:inline-block; animation: detak-jantung 1.3s infinite;">🤍</span>
         </div>
@@ -421,18 +375,6 @@ components.html(
             <div class="kotak-angka"><span class="angka-besar" id="w-menit">0</span><span class="label-waktu">Menit</span></div>
             <div class="kotak-angka"><span class="angka-besar" id="w-detik">0</span><span class="label-waktu">Detik</span></div>
         </div>
-
-        <div style="border-top: 1px dashed #b7e4c7; padding-top: 12px; font-size: 13px; font-weight: bold; color: #2d6a4f;">
-            🌷 Gimana perasaan Aca hari ini?
-        </div>
-
-        <div class="grid-mood">
-            <button class="btn-mood" onclick="pilihMood('capek')">😮‍💨 Lagi Capek</button>
-            <button class="btn-mood" onclick="pilihMood('kangen')">🥺 Lagi Kangen</button>
-            <button class="btn-mood" onclick="pilihMood('senang')">😊 Lagi Senang</button>
-        </div>
-
-        <div id="box-pesan-mood" class="pesan-mood"></div>
     </div>
 
     <script>
@@ -455,34 +397,9 @@ components.html(
         }
         setInterval(updateJam, 1000);
         updateJam();
-
-        function pilihMood(tipe) {
-            var box = document.getElementById("box-pesan-mood");
-            var area = document.getElementById("area-hidup");
-            box.style.display = "block";
-
-            if (tipe === "capek") {
-                box.innerHTML = "🤍 <b>Peluk jauh buat Acaaa!</b> Tarik napas pelan-pelan ya, istirahat sebentar kalau hari ini terasa berat. Kamu sudah hebat banget bertahan sampai detik ini.";
-            } else if (tipe === "kangen") {
-                box.innerHTML = "🌷 <b>Aku juga selalu titip rindu lewat doa.</b> Sabar sebentar ya, jarak dan waktu ini cuma jembatan menuju pertemuan terbaik kita nanti.";
-            } else {
-                box.innerHTML = "✨ <b>Alhamdulillah!</b> Ikut seneng banget dengernya. Semoga senyum manis Aca hari ini terus terjaga sampai malam nanti ya 🤍";
-            }
-
-            var ikon = ["🤍", "🌷", "✨", "💚"];
-            for (var i = 0; i < 6; i++) {
-                var h = document.createElement("div");
-                h.className = "hati-terbang";
-                h.innerText = ikon[i % ikon.length];
-                h.style.left = (15 + Math.random() * 70) + "%";
-                h.style.animationDelay = (i * 0.1) + "s";
-                area.appendChild(h);
-                setTimeout(function(el) { el.remove(); }, 1500, h);
-            }
-        }
     </script>
 """,
-    height=290,
+    height=155,
 )
 # --- KARTU SAMBUTAN + PELACAK KUNJUNGAN DIAM-DIAM KE GMAIL ---
 components.html("""
