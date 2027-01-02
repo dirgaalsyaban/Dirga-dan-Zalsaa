@@ -1041,33 +1041,32 @@ components.html(
         ">⏳ Memuat catatan tentang Aca...</div>
     </div>
 
-    <script>
-        const PREF_BIN_ID = "6b38a14327a63f3294e8e294";
-        const PREF_MASTER_KEY = "$2a$10$imgkvPbsx4qMJ/o6R6/ti00abA3gefzkFA.DQrpRT/0fxU2fBncXb2";
-        const PREF_URL = "https://api.jsonbin.io/v3/b/" + PREF_BIN_ID;
+  <script>
+        var PREF_BIN_ID = "6b38a14327a63f3294e8e294";
+        var PREF_MASTER_KEY = "$2a$10$imgkvPbsx4qMJ/o6R6/ti00abA3gefzkFA.DQrpRT/0fxU2fBncXb2";
+        var PREF_URL = "https://" + "api.jsonbin.io/v3/b/" + PREF_BIN_ID;
 
-        let tabAktif = "suka";
-        let fullRecord = [];
-        let dataSuka = [
+        var tabAktif = "suka";
+        var dataSuka = [
             "🌿 Suasana tenang & obrolan jujur dari hati ke hati",
             "🌷 Bunga tulip biru, lavender, & hal-hal estetik"
         ];
-        let dataGasuka = [
+        var dataGasuka = [
             "🌧️ Dipendam sendirian pas lagi capek atau overthinking",
             "⚡ Diburu-buru atau janji yang nggak ditepati"
         ];
 
         function gantiTab(tab) {
             tabAktif = tab;
-            const bSuka = document.getElementById("tab-suka");
-            const bGasuka = document.getElementById("tab-gasuka");
-            const input = document.getElementById("input-pref");
-            const btnTambah = document.getElementById("btn-tambah-pref");
+            var bSuka = document.getElementById("tab-suka");
+            var bGasuka = document.getElementById("tab-gasuka");
+            var input = document.getElementById("input-pref");
+            var btnTambah = document.getElementById("btn-tambah-pref");
 
             if (tab === "suka") {
                 bSuka.className = "tab-btn tab-aktif-suka";
                 bGasuka.className = "tab-btn tab-nonaktif";
-                input.placeholder = "Tulis hal yang Aca suka (makanan, warna, kebiasaan)...";
+                input.placeholder = "Tulis hal yang Aca suka...";
                 input.style.borderColor = "#52b788";
                 btnTambah.style.background = "linear-gradient(135deg, #40916c 0%, #2d6a4f 100%)";
             } else {
@@ -1080,39 +1079,107 @@ components.html(
             renderPref();
         }
 
+        function renderPref() {
+            var wadah = document.getElementById("wadah-list-pref");
+            wadah.innerHTML = "";
+            var listAktif = (tabAktif === "suka") ? dataSuka : dataGasuka;
+
+            for (var i = 0; i < listAktif.length; i++) {
+                (function(idx) {
+                    var baris = document.createElement("div");
+                    baris.className = "chip-item";
+                    baris.style.background = (tabAktif === "suka") ? "#f1f8e9" : "#fff5f5";
+                    baris.style.border = (tabAktif === "suka") ? "1.5px solid #b7e4c7" : "1.5px solid #f5c2c7";
+                    baris.style.color = (tabAktif === "suka") ? "#1b4332" : "#58151c";
+
+                    var span = document.createElement("span");
+                    span.innerText = listAktif[idx];
+                    span.style.flex = "1";
+
+                    var aksi = document.createElement("div");
+                    aksi.style.cssText = "display:flex; gap:4px; flex-shrink:0;";
+
+                    var bEdit = document.createElement("button");
+                    bEdit.innerText = "✏️";
+                    bEdit.style.cssText = "background:#ffffff; border:1px solid #ced4da; border-radius:7px; padding:3px 6px; cursor:pointer; font-size:12px;";
+                    bEdit.onclick = function() {
+                        var baru = prompt("Edit catatan ini ya, Ca:", listAktif[idx]);
+                        if (baru !== null && baru.trim() !== "") {
+                            listAktif[idx] = baru.trim();
+                            renderPref();
+                            simpanPref("✏️ Catatan diperbarui!");
+                        }
+                    };
+
+                    var bHapus = document.createElement("button");
+                    bHapus.innerText = "🗑️";
+                    bHapus.style.cssText = "background:#ffffff; border:1px solid #ced4da; border-radius:7px; padding:3px 6px; cursor:pointer; font-size:12px;";
+                    bHapus.onclick = function() {
+                        if (confirm("Hapus catatan ini, Ca?")) {
+                            listAktif.splice(idx, 1);
+                            renderPref();
+                            simpanPref("🗑️ Catatan dihapus!");
+                        }
+                    };
+
+                    aksi.appendChild(bEdit);
+                    aksi.appendChild(bHapus);
+                    baris.appendChild(span);
+                    baris.appendChild(aksi);
+                    wadah.appendChild(baris);
+                })(i);
+            }
+        }
+
+        function tambahPref() {
+            var input = document.getElementById("input-pref");
+            var val = input.value.trim();
+            if (!val) return;
+
+            if (tabAktif === "suka") {
+                dataSuka.push("💚 " + val);
+            } else {
+                dataGasuka.push("🚫 " + val);
+            }
+            input.value = "";
+            renderPref();
+            simpanPref("🤍 Makasih sudah kasih tahu aku, Ca!");
+        }
+
         async function muatPref() {
             try {
-                const res = await fetch(PREF_URL + "/latest", {
+                var res = await fetch(PREF_URL + "/latest", {
                     headers: { "X-Master-Key": PREF_MASTER_KEY }
                 });
-                const json = await res.json();
+                var json = await res.json();
                 if (Array.isArray(json.record)) {
-                    fullRecord = json.record;
-                    const metaPref = fullRecord.find(item => item && item._tipe === "preferensi_aca");
+                    var metaPref = json.record.find(function(item) {
+                        return item && item._tipe === "preferensi_aca";
+                    });
                     if (metaPref) {
-                        dataSuka = metaPref.suka || [];
-                        dataGasuka = metaPref.gasuka || [];
+                        if (Array.isArray(metaPref.suka)) dataSuka = metaPref.suka;
+                        if (Array.isArray(metaPref.gasuka)) dataGasuka = metaPref.gasuka;
+                        renderPref();
                     }
                 }
                 document.getElementById("status-pref").innerText = "✨ Tersimpan & selalu aku ingat 🤍";
             } catch (e) {
                 document.getElementById("status-pref").innerText = "✨ Catatan tentang Aca siap diisi 🤍";
             }
-            renderPref();
         }
 
         async function simpanPref(pesan) {
             document.getElementById("status-pref").innerText = "⏳ Menyimpan catatan...";
             try {
-                // Ambil record terbaru dulu agar tidak menimpa wishlist
-                const resGet = await fetch(PREF_URL + "/latest", {
+                var resGet = await fetch(PREF_URL + "/latest", {
                     headers: { "X-Master-Key": PREF_MASTER_KEY }
                 });
-                const jsonGet = await resGet.json();
-                let daftarTerbaru = Array.isArray(jsonGet.record) ? jsonGet.record : [];
+                var jsonGet = await resGet.json();
+                var daftarTerbaru = Array.isArray(jsonGet.record) ? jsonGet.record : [];
 
-                // Pisahkan item wishlist biasa dari objek preferensi_aca
-                daftarTerbaru = daftarTerbaru.filter(item => !(item && item._tipe === "preferensi_aca"));
+                daftarTerbaru = daftarTerbaru.filter(function(item) {
+                    return !(item && item._tipe === "preferensi_aca");
+                });
                 daftarTerbaru.push({
                     _tipe: "preferensi_aca",
                     suka: dataSuka,
@@ -1133,83 +1200,13 @@ components.html(
             }
         }
 
-        function renderPref() {
-            const wadah = document.getElementById("wadah-list-pref");
-            wadah.innerHTML = "";
-            const listAktif = tabAktif === "suka" ? dataSuka : dataGasuka;
+        document.getElementById("input-pref").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") tambahPref();
+        });
 
-            if (listAktif.length === 0) {
-                wadah.innerHTML = `<div style="text-align:center; font-size:13px; color:#6c757d; padding:12px;">Belum ada catatan di bagian ini. Tambahin di atas ya, Ca 🤍</div>`;
-                return;
-            }
-
-            listAktif.forEach((teks, idx) => {
-                const baris = document.createElement("div");
-                baris.className = "chip-item";
-                baris.style.background = tabAktif === "suka" ? "#f1f8e9" : "#fff5f5";
-                baris.style.border = tabAktif === "suka" ? "1.5px solid #b7e4c7" : "1.5px solid #f5c2c7";
-                baris.style.color = tabAktif === "suka" ? "#1b4332" : "#58151c";
-
-                const span = document.createElement("span");
-                span.innerText = teks;
-                span.style.flex = "1";
-
-                const aksi = document.createElement("div");
-                aksi.style.cssText = "display:flex; gap:4px; flex-shrink:0;";
-
-                const bEdit = document.createElement("button");
-                bEdit.innerText = "✏️";
-                bEdit.style.cssText = "background:#ffffff; border:1px solid #ced4da; border-radius:7px; padding:3px 6px; cursor:pointer; font-size:12px;";
-                bEdit.onclick = () => editPref(idx);
-
-                const bHapus = document.createElement("button");
-                bHapus.innerText = "🗑️";
-                bHapus.style.cssText = "background:#ffffff; border:1px solid #ced4da; border-radius:7px; padding:3px 6px; cursor:pointer; font-size:12px;";
-                bHapus.onclick = () => hapusPref(idx);
-
-                aksi.appendChild(bEdit);
-                aksi.appendChild(bHapus);
-                baris.appendChild(span);
-                baris.appendChild(aksi);
-                wadah.appendChild(baris);
-            });
-        }
-
-        function tambahPref() {
-            const input = document.getElementById("input-pref");
-            const val = input.value.trim();
-            if (!val) return;
-
-            if (tabAktif === "suka") {
-dataSuka.push("💚 " + val);
-} else {
-dataGasuka.push("🚫 " + val);
-}
-input.value = "";
-renderPref();
-simpanPref("🤍 Makasih sudah kasih tahu aku, Ca!");
-}
-function editPref(idx) {
-const listAktif = tabAktif === "suka" ? dataSuka : dataGasuka;
-const baru = prompt("Edit catatan ini ya, Ca:", listAktif[idx]);
-if (baru !== null && baru.trim() !== "") {
-listAktif[idx] = baru.trim();
-renderPref();
-simpanPref("✏️ Catatan diperbarui!");
-}
-}
-function hapusPref(idx) {
-if (confirm("Hapus catatan ini, Ca?")) {
-if (tabAktif === "suka") dataSuka.splice(idx, 1);
-else dataGasuka.splice(idx, 1);
-renderPref();
-simpanPref("🗑️ Catatan dihapus!");
-}
-}
-document.getElementById("input-pref").addEventListener("keypress", function(e) {
-if (e.key === "Enter") tambahPref();
-});
-muatPref();
+        renderPref();
+        muatPref();
+    </script>
 
 """,
 height=380,
